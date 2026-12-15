@@ -27,7 +27,7 @@ document.addEventListener('click', event => {
   const step = event.target.closest('[data-vd-step]');
   if (step) {
     const track = step.closest('section').querySelector('.vd-track');
-    const distance = track.firstElementChild.getBoundingClientRect().width + 12;
+    const distance = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
     track.scrollBy({left:Number(step.dataset.vdStep)*distance, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   const quantity = event.target.closest('#videira-vitrines [data-quantity-step]');
@@ -35,6 +35,22 @@ document.addEventListener('click', event => {
     const input = quantity.closest('.vm-quantity').querySelector('input');
     Number(quantity.dataset.quantityStep)>0 ? input.stepUp() : input.stepDown();
   }
+});
+
+document.querySelectorAll('.vd-carousel').forEach(carousel => {
+  const track = carousel.querySelector('.vd-track');
+  const previous = carousel.querySelector('[data-vd-step="-1"]');
+  const next = carousel.querySelector('[data-vd-step="1"]');
+  function updateButtons() {
+    const end = track.scrollWidth - track.clientWidth;
+    const fits = end < 2;
+    previous.hidden = next.hidden = fits;
+    previous.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft > end - 2;
+  }
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  new ResizeObserver(updateButtons).observe(track);
+  updateButtons();
 });
 
 const header = document.querySelector('.site-header');

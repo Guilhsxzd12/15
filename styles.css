@@ -52,12 +52,12 @@ input:not([type=button]), textarea { cursor: text !important; }
 }
 
 .vd-hidden,.vd-newsletter .vm-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.vd-mobile-search {display:none}
+.vd-search {display:none}
 @media(max-width:900px){
  .vd-nav {flex-wrap:wrap;border-radius:28px}
- .vd-mobile-search {display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;border:1px solid #47072c42;border-radius:999px;padding:3px 4px 3px 12px;background:#fff9;color:#47072c}
- .vd-mobile-search input[type=search]{flex:1;min-width:0;padding:5px 0;background:transparent;color:#47072c;font-size:14px}
- .vd-mobile-search button{border-radius:999px;background:#47072c;color:#fff;padding:7px 11px;font-size:12px}
+ .vd-search {display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;border:1px solid #47072c42;border-radius:999px;padding:3px 4px 3px 12px;background:#fff9;color:#47072c}
+ .vd-search input[type=search]{flex:1;min-width:0;padding:5px 0;background:transparent;color:#47072c;font-size:14px}
+ .vd-search button{border-radius:999px;background:#47072c;color:#fff;padding:7px 11px;font-size:12px}
 }
 .vd-footer-grid h3 {font-size:clamp(17px,2vw,22px);line-height:1.2;letter-spacing:.035em}
 .vd-footer-logo {width:clamp(152px,17vw,218px);height:auto;aspect-ratio:1177/1337}
@@ -68,12 +68,12 @@ input:not([type=button]), textarea { cursor: text !important; }
 .vd-payment li{border:0;padding:0;margin:0;display:flex}
 .vd-payment svg{width:52px;height:32px}
 .vd-copyright {text-wrap:balance}
-#videira-vitrines{background:#f1e9d2;color:#47072c;padding:34px 0;position:relative;z-index:3}
+#videira-vitrines{background:#fff;color:#47072c;padding:34px 0;position:relative;z-index:3}
 .vd-shelf,.vd-bodegas{width:min(1180px,calc(100% - 32px));margin:auto;padding:clamp(30px,5vw,64px) 0;text-align:center}
 .vd-shelf h2,.vd-bodegas h2,.vd-newsletter h2{font-size:clamp(32px,5vw,60px);line-height:1.1}
 .vd-shelf > p {margin:8px 0 21px}
 .vd-carousel,.vd-bodegas .vm-row-wrap{position:relative}
-.vd-track{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:5px 4px 12px;text-align:left}
+.vd-track{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 4px 12px;text-align:left}
 .vd-track > *{scroll-snap-align:start;min-width:0}
 .vd-carousel button[data-vd-step],.vd-bodegas button[data-vd-step]{display:grid;place-items:center;position:absolute;z-index:2;top:45%;width:36px;height:36px;border:1px solid #47072c52;border-radius:50%;background:#fff;color:#47072c}
 [data-vd-step="-1"]{left:1px;rotate:180deg}
@@ -121,7 +121,7 @@ input:not([type=button]), textarea { cursor: text !important; }
 #videira-vitrines .vm-pix-price em{flex-basis:100%;font-style:normal}
 :root{--videira-cereja:#47072c;--videira-vinho:#7a1b44;--videira-oliva:#5c6b1e;--videira-verde-oliva:#7e871a;--videira-creme:#f1e9d2;--gold:#e7c789;--videira-gradiente-vinho:linear-gradient(90deg,#47072c,#7a1b44,#47072c);--videira-gradiente-verde:linear-gradient(90deg,#5c6b1e,#7e871a,#5c6b1e);--font-sans:"Chaparral Pro",Georgia,serif;--header-h:100px;scroll-padding-top:var(--header-h)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--videira-creme);color:var(--videira-cereja);font-family:var(--font-sans);font-size:16px}
+body{margin:0;background:#fff;color:var(--videira-cereja);font-family:var(--font-sans);font-size:16px}
 img{max-width:100%}
 h1,h2,h3,p,ul{margin:0}
 ul{list-style:none;padding:0}
@@ -142,11 +142,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .site-header.is-scrolled .vd-buy,.site-header .vd-nav[data-menu-open] .vd-buy{background:var(--videira-cereja);color:#fff!important;border-color:transparent}
 .vd-nav .vd-menu{font-size:14px}
 .vd-nav .vd-pop a,.vd-nav .vd-menu>a{white-space:nowrap}
-.vd-mobile-search input{border:0}
-.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search{background:#47072c35;color:var(--gold);border-color:#e7c78988}
-.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search input{color:var(--gold)}
-.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search input::placeholder{color:#f1e9d2}
-.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search button{background:#e7c789;color:#47072c}
+.vd-search input{border:0}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-search{background:#47072c35;color:var(--gold);border-color:#e7c78988}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-search input{color:var(--gold)}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-search input::placeholder{color:#f1e9d2}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-search button{background:#e7c789;color:#47072c}
 .hero{position:relative;padding-top:calc(var(--header-h) - 14px);background:var(--videira-gradiente-vinho)}
 .hero-slide{min-height:clamp(285px,31vw,510px);display:grid;place-items:center;text-align:center;color:#fff8e8}
 .hero-image,.hero-image picture{display:block;width:100%}
@@ -191,7 +191,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
  .vd-menu-toggle{width:32px}
  .vd-icon-link{width:34px}
  .vd-actions{gap:1px}
- .vd-mobile-search{margin-top:2px}
+ .vd-search{margin-top:2px}
  .hero-slide{min-height:245px}
  .hero-image img{height:clamp(245px,69vw,380px)}
 }
@@ -206,3 +206,76 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @keyframes hero-slide-in{from{opacity:.65;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 .hero{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.hero-slide:not([hidden]){animation:none}}
+
+/* Typography and surfaces */
+@font-face{font-family:Poppins;src:url("assets/poppins-400.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("assets/poppins-600.woff") format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Chaparral Pro";src:url("assets/chaparral-italic.otf") format("opentype");font-style:italic;font-weight:400;font-display:swap}
+:root{--font-sans:Poppins,Arial,sans-serif;--font-subtitle:"Chaparral Pro",Georgia,serif;--font-display:"New York",Georgia,serif}
+body{font-size:15px;line-height:1.55}
+.hero h2,.editorial-section h2,.vd-shelf h2,.vd-newsletter h2,.vd-footer-grid h3{font-family:var(--font-display);font-weight:400}
+.vd-footer-grid h3{letter-spacing:.015em;text-transform:none}
+.vd-shelf>p,.editorial-section .vm-section-heading>p,.vd-newsletter h2+p{font-family:var(--font-subtitle);font-size:clamp(16px,2vw,21px);line-height:1.38}
+.olive-quote p,.site-footer .footer-slogan{font-family:var(--font-subtitle);font-style:italic;font-weight:400}
+.vd-nav .vd-menu,.vd-outline,.vd-help,.vd-nav .vd-buy{font-family:var(--font-sans);font-weight:600}
+.vd-newsletter{background:#faf7f1}
+
+/* The dots are part of the banner; pause is available on keyboard focus. */
+.hero-controls{position:absolute;z-index:2;inset:auto 0 9px;min-height:28px;gap:7px;pointer-events:none;color:#fff3d3}
+.hero-controls button{width:26px;height:26px;pointer-events:auto}
+.hero-controls [data-slide-to]::before{width:9px;height:9px;box-shadow:0 0 0 2px #47072c80}
+.hero-controls .hero-pause{position:absolute;left:calc(50% + 48px);opacity:0}
+.hero-controls .hero-pause:focus-visible{opacity:1;background:#47072c;border-radius:6px}
+.hero-slide>div{padding-bottom:49px}
+
+/* Product photography blends into the card's warm paper surface. */
+.vd-track,.vm-pairings-track{-ms-overflow-style:none;scrollbar-width:none}
+.vd-track::-webkit-scrollbar,.vm-pairings-track::-webkit-scrollbar{display:none;width:0;height:0}
+.vd-carousel .vd-track{margin-inline:40px;gap:12px;padding:3px 2px 7px}
+#videira-vitrines .vm-product-card{background:#f5eee4;border:1px solid #e6dbce;border-radius:16px;color:#352a2c;min-height:0}
+#videira-vitrines .sf-wine-visual{height:clamp(150px,18vw,242px);padding:14px;background:radial-gradient(ellipse at 50% 22%,#faf4ec,#ead8c5)}
+#videira-vitrines .wine-photo{mix-blend-mode:multiply}
+#videira-vitrines .vm-country-band{background:#efe3d7;color:#58384a;justify-content:flex-start;padding:6px 10px;font-size:10px}
+#videira-vitrines .vm-card-volume{background:#f7ebde;color:#47072c;padding:2px 6px;border-radius:999px}
+#videira-vitrines .sf-wine-info{padding:11px;gap:10px}
+#videira-vitrines .vm-card-title h3{font-family:var(--font-sans);font-size:clamp(12px,1.2vw,16px);font-weight:600;line-height:1.36;color:#47072c}
+#videira-vitrines .vm-card-vendor{font-family:var(--font-subtitle);font-size:14px;color:#624b48}
+#videira-vitrines .vm-card-facts{font-size:10px;line-height:1.5;color:#594c4a}
+#videira-vitrines .vm-card-facts strong,#videira-vitrines .vm-card-payment strong,#videira-vitrines .vm-card-payment b{font-weight:600}
+#videira-vitrines .vm-card-purchase{border-top:1px solid #ded0c3;padding-top:8px}
+#videira-vitrines .sf-wine-price>strong{font-family:var(--font-subtitle);font-weight:700;font-size:clamp(18px,2vw,25px);line-height:1.2}
+#videira-vitrines .vm-quantity{background:#f8f1e8;border-color:#d9c7b8;border-radius:999px}
+#videira-vitrines .vm-quantity input{border:0;outline-offset:1px;padding:0;width:26px;color:#47072c;font-size:12px}
+#videira-vitrines .sf-add{border-radius:999px;background:#47072c;font-weight:600;padding-inline:8px}
+.vd-carousel button[data-vd-step]{width:34px;height:34px;top:calc(50% - 17px);border-color:#e6dbce;background:#f8f1e8;color:#47072c}
+.vd-carousel button[data-vd-step]:disabled{opacity:.35}
+.vd-carousel button[data-vd-step]:hover:not(:disabled){background:#47072c;color:#fff}
+.vd-carousel button[data-vd-step] svg{width:17px;height:17px}
+
+/* Search and dropdown share the desktop navigation row. */
+.vd-pop summary::after{width:7px;height:7px;border-width:0 1.5px 1.5px 0;border-radius:1px;transition:transform .18s ease}
+.vd-nav .vd-pop ul{background:#fffaf3;border:1px solid #e8d9c8;padding:7px;min-width:172px;box-shadow:0 14px 28px #47072c22}
+.vd-pop li a{padding:9px 11px}
+@media(min-width:901px){
+ .header-shell{max-width:1320px}
+ .site-header .vd-nav{gap:clamp(8px,1.2vw,18px)}
+ .vd-nav .vd-menu{gap:clamp(8px,1.3vw,20px);font-size:clamp(10px,1.05vw,13px);letter-spacing:.02em}
+ .vd-nav .vd-logo{width:clamp(88px,10vw,126px)}
+ .vd-nav .vd-actions{order:4;gap:clamp(2px,.6vw,10px)}
+ .vd-nav .vd-icon-link{width:32px}
+ .vd-nav .vd-search{order:3;display:flex;align-items:center;gap:7px;flex:1 1 110px;max-width:270px;min-width:110px;border:1px solid #47072c42;border-radius:999px;padding:3px 4px 3px 10px;background:#fff8}
+ .vd-search input[type=search]{flex:1;min-width:0;width:0;background:transparent;color:inherit;font-size:11px}
+ .vd-search button{border-radius:999px;background:#47072c;color:#fff;padding:6px 8px;font-size:10px}
+}
+@media(max-width:650px){
+ .vd-carousel .vd-track{margin-inline:23px}
+ .vd-carousel button[data-vd-step]{width:23px;height:29px;border-radius:10px;top:calc(50% - 15px)}
+ .vd-carousel button[data-vd-step] svg{width:14px;height:14px}
+ #videira-vitrines .sf-wine-info{padding:8px}
+ #videira-vitrines .sf-wine-visual{height:clamp(124px,39vw,190px);padding:8px}
+ #videira-vitrines .vm-buy-row{display:grid;grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.vd-pop summary::after{transition:none}}
+
+.hero-slide:has(.hero-image){min-height:0}
+.hero-image img{height:auto;object-fit:initial}
