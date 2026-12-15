@@ -17,6 +17,7 @@ Product card on the editorial home.
 {%- assign grapes = grapes | strip -%}
 {%- assign volume = volume | strip -%}
 <article class="sf-wine-card vm-product-card">
+  {% render 'videira-wishlist-card', product: product %}
   <a class="vd-product-link" href="{{ product.url | escape }}">
     <div class="sf-wine-visual">
       {% if product.featured_image %}

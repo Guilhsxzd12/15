@@ -1,14 +1,34 @@
 {% render 'section-customization', section: section %}
-<section id="{{ section.settings.anchor | default: 'bodegas' | escape }}" class="vm-brands vm-container" data-horizontal-carousel style="--producer-logo-height:{{ section.settings.logo_height }}px"><div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div><div class="vm-row-wrap"><div class="vm-inline-controls"><button type="button" data-row-prev aria-label="Produtores anteriores">{% render 'menu-icon', name: 'chevron' %}</button><button type="button" data-row-next aria-label="Próximos produtores">{% render 'menu-icon', name: 'chevron' %}</button></div><div class="vm-brand-track" data-row-track tabindex="0" aria-label="Produtores de vinho">{% if section.blocks.size > 0 %}{% for block in section.blocks %}<a class="vm-producer-tile{% if block.settings.logo %} vm-producer-has-logo{% endif %}" href="{% if block.settings.link != blank %}{{ block.settings.link }}{% else %}{{ routes.all_products_collection_url }}?view=descobrir&amp;produtor={{ block.settings.title | url_encode }}{% endif %}" {{ block.shopify_attributes }}>{% if block.settings.logo %}{{ block.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: block.settings.title }}{% endif %}{% if section.settings.show_names or block.settings.logo == blank %}<span>{{ block.settings.title | escape }}</span>{% endif %}</a>{% endfor %}{% else %}{% for vendor in shop.vendors %}<a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;produtor={{ vendor | url_encode }}"><span>{{ vendor | escape }}</span></a>{% endfor %}{% endif %}</div></div></section>
+<section class="vd-bodegas" id="{{ section.settings.anchor | default: 'bodegas' | escape }}" aria-labelledby="vd-bodegas-{{ section.id }}" style="--producer-logo-height: {{ section.settings.logo_height }}px">
+  <h2 id="vd-bodegas-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+  <div class="vd-carousel">
+    <button type="button" data-vd-step="-1" aria-label="Bodegas anteriores">{% render 'menu-icon', name: 'chevron' %}</button>
+    <div class="vd-track" tabindex="0" aria-label="Bodegas">
+      {% for block in section.blocks %}
+        <a class="vm-producer-tile" href="{% if block.settings.link != blank %}{{ block.settings.link | escape }}{% else %}{{ routes.all_products_collection_url }}?view=descobrir&amp;produtor={{ block.settings.title | url_encode }}{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.logo != blank %}
+            {{ block.settings.logo | image_url: width: 320 | image_tag: loading: 'lazy', widths: '120,240,320', alt: block.settings.title }}
+          {% endif %}
+          {% if section.settings.show_names or block.settings.logo == blank %}<span>{{ block.settings.title | escape }}</span>{% endif %}
+        </a>
+      {% else %}
+        {% for vendor in shop.vendors %}
+          <a class="vm-producer-tile" href="{{ routes.all_products_collection_url }}?view=descobrir&amp;produtor={{ vendor | url_encode }}"><span>{{ vendor | escape }}</span></a>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <button type="button" data-vd-step="1" aria-label="Próximas bodegas">{% render 'menu-icon', name: 'chevron' %}</button>
+  </div>
+</section>
 {% schema %}
 {
-  "name": "Videira · Produtores",
+  "name": "Videira · Bodegas",
   "settings": [
     {
       "type": "text",
       "id": "title",
       "label": "Título",
-      "default": "Produtores"
+      "default": "Bodegas"
     },
     {
       "type": "text",
@@ -99,7 +119,7 @@
   ],
   "presets": [
     {
-      "name": "Videira · Produtores",
+      "name": "Videira · Bodegas",
       "blocks": [
         {
           "type": "producer"

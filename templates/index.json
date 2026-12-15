@@ -51,6 +51,103 @@
     },
     "newsletter": {
       "type": "videira-nova-newsletter"
+    },
+    "bodegas": {
+      "type": "videira-home-producers",
+      "blocks": {
+        "producer_XmyFHx": {
+          "type": "producer",
+          "settings": {
+            "title": "Catena",
+            "logo": "shopify://shop_images/images_2.png",
+            "link": ""
+          }
+        },
+        "producer2": {
+          "type": "producer",
+          "settings": {
+            "title": "Gascón",
+            "logo": "shopify://shop_images/IMG_0230.png",
+            "link": ""
+          }
+        },
+        "producer3": {
+          "type": "producer",
+          "settings": {
+            "title": "Martino",
+            "logo": "shopify://shop_images/martino-wines-logo-negro.webp",
+            "link": ""
+          }
+        },
+        "producer6": {
+          "type": "producer",
+          "settings": {
+            "title": "Puna",
+            "logo": "shopify://shop_images/Logo.png",
+            "link": ""
+          }
+        },
+        "producer8": {
+          "type": "producer",
+          "settings": {
+            "title": "Zuccardi",
+            "logo": "shopify://shop_images/turismo-logo-zuccardi.png",
+            "link": ""
+          }
+        },
+        "becas": {
+          "type": "producer",
+          "settings": {
+            "title": "Becas",
+            "logo": "shopify://shop_images/becas-logo.jpg"
+          }
+        },
+        "ponto_nero": {
+          "type": "producer",
+          "settings": {
+            "title": "Ponto Nero",
+            "logo": "shopify://shop_images/pontonero.png"
+          }
+        },
+        "susana_balbo": {
+          "type": "producer",
+          "settings": {
+            "title": "Susana Balbo",
+            "logo": "shopify://shop_images/susana-balbo.jpg"
+          }
+        },
+        "casa_valduga": {
+          "type": "producer",
+          "settings": {
+            "title": "Casa Valduga",
+            "logo": "shopify://shop_images/images.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "producer_XmyFHx",
+        "producer2",
+        "producer3",
+        "producer6",
+        "producer8",
+        "becas",
+        "ponto_nero",
+        "susana_balbo",
+        "casa_valduga"
+      ],
+      "settings": {
+        "title": "Bodegas",
+        "anchor": "bodegas",
+        "logo_height": 56,
+        "show_names": true,
+        "section_background": "",
+        "section_text": "",
+        "custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
     }
   },
   "order": [
@@ -62,6 +159,7 @@
     "frase",
     "espumantes",
     "frisantes",
+    "bodegas",
     "newsletter"
   ]
 }

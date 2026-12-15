@@ -241,7 +241,7 @@
 
 document.addEventListener('click', event => {
   const card = event.target.closest('[data-product-card-link]');
-  if (!card || event.defaultPrevented || event.target.closest('a, button, input, form, select, label, summary')) return;
+  if (!card || event.defaultPrevented || event.target.closest('a, button, input, form, select, label, summary, wl-card-button')) return;
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || window.getSelection()?.toString()) return;
   card.querySelector('.vm-card-title')?.click();
 });

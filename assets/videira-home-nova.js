@@ -148,7 +148,7 @@ function setupBanner(slider) {
 
 // Reveal each heading once. Keep content visible without JavaScript.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .vd-related > h2, .olive-quote > p, .vd-newsletter h2');
+  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .vd-bodegas > h2, .vd-related > h2, .olive-quote > p, .vd-newsletter h2');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target, isIntersecting}) => {
       if (!isIntersecting) return;

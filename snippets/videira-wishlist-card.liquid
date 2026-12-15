@@ -1,0 +1,5 @@
+{% doc %}
+Themivo wishlist control for a product card.
+@param {product} product - Shopify product shown on this card.
+{% enddoc %}
+<wl-card-button class="vd-wishlist-card" product-id="{{ product.id }}" variant-id="{{ product.selected_or_first_available_variant.id }}"></wl-card-button>
