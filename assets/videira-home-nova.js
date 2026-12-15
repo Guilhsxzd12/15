@@ -145,3 +145,16 @@ function setupBanner(slider) {
   updatePlayback();
 
 }
+
+// Reveal each heading once. Keep content visible without JavaScript.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .olive-quote > p, .vd-newsletter h2');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('vd-revealed');
+      observer.unobserve(target);
+    });
+  }, { threshold: .28 });
+  headings.forEach(heading => observer.observe(heading));
+}

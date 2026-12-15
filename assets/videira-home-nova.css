@@ -580,3 +580,123 @@ body{font-size:15px;line-height:1.55}
 #videira-store.videira-interior .pd-breadcrumb [aria-current="page"] {
   color: #47072c;
 }
+
+/* Product facts and brand alignment */
+.site-footer .vd-footer-brand {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.site-footer .vd-footer-logo {
+  width: clamp(128px, 12vw, 168px);
+  margin-bottom: 8px;
+}
+.site-footer .vd-social a {
+  display: grid;
+  grid-template-columns: 20px auto;
+  gap: 8px;
+  align-items: center;
+}
+.site-footer .vd-social svg {
+  width: 20px;
+  height: 20px;
+}
+.videira-home-nova .sf-wine-visual .vm-card-volume {
+  background: transparent;
+  color: #654858;
+  font-variant-numeric: tabular-nums;
+}
+.vd-card-origin,
+#videira-store.videira-interior .vm-country-band {
+  background: #7e871a21 !important;
+  color: #475011 !important;
+}
+.vd-card-origin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.vd-card-origin svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.vd-card-facts {
+  display: grid;
+  gap: 2px;
+  padding-top: 4px;
+  color: #584e4b;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.vd-card-facts span {
+  color: #714e61;
+}
+@media (max-width: 900px) {
+  .site-footer .vd-footer-brand {
+    justify-items: center;
+  }
+  .site-footer .vd-social {
+    justify-items: start;
+  }
+}
+
+/* Entrance, image scale, and link underline from the visual reference. */
+@media (prefers-reduced-motion: no-preference) {
+  .vd-revealed,
+  .hero-slide:not([hidden]) h2,
+  .hero-slide:not([hidden]) p,
+  .hero-slide:not([hidden]) a {
+    animation: videira-reveal .55s cubic-bezier(.22,.68,.2,1) both;
+  }
+  .hero-slide:not([hidden]) p { animation-delay: .08s; }
+  .hero-slide:not([hidden]) a { animation-delay: .16s; }
+  .vd-nav .vd-pop[open] ul { animation: videira-reveal .2s ease-out both; }
+  .vm-food-photo svg,
+  .vm-product-card .wine-photo {
+    transition: transform .5s cubic-bezier(.22,.68,.2,1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vd-track:not(.is-dragging) .vm-product-card:is(:hover, :focus-within) .wine-photo,
+    .vm-pairings-track:not(.is-dragging) a:is(:hover, :focus-visible) .vm-food-photo svg {
+      transform: scale(1.045);
+    }
+  }
+}
+@keyframes videira-reveal {
+  from { opacity: .55; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 901px) {
+  .vd-menu > a,
+  .vd-pop > summary {
+    position: relative;
+  }
+  .vd-menu > a::before,
+  .vd-pop > summary::before {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .vd-menu > a:is(:hover, :focus-visible)::before,
+  .vd-pop > summary:is(:hover, :focus-visible)::before {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vd-menu > a::before,
+    .vd-pop > summary::before {
+      transition: transform .25s ease-out;
+    }
+  }
+}

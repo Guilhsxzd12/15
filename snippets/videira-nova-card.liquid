@@ -6,16 +6,38 @@ Product card on the editorial home.
 {%- assign amount = variant.price | default: product.price -%}
 {%- capture stock -%}{% render 'stock-available', variant: variant %}{%- endcapture -%}
 {%- assign stock = stock | strip -%}
+{%- capture country -%}{% render 'product-fact', product: product, field: 'country' %}{%- endcapture -%}
+{%- capture region -%}{% render 'product-fact', product: product, field: 'region' %}{%- endcapture -%}
+{%- capture wine_type -%}{% render 'product-fact', product: product, field: 'type' %}{%- endcapture -%}
+{%- capture grapes -%}{% render 'product-fact', product: product, field: 'grape' %}{%- endcapture -%}
+{%- capture volume -%}{% render 'product-fact', product: product, field: 'volume' %}{%- endcapture -%}
+{%- assign country = country | strip -%}
+{%- assign region = region | strip -%}
+{%- assign wine_type = wine_type | strip -%}
+{%- assign grapes = grapes | strip -%}
+{%- assign volume = volume | strip -%}
 <article class="sf-wine-card vm-product-card">
   <a class="vd-product-link" href="{{ product.url | escape }}">
     <div class="sf-wine-visual">
       {% if product.featured_image %}
         {{ product.featured_image | image_url: width: 640 | image_tag: class: 'wine-photo', loading: 'lazy', widths: '180,360,540,640', sizes: '(max-width: 650px) 45vw, 260px', alt: product.title }}
       {% endif %}
+      {% if volume != blank %}<span class="vm-card-volume">{{ volume }}</span>{% endif %}
     </div>
+    {% if country != blank %}
+      <div class="vd-card-origin">{% render 'technical-icon', name: 'country' %}<span>{{ country }}</span></div>
+    {% endif %}
     <div class="sf-wine-info">
       <h3>{{ product.title | escape }}</h3>
       <p class="vm-card-vendor">{{ product.vendor | escape }}</p>
+      {% if wine_type != blank or grapes != blank or region != blank %}
+        <div class="vd-card-facts">
+          {% if wine_type != blank or grapes != blank %}
+            <p>{{ wine_type }}{% if wine_type != blank and grapes != blank %} · {% endif %}{{ grapes }}</p>
+          {% endif %}
+          {% if region != blank %}<p><span>Região</span> {{ region }}</p>{% endif %}
+        </div>
+      {% endif %}
       <div class="vm-card-purchase">
         <strong>{{ amount | money }}</strong>
         {% assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 %}
