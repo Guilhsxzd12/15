@@ -3,6 +3,7 @@
   const nav = document.querySelector('.vd-nav');
   const toggle = nav.querySelector('.vd-menu-toggle');
   const groups = [...nav.querySelectorAll('.vd-pop')];
+  const mobileNav = matchMedia('(max-width: 900px)');
   function setMenu(open) {
     nav.toggleAttribute('data-menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -10,6 +11,13 @@
     if (!open) groups.forEach(group => group.open = false);
   }
   toggle.addEventListener('click', () => setMenu(!nav.hasAttribute('data-menu-open')));
+  nav.querySelector('.vd-menu').addEventListener('click', event => {
+    if (event.target.closest('a') && mobileNav.matches) setMenu(false);
+  });
+  mobileNav.addEventListener('change', () => setMenu(false));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) setMenu(false);
+  });
   groups.forEach(group => group.addEventListener('toggle', () => {
     if (group.open) groups.filter(other => other !== group).forEach(other => other.open = false);
   }));
@@ -139,6 +147,33 @@ function setupBanner(slider) {
     button.addEventListener('click', () => { showSlide(index); scheduleSlide(); });
   });
   pauseButton.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+  let gesture = null;
+  let swiped = false;
+  slider.addEventListener('touchstart', event => {
+    swiped = false;
+    if (event.touches.length !== 1 || event.target.closest('button')) {
+      gesture = null;
+      return;
+    }
+    const touch = event.touches[0];
+    gesture = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+  slider.addEventListener('touchcancel', () => { gesture = null; }, { passive: true });
+  slider.addEventListener('touchend', event => {
+    if (!gesture || event.touches.length) return;
+    const touch = event.changedTouches[0];
+    const x = touch.clientX - gesture.x;
+    const y = touch.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(x) < 42 || Math.abs(x) < Math.abs(y) * 1.3) return;
+    swiped = true;
+    showSlide(active + (x < 0 ? 1 : -1));
+    scheduleSlide();
+  }, { passive: true });
+  slider.addEventListener('click', event => {
+    if (swiped && event.detail && event.target.closest('a')) event.preventDefault();
+    swiped = false;
+  }, true);
   slider.addEventListener('focusin', scheduleSlide);
   slider.addEventListener('focusout', () => setTimeout(scheduleSlide, 0));
   document.addEventListener('visibilitychange', scheduleSlide);

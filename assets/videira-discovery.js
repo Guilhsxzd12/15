@@ -4,7 +4,7 @@
  const requestedFacet=initial.get('faceta');
  const sidebar=root.querySelector('[data-catalog-facets]');
  const wideCatalog=window.matchMedia('(min-width: 1024px)');
- if(sidebar&& (wideCatalog.matches||['uva','produtor','tipo'].includes(requestedFacet)))sidebar.open=true;
+ if(sidebar&& (wideCatalog.matches||['uva','produtor','tipo','pais'].includes(requestedFacet)))sidebar.open=true;
  wideCatalog.addEventListener('change',event=>{if(event.matches&&sidebar)sidebar.open=true;});
  if(initial.get('modo')==='pontuacoes'||initial.has('critico')||initial.has('nota')){location.replace(root.dataset.catalogUrl);return;}
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),typeKey=s=>({rosado:'rose',rosada:'rose',espumantes:'espumante','vinho espumante':'espumante',sparkling:'espumante','sparkling wine':'espumante','white wine':'branco',white:'branco','vinho branco':'branco','red wine':'tinto',red:'tinto','vinho tinto':'tinto',tintos:'tinto',brancos:'branco'})[norm(s)]||norm(s),grapeKey=s=>norm(s)==='shiraz'||norm(s)==='syrah shiraz'?'syrah':norm(s);

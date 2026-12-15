@@ -1215,3 +1215,43 @@ body.videira-home-nova,
 @media (prefers-reduced-motion: no-preference) {
   .vd-bodegas .vm-producer-tile { transition: border-color .2s ease, background-color .2s ease; }
 }
+
+/* Keep touch gestures native on the rails and reserve horizontal swipes for the hero. */
+.hero { touch-action: pan-y pinch-zoom; }
+.vd-carousel .vd-track { overscroll-behavior-inline: contain; }
+.site-header .vd-menu .vd-menu-buy { display: none; }
+@media (pointer: coarse) {
+  .vd-carousel .vd-track { touch-action: pan-x pan-y pinch-zoom; }
+}
+@media (max-width: 900px) {
+  .site-header .vd-menu {
+    max-height: min(65vh, calc(100dvh - var(--header-h) - 16px));
+    overscroll-behavior-y: contain;
+  }
+  .site-header .vd-nav :is(.vd-icon-link, .vd-menu-toggle) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .site-header .vd-nav .vd-buy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .vd-nav .vd-search input[type="search"],
+  #videira-store.videira-interior :is(.vm-facet-prices input, .vm-shipping-quote input, .vm-cart-quantity input) {
+    font-size: 16px !important;
+  }
+  .vd-help {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .vd-help span { display: none; }
+  body:has(.vd-nav[data-menu-open]) .vd-help { visibility: hidden; }
+}
+@media (max-width: 380px) {
+  .site-header .vd-menu .vd-menu-buy { display: flex; }
+  .site-header .vd-nav .vd-actions .vd-buy { display: none; }
+}

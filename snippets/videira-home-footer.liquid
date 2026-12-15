@@ -29,4 +29,4 @@
 </div>
 <p class="vd-copyright">© Videira Vinhoteca · {% if settings.company_cnpj != blank %}CNPJ {{ settings.company_cnpj | escape }}{% endif %} · Todos os direitos reservados.</p>
 </div></footer>
-{% if settings.whatsapp != blank %}<a class="vd-help" href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer">{% render 'social-icon', name: 'whatsapp' %}<span>Precisa de ajuda?</span></a>{% endif %}
+{% if settings.whatsapp != blank %}<a class="vd-help" aria-label="Precisa de ajuda? Fale pelo WhatsApp" href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer">{% render 'social-icon', name: 'whatsapp' %}<span>Precisa de ajuda?</span></a>{% endif %}
