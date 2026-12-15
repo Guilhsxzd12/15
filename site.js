@@ -30,11 +30,6 @@ document.addEventListener('click', event => {
     const distance = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
     track.scrollBy({left:Number(step.dataset.vdStep)*distance, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
-  const quantity = event.target.closest('#videira-vitrines [data-quantity-step]');
-  if (quantity) {
-    const input = quantity.closest('.vm-quantity').querySelector('input');
-    Number(quantity.dataset.quantityStep)>0 ? input.stepUp() : input.stepDown();
-  }
 });
 
 document.querySelectorAll('.vd-carousel').forEach(carousel => {

@@ -279,3 +279,100 @@ body{font-size:15px;line-height:1.55}
 
 .hero-slide:has(.hero-image){min-height:0}
 .hero-image img{height:auto;object-fit:initial}
+
+/* Open product cards with a single outline. */
+#videira-vitrines .vm-product-card {
+  background: transparent;
+  border: 1px solid #ded3d7;
+  border-radius: 14px;
+}
+.vd-product-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.vd-product-link:focus-visible {
+  outline-offset: -3px;
+}
+#videira-vitrines .vm-product-card:is(:hover, :focus-within) {
+  border-color: #9e7186;
+}
+#videira-vitrines .sf-wine-visual {
+  background: transparent;
+  height: clamp(130px, 18vw, 235px);
+}
+#videira-vitrines .sf-wine-info {
+  padding: 8px 13px 14px;
+  gap: 3px;
+}
+#videira-vitrines .sf-wine-info h3 {
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #47072c;
+}
+#videira-vitrines .vm-card-purchase {
+  border: 0;
+  padding-top: 8px;
+  color: #47072c;
+}
+#videira-vitrines .vm-card-purchase > strong {
+  font: 700 clamp(18px, 2vw, 24px)/1.2 var(--font-subtitle);
+}
+#videira-vitrines .vm-card-purchase > p {
+  font-size: 11px;
+  color: #624b48;
+}
+
+.site-footer .vd-footer-grid {
+  grid-template-columns: 1.1fr .75fr .95fr 1.75fr;
+}
+
+@media (min-width: 901px) {
+  .header-shell {
+    max-width: 1220px;
+  }
+  .site-header .vd-nav {
+    display: grid;
+    grid-template-columns: auto max-content minmax(125px, 1fr) auto;
+    gap: clamp(12px, 2vw, 30px);
+    min-height: 72px;
+    padding-inline: clamp(17px, 2.3vw, 34px);
+    border-radius: 26px;
+  }
+  .site-header.is-scrolled .vd-nav {
+    background: #fffdfa;
+    border-color: #47072c25;
+  }
+  .vd-nav .vd-menu {
+    gap: clamp(10px, 1.4vw, 20px);
+  }
+  .vd-nav .vd-search {
+    width: 100%;
+    max-width: 310px;
+    justify-self: end;
+    min-height: 38px;
+    background: #f9f5f1;
+  }
+  .vd-search button {
+    padding-inline: 12px;
+  }
+  .vd-nav .vd-actions {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-footer .vd-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .site-footer .vd-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  #videira-vitrines .sf-wine-info {
+    padding-inline: 9px;
+  }
+}
