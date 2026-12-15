@@ -157,4 +157,18 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     });
   }, { threshold: .28 });
   headings.forEach(heading => observer.observe(heading));
+
+  const cardObserver = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting || target.closest('.is-dragging')) return;
+      target.classList.add('vd-revealed-card');
+      cardObserver.unobserve(target);
+    });
+  }, { threshold: .25 });
+  document.querySelectorAll('.vd-shelf').forEach(shelf => {
+    shelf.querySelectorAll('.vm-product-card').forEach((card, index) => {
+      card.style.setProperty('--vd-card-delay', (Math.min(index, 3) * 65) + 'ms');
+      cardObserver.observe(card);
+    });
+  });
 }

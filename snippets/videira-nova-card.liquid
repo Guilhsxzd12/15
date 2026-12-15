@@ -60,7 +60,7 @@ Product card on the editorial home.
     {% if stock == 'true' %}
       <a class="vd-buy-card" href="{{ product.url | escape }}">Comprar</a>
       {% if product.has_only_default_variant %}
-        {% form 'product', product %}
+        {% form 'product', product, data-shopify-add: '', data-cart-stay: '' %}
           <input type="hidden" name="id" value="{{ variant.id }}">
           <input type="hidden" name="quantity" value="1">
           <input type="hidden" name="return_to" value="{{ routes.cart_url }}">

@@ -700,3 +700,105 @@ body{font-size:15px;line-height:1.55}
     }
   }
 }
+
+/* The same typography is used in the editorial home and in the store. */
+:root { --font-sans: "Chaparral Pro", Georgia, serif; }
+body.videira-interior,
+#videira-store.videira-interior {
+  font-family: var(--font-subtitle);
+}
+#videira-store.videira-interior :is(main, .site-header, .site-footer) :is(p, a, button, input, select, label, summary, dt, dd, small, span, h3, h4, h5, h6),
+.videira-home-nova :is(button, input, select, label, summary) {
+  font-family: var(--font-subtitle) !important;
+}
+#videira-store.videira-interior :is(main, .site-footer) :is(h1, h2),
+#videira-store.videira-interior .site-footer h3 {
+  font-family: var(--font-display) !important;
+}
+
+.vd-card-origin,
+#videira-store.videira-interior .vm-country-band {
+  background: var(--videira-gradiente-verde) !important;
+  color: #fff !important;
+  font-size: 14px !important;
+}
+.videira-home-nova .sf-wine-info h3 {
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+.videira-home-nova .vm-card-vendor,
+.videira-home-nova .vd-card-facts,
+#videira-store.videira-interior .vm-product-card :is(.vm-card-vendor, .ux-card-type, .vm-card-facts, .vm-card-payment, .ux-payment-terms) {
+  font-size: clamp(13px, 1.1vw, 16px) !important;
+  line-height: 1.3;
+}
+#videira-store.videira-interior .vm-product-card .vm-card-title h3 {
+  font-size: clamp(16px, 1.6vw, 22px) !important;
+  line-height: 1.27;
+}
+.videira-home-nova .vm-card-purchase > p {
+  font-size: 14px;
+}
+.videira-home-nova .sf-wine-visual {
+  height: clamp(128px, 16vw, 215px);
+}
+.vd-help:is(:hover, :focus-visible) {
+  background: var(--videira-gradiente-verde);
+  color: #fff;
+}
+.vd-help:is(:hover, :focus-visible) svg {
+  color: #fff;
+}
+.vd-cart-link {
+  position: relative;
+}
+.vd-cart-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 3px;
+  border-radius: 999px;
+  background: #47072c;
+  color: #fff;
+  font: 700 12px/1 var(--font-subtitle);
+}
+.site-header:not(.is-scrolled) .vd-cart-count {
+  background: var(--gold);
+  color: #47072c;
+}
+.sf-toast:not(:empty):not(.vd-hidden) {
+  position: fixed;
+  z-index: 100;
+  right: 16px;
+  bottom: 16px;
+  max-width: min(340px, calc(100% - 32px));
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #47072c;
+  color: #fff;
+}
+@keyframes vd-counter-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.24); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vd-counter-updated { animation: vd-counter-pop .3s ease-out; }
+  .vd-help, .vd-buy-card, .vd-add-card, .vd-outline {
+    transition: transform .23s ease, background-color .23s ease, color .23s ease;
+  }
+  .vd-help:hover, .vd-buy-card:hover, .vd-add-card:hover, .vd-outline:hover {
+    transform: translateY(-2px);
+  }
+  .vd-revealed-card {
+    animation: videira-reveal .58s cubic-bezier(.22,.68,.2,1) both;
+    animation-delay: var(--vd-card-delay, 0ms);
+  }
+}
+
+#videira-store.videira-interior,
+#videira-store.videira-interior :is(.vd-nav, .vd-search, .sf-wine-price > strong, .vm-cart-grand-total strong, .pd-price strong) {
+  font-family: var(--font-subtitle) !important;
+}

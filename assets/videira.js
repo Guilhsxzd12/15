@@ -23,7 +23,38 @@
       });
     });
     let statusTimer;
-    const report = (message,cartLink=false) => { clearTimeout(statusTimer);status.replaceChildren(document.createTextNode(message));if(cartLink){const link=document.createElement('a');link.href=config.cart;link.textContent='Ver carrinho';status.append(link);}statusTimer=setTimeout(()=>status.replaceChildren(),5000); };
+    const report = (message, visuallyHidden = false) => {
+      clearTimeout(statusTimer);
+      status.classList.toggle('vd-hidden', visuallyHidden);
+      status.textContent = message;
+      statusTimer = setTimeout(() => status.replaceChildren(), 5000);
+    };
+    const updateCartCount = cart => {
+      if (!Number.isInteger(cart?.item_count)) return;
+      document.querySelectorAll('[data-cart-count]').forEach(counter => {
+        const changed = counter.textContent.trim() !== String(cart.item_count);
+        counter.textContent = String(cart.item_count);
+        counter.hidden = cart.item_count === 0;
+        const link = counter.closest('.vd-cart-link');
+        if (link) link.setAttribute('aria-label', 'Carrinho · ' + cart.item_count + (cart.item_count === 1 ? ' item' : ' itens'));
+        if (changed && !counter.hidden) {
+          counter.classList.remove('vd-counter-updated');
+          requestAnimationFrame(() => counter.classList.add('vd-counter-updated'));
+        }
+      });
+    };
+    document.addEventListener('videira:cart-updated', event => updateCartCount(event.detail?.cart));
+    let countRequest = 0;
+    const refreshCart = async () => {
+      const current = ++countRequest;
+      const response = await fetch(root + 'cart.js', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      if (!response.ok) throw new Error(config.cartError);
+      const cart = await response.json();
+      if (current === countRequest) document.dispatchEvent(new CustomEvent('videira:cart-updated', { detail: { count: cart.item_count, cart } }));
+    };
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && document.querySelector('[data-cart-count]')) refreshCart().catch(() => {});
+    });
     const initializeCarousels = (scope = document) => {
       scope.querySelectorAll('.wc-section').forEach(section => {
         const row = section.querySelector('.wc-viewport');
@@ -84,13 +115,15 @@
         const data = await response.json();
         if (!response.ok) throw new Error(data.description || config.error);
         added = true;
-        report(config.added);
+        report(config.added, stay);
         if (localStatus) localStatus.textContent = config.added;
-        if(buyNow){window.location.assign(root+'checkout');}else if(stay){
-          try{const response=await fetch(root+'cart.js',{headers:{Accept:'application/json'}});if(response.ok){const cart=await response.json();document.querySelectorAll('[data-cart-count]').forEach(el=>{el.textContent=String(cart.item_count);el.hidden=cart.item_count===0;});document.dispatchEvent(new CustomEvent('videira:cart-updated',{detail:{count:cart.item_count,cart}}));}}catch{}
-          report(config.added,true);
-          const label=button.querySelector('[data-card-add-label]');if(label){label.textContent='Pronto';setTimeout(()=>{if(label.isConnected)label.textContent='Adicionar';},1600);}
-        }else window.location.assign(config.cart);
+        if (buyNow) {
+          window.location.assign(root + 'checkout');
+        } else if (stay) {
+          await refreshCart();
+        } else {
+          window.location.assign(config.cart);
+        }
       } catch (error) {
         const message = added ? config.added + ' ' + config.cartError : error.message || config.error;
         report(message);
