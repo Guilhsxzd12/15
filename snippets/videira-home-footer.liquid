@@ -1,12 +1,12 @@
 {% doc %}Footer for the editorial storefront home.{% enddoc %}
 <footer id="atendimento" class="site-footer"><div class="container mx-auto max-w-[1400px] relative z-10">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 mb-10 relative z-10 vd-footer-grid">
-  <div class="lg:col-span-4">
+  <div class="vd-footer-brand">
     <a class="vd-footer-logo" href="{{ routes.root_url }}" aria-label="Videira Vinhoteca — início"><img alt="Videira Vinhoteca" src="{{ 'logo-rodape.svg' | asset_url }}" width="1177" height="1337"></a>
     <p class="footer-slogan">Bons vinhos, melhores encontros.</p>
     <div class="vd-social">
-      <a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@videiravinhoteca</span></a>
-      <a href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.3L3 21l1.5-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 7.7c-.7-.5-1.2.1-1.3.8-.1 2.4 3.6 6.1 6 6.3.8.1 1.9-.7 1.7-1.5l-2.1-1-1 1c-1.3-.6-2.5-1.8-3-3l.8-.9L9 7.7Z"/></svg><span>WhatsApp</span></a>
+      {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>@videiravinhoteca</span></a>{% endif %}
+      {% if settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer">{% render 'social-icon', name: 'whatsapp' %}<span>WhatsApp</span></a>{% endif %}
     </div>
 
   </div>
@@ -15,7 +15,7 @@
     <ul><li><a href="{{ routes.root_url }}">Início</a></li><li><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;faceta=uva">Uvas</a></li><li><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;faceta=tipo">Tipos</a></li><li><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;faceta=pais">Países</a></li><li><a href="{{ routes.all_products_collection_url }}?view=informacoes">Sobre nós</a></li><li><a href="{{ routes.all_products_collection_url }}">Comprar</a></li></ul>
   </div>
 <nav class="vd-policy-column" aria-labelledby="vd-policy-title"><h3 id="vd-policy-title">Políticas</h3><ul>{% for policy in shop.policies %}{% if policy.url != blank %}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{% endif %}{% endfor %}</ul></nav>
-  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
+  <div class="vd-footer-commerce">
     <div>
       <h3>Formas de pagamento</h3>
       <ul class="vd-payment" aria-label="Bandeiras aceitas e Pix">{% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor %}{% if settings.card_pix_percent > 0 %}<li><svg role="img" aria-label="Pix" viewBox="0 0 64 32" width="64" height="32"><rect width="64" height="32" rx="5" fill="#fff"/><path d="M5 16l7-7c1-1 2-1 3 0l6 6c1 1 2 1 3 0l4-4 4 4c.5.6.5 1.4 0 2l-4 4-4-4c-1-1-2-1-3 0l-6 6c-1 1-2 1-3 0z" fill="#32bcad"/><text x="34" y="21" font-family="Arial,sans-serif" font-size="15" fill="#28383c">pix</text></svg></li>{% endif %}</ul>
@@ -30,4 +30,4 @@
 </div>
 <p class="vd-copyright">© Videira Vinhoteca · {% if settings.company_cnpj != blank %}CNPJ {{ settings.company_cnpj | escape }}{% endif %} · Todos os direitos reservados.</p>
 </div></footer>
-{% if settings.whatsapp != blank %}<a class="vd-help" href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.3L3 21l1.5-4.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 7.7c-.7-.5-1.2.1-1.3.8-.1 2.4 3.6 6.1 6 6.3.8.1 1.9-.7 1.7-1.5l-2.1-1-1 1c-1.3-.6-2.5-1.8-3-3l.8-.9L9 7.7Z"/></svg><span>Precisa de ajuda?</span></a>{% endif %}
+{% if settings.whatsapp != blank %}<a class="vd-help" href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer">{% render 'social-icon', name: 'whatsapp' %}<span>Precisa de ajuda?</span></a>{% endif %}

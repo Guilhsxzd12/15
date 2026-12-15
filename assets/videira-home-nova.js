@@ -97,46 +97,51 @@ document.querySelectorAll('.vd-carousel').forEach(carousel => {
 
 const header = document.querySelector('.site-header');
 function updateHeader() {
-  header.classList.toggle('is-scrolled', window.scrollY > 30);
+  header.classList.toggle('is-scrolled', document.body.classList.contains('videira-interior') || window.scrollY > 30);
 }
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
 const slider = document.querySelector('.hero');
-const slides = [...slider.querySelectorAll('[data-slide]')];
-const indicators = [...slider.querySelectorAll('[data-slide-to]')];
-const pauseButton = slider.querySelector('[data-slide-pause]');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let active = 0;
-let paused = reduceMotion.matches;
-let timer;
+if (slider) setupBanner(slider);
 
-function showSlide(index) {
-  active = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => { slide.hidden = i !== active; });
-  indicators.forEach((button, i) => {
-    if (i === active) button.setAttribute('aria-current', 'true');
-    else button.removeAttribute('aria-current');
-  });
-}
-function scheduleSlide() {
-  clearTimeout(timer);
-  if (window.Shopify?.designMode || paused || document.hidden || slider.matches(':focus-within')) return;
-  timer = setTimeout(() => {
-    showSlide(active + 1);
+function setupBanner(slider) {
+  const slides = [...slider.querySelectorAll('[data-slide]')];
+  const indicators = [...slider.querySelectorAll('[data-slide-to]')];
+  const pauseButton = slider.querySelector('[data-slide-pause]');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  let paused = reduceMotion.matches;
+  let timer;
+
+  function showSlide(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== active; });
+    indicators.forEach((button, i) => {
+      if (i === active) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (window.Shopify?.designMode || paused || document.hidden || slider.matches(':focus-within')) return;
+    timer = setTimeout(() => {
+      showSlide(active + 1);
+      scheduleSlide();
+    }, 15000);
+  }
+  function updatePlayback() {
+    pauseButton.textContent = paused ? '▶︎' : 'Ⅱ';
+    pauseButton.setAttribute('aria-label', paused ? 'Reproduzir banners' : 'Pausar banners');
     scheduleSlide();
-  }, 15000);
+  }
+  indicators.forEach((button, index) => {
+    button.addEventListener('click', () => { showSlide(index); scheduleSlide(); });
+  });
+  pauseButton.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+  slider.addEventListener('focusin', scheduleSlide);
+  slider.addEventListener('focusout', () => setTimeout(scheduleSlide, 0));
+  document.addEventListener('visibilitychange', scheduleSlide);
+  updatePlayback();
+
 }
-function updatePlayback() {
-  pauseButton.textContent = paused ? '▶︎' : 'Ⅱ';
-  pauseButton.setAttribute('aria-label', paused ? 'Reproduzir banners' : 'Pausar banners');
-  scheduleSlide();
-}
-indicators.forEach((button, index) => {
-  button.addEventListener('click', () => { showSlide(index); scheduleSlide(); });
-});
-pauseButton.addEventListener('click', () => { paused = !paused; updatePlayback(); });
-slider.addEventListener('focusin', scheduleSlide);
-slider.addEventListener('focusout', () => setTimeout(scheduleSlide, 0));
-document.addEventListener('visibilitychange', scheduleSlide);
-updatePlayback();

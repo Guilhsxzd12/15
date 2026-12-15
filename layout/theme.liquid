@@ -15,10 +15,7 @@
 
 
 <style>@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url('{{ 'poppins-300.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url('{{ 'poppins-400.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url('{{ 'poppins-600.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url('{{ 'poppins-700.woff' | asset_url }}') format('woff')}</style>
-{% if request.page_type == 'index' %}
-{{ 'videira-home-nova.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'videira-home-nova.js' | asset_url }}" defer></script>
-{% else %}
+{% unless request.page_type == 'index' %}
 {{ 'videira.css' | asset_url | stylesheet_tag }}
 {{ 'shopify-integration.css' | asset_url | stylesheet_tag }}
 {% if request.page_type == 'product' %}{{ 'videira-original-product.css' | asset_url | stylesheet_tag }}{% endif %}
@@ -32,7 +29,9 @@
   @font-face{font-family:'Boston Angel';font-style:normal;font-weight:400;font-display:swap;src:url('{{ 'boston-angel-regular.woff' | asset_url }}') format('woff')}
   #videira-store{--wine-card-radius:{{ settings.wine_card_radius | default: 5 }}px;--wine-card-photo-height:{{ settings.wine_card_photo_height | default: 220 }}px;--videira-hover-gold:{{ settings.gold_color | default: '#B59758' }}}
 </style>
-{% endif %}
+{% endunless %}
+{{ 'videira-home-nova.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'videira-home-nova.js' | asset_url }}" defer></script>
 {% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'search' or request.page_type == 'cart' %}<script src="{{ 'videira-commerce.js' | asset_url }}" defer></script>{% endif %}
 <style>:root{--vm-wine:{{ settings.wine_color | default: '#651242' }};--vm-gold:{{ settings.gold_color | default: '#b59758' }};--nv-wine:{{ settings.wine_color | default: '#651242' }};--nv-gold:{{ settings.gold_color | default: '#b59758' }};--nv-paper:{{ settings.paper_color | default: '#fcfaf6' }}}</style>
 <script src="{{ 'videira.js' | asset_url }}" defer></script>
@@ -40,12 +39,12 @@
 <script type="application/json" id="videira-config">{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ 'product.add' | t | json }},"soldOut":{{ 'product.sold_out' | t | json }},"added":{{ 'product.added' | t | json }},"error":{{ 'product.error' | t | json }},"cartError":{{ 'product.cart_error' | t | json }}}</script>
 {% render 'organization-schema' %}
 {{ content_for_header }}
-</head><body {% if request.page_type == 'index' %}class="videira-home-nova"{% else %}id="videira-store" class="storefront vm-store template-{{ request.page_type }}"{% endif %}>
+</head><body {% if request.page_type == 'index' %}class="videira-home-nova"{% else %}id="videira-store" class="storefront vm-store videira-interior template-{{ request.page_type }}"{% endif %}>
 <svg width="0" height="0" aria-hidden="true" class="vm-color-filter" style="position:absolute"><defs><filter id="videira-bordo" color-interpolation-filters="sRGB"><feFlood flood-color="#651242"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs></svg>
 <a class="sf-skip" href="#conteudo">{{ 'general.skip' | t }}</a>
-{% if request.page_type == 'index' %}{% render 'videira-home-nav' %}{% else %}{% sections 'header-group' %}{% endif %}
+{% render 'videira-home-nav' %}
 <main id="conteudo" class="{% if request.page_type == 'index' %}nv-home{% elsif request.page_type == 'product' %}pd-main{% endif %}">{{ content_for_layout }}</main>
-{% if request.page_type == 'index' %}{% render 'videira-home-footer' %}{% else %}{% sections 'footer-group' %}{% endif %}
+{% render 'videira-home-footer' %}
 {% render 'age-gate' %}
 <div class="sf-toast" role="status" aria-live="polite" data-cart-status></div>
 </body></html>

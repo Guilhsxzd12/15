@@ -420,3 +420,163 @@ body{font-size:15px;line-height:1.55}
 .vd-carousel [data-vd-step="-1"] .vm-menu-icon{rotate:-90deg;width:18px;height:18px}
 .vd-carousel [data-vd-step="1"] .vm-menu-icon{rotate:-90deg;width:18px;height:18px}
 .vd-add-card svg{width:19px;height:19px}
+
+/* Shared Videira identity across storefront templates. */
+.site-footer,
+.site-footer .vd-footer-grid,
+.site-footer .vd-copyright {
+  color: #fff;
+}
+.site-footer a,
+#videira-store .site-footer a {
+  color: #fff;
+}
+.site-footer a:is(:hover, :focus-visible),
+#videira-store .site-footer a:is(:hover, :focus-visible) {
+  color: var(--gold);
+}
+.site-footer .vd-social svg,
+.vd-help svg {
+  display: block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.site-footer .vd-footer-commerce {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.hero-slide > div {
+  padding-top: calc(var(--header-h) + clamp(25px, 4vw, 54px));
+}
+.hero-slide > div p {
+  font-family: var(--font-subtitle);
+  font-size: clamp(17px, 2.1vw, 25px);
+  margin: 0 auto 15px;
+  max-width: 36ch;
+}
+.hero-slide > div a {
+  background: #fff8e8;
+  border-color: transparent;
+  color: #47072c;
+  font-weight: 600;
+}
+.hero-slide > div a:is(:hover, :focus-visible) {
+  background: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .site-footer .vd-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 14px;
+    text-align: center;
+  }
+  .site-footer .vd-footer-brand,
+  .site-footer .vd-footer-commerce {
+    grid-column: 1 / -1;
+  }
+  .site-footer .vd-footer-logo {
+    margin-inline: auto;
+  }
+  .site-footer .vd-social {
+    justify-items: center;
+  }
+  .site-footer .vd-payment {
+    justify-content: center;
+  }
+  .site-footer .vd-footer-commerce {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+  }
+  .site-footer .vd-payment svg {
+    width: 38px;
+    height: 24px;
+  }
+}
+
+#videira-store.videira-interior {
+  --vm-wine: #47072c;
+  --nv-wine: #47072c;
+  --vm-gold: #a57531;
+  --nv-gold: #a57531;
+  --nv-paper: #faf6ef;
+  background: #fff;
+  color: #35272c;
+  font-family: var(--font-sans);
+}
+#videira-store.videira-interior #conteudo {
+  padding-top: var(--header-h);
+  min-height: 55vh;
+}
+#videira-store.videira-interior :is(main, .site-footer) h1,
+#videira-store.videira-interior :is(main, .site-footer) h2,
+#videira-store.videira-interior .site-footer h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.015em;
+}
+#videira-store.videira-interior main h1,
+#videira-store.videira-interior main h2 {
+  color: #47072c !important;
+}
+#videira-store.videira-interior main h1 {
+  font-size: clamp(30px, 4.3vw, 57px) !important;
+  line-height: 1.12;
+}
+#videira-store.videira-interior .vm-discovery-intro {
+  font-family: var(--font-subtitle);
+  font-size: clamp(17px, 2vw, 22px);
+  color: #664b59;
+}
+#videira-store.videira-interior :is(.vm-catalog-filter-panel, .vm-catalog-sort select, .vm-facet-prices input, .pd-variant, .sf-cart-bottom, .vm-shipping-quote input) {
+  border-color: #decfd6 !important;
+  border-radius: 12px !important;
+  background-color: #fdfaf6 !important;
+}
+#videira-store.videira-interior main :is(.sf-button, .sf-add, .vm-filter-actions button[type=submit], .vm-shipping-quote button[type=submit]) {
+  border-color: #47072c !important;
+  border-radius: 999px !important;
+  background: #47072c !important;
+  color: #fff !important;
+}
+#videira-store.videira-interior main :is(.sf-button, .sf-add, .vm-filter-actions button[type=submit], .vm-shipping-quote button[type=submit]):hover {
+  background: #7a1b44 !important;
+}
+#videira-store.videira-interior :is(.sf-wine-price, .pd-price, .vm-cart-grand-total) strong {
+  color: #47072c !important;
+}
+#videira-store.videira-interior .sf-wine-card.vm-product-card {
+  border-color: #e3d6dc !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+#videira-store.videira-interior .sf-wine-card.vm-product-card:hover {
+  border-color: #9e7186 !important;
+}
+#videira-store.videira-interior :is(.vm-country-band, .vm-selected-filters button, .pd-photo-button) {
+  background: #faf6f1 !important;
+  color: #47072c !important;
+}
+#videira-store.videira-interior :is(.pd-photo-button, .pd-technical-panel, .vm-information-grid > *, .sf-content-page, .shopify-policy__container) {
+  border-radius: 16px;
+}
+#videira-store.videira-interior :is(.sf-content-page, .shopify-policy__container) {
+  width: min(820px, calc(100% - 32px));
+  max-width: 820px;
+  padding: clamp(16px, 3vw, 40px);
+  margin-inline: auto;
+}
+#videira-store.videira-interior :is(.sf-content-page, .shopify-policy__body, .vm-information) .rte {
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#videira-store.videira-interior :is(.sf-content-page, .shopify-policy__container, .vm-information) a:not([class]) {
+  color: #7a1b44;
+  text-underline-offset: .18em;
+}
+#videira-store.videira-interior .pd-breadcrumb [aria-current="page"] {
+  color: #47072c;
+}
