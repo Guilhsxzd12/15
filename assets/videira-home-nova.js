@@ -148,7 +148,7 @@ function setupBanner(slider) {
 
 // Reveal each heading once. Keep content visible without JavaScript.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .olive-quote > p, .vd-newsletter h2');
+  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .vd-related > h2, .olive-quote > p, .vd-newsletter h2');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target, isIntersecting}) => {
       if (!isIntersecting) return;
@@ -165,10 +165,16 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       cardObserver.unobserve(target);
     });
   }, { threshold: .25 });
-  document.querySelectorAll('.vd-shelf').forEach(shelf => {
+  const observeCards = shelf => {
     shelf.querySelectorAll('.vm-product-card').forEach((card, index) => {
       card.style.setProperty('--vd-card-delay', (Math.min(index, 3) * 65) + 'ms');
       cardObserver.observe(card);
     });
-  });
+  };
+  document.querySelectorAll('.vd-shelf, .vd-related').forEach(observeCards);
+  const catalog = document.querySelector('[data-discovery-results]');
+  if (catalog) {
+    new MutationObserver(() => observeCards(catalog)).observe(catalog, { childList: true });
+    observeCards(catalog);
+  }
 }

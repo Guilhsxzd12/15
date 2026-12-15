@@ -18,7 +18,14 @@
 <details id="ficha-tecnica" class="pd-detail-panel pd-technical-panel"><summary><h2>Ficha técnica</h2></summary><div class="pd-technical-list">{% assign tech_keys = 'country,region,producer,type,grape,vintage,alcohol,volume,sweetness,aging,aromas,palate,visual,pairing' | split: ',' %}{% assign tech_labels = 'País,Região,Produtor,Tipo de vinho,Uvas,Safra,Grau alcoólico,Volume,Doçura,Amadurecimento,Aromas,Paladar,Visual,Harmonização' | split: ',' %}{% for key in tech_keys %}{% capture technical_value %}{% render 'product-fact', product: product, field: key %}{% endcapture %}{% assign technical_value = technical_value | strip %}{% if technical_value != blank %}<div class="pd-technical-row{% if forloop.index > 9 or technical_value.size > 72 %} pd-technical-row--wide{% endif %}">{% render 'technical-icon', name: key %}<div><h3>{{ tech_labels[forloop.index0] }}</h3><p>{{ technical_value }}</p></div></div>{% endif %}{% endfor %}</div></details></div>
 {% if product.featured_image %}<dialog class="pd-zoom" data-zoom-dialog aria-label="{{ 'product.zoom' | t }}"><button class="pd-zoom-close" type="button" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>{{ product.featured_image | image_url: width: 1800 | image_tag: class: 'pd-original-photo', loading: 'lazy', alt: product.title }}</dialog>{% endif %}
 <script type="application/ld+json">{{ product | structured_data | replace: 'Carménére', 'Carménère' }}</script></section>
-{% assign source = collection | default: collections.all %}{% capture related_cards %}{% assign shown = 0 %}{% for related in source.products %}{% unless related.id == product.id %}{% render 'product-card', product: related %}{% assign shown = shown | plus: 1 %}{% if shown == 8 %}{% break %}{% endif %}{% endunless %}{% endfor %}{% endcapture %}{% assign related_cards = related_cards | strip %}{% if related_cards != blank %}<section class="wc-section"><div class="wc-heading"><h2>{{ 'product.related' | t }}</h2></div><div class="wc-viewport"><div class="wc-track"><div class="wc-group">{{ related_cards }}</div></div></div></section>{% endif %}
+{% assign source = collection | default: collections.all %}{% capture related_cards %}{% assign shown = 0 %}{% for related in source.products %}{% unless related.id == product.id %}{% render 'product-card', product: related %}{% assign shown = shown | plus: 1 %}{% if shown == 8 %}{% break %}{% endif %}{% endunless %}{% endfor %}{% endcapture %}{% assign related_cards = related_cards | strip %}{% if related_cards != blank %}<section class="vd-related" aria-labelledby="vd-related-title">
+  <h2 id="vd-related-title">{{ 'product.related' | t }}</h2>
+  <div class="vd-carousel">
+    <button type="button" data-vd-step="-1" aria-label="Vinhos anteriores">{% render 'menu-icon', name: 'chevron' %}</button>
+    <div class="vd-track" tabindex="0" aria-label="{{ 'product.related' | t }}">{{ related_cards }}</div>
+    <button type="button" data-vd-step="1" aria-label="Próximos vinhos">{% render 'menu-icon', name: 'chevron' %}</button>
+  </div>
+</section>{% endif %}
 {% schema %}
 {
   "name": "Produto Videira",

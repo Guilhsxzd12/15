@@ -802,3 +802,152 @@ body.videira-interior,
 #videira-store.videira-interior :is(.vd-nav, .vd-search, .sf-wine-price > strong, .vm-cart-grand-total strong, .pd-price strong) {
   font-family: var(--font-subtitle) !important;
 }
+
+/* Shared detail refinements */
+.site-footer .vd-footer-logo {
+  width: clamp(88px, 8vw, 112px);
+  margin-bottom: 3px;
+}
+.site-footer .footer-slogan {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.site-footer .vd-social {
+  display: flex;
+  gap: 8px;
+}
+.site-footer .vd-social a {
+  display: grid;
+  grid-template-columns: none;
+  place-items: center;
+  width: 40px;
+  min-height: 40px;
+  border: 1px solid #ffffff47;
+  border-radius: 50%;
+}
+.site-footer .vd-social a:hover { border-color: currentColor; }
+.site-footer .vd-footer-grid { font-size: 16px; line-height: 1.35; }
+
+#videira-store.videira-interior .vm-catalog-filter-panel .vm-filter-actions {
+  background: transparent;
+}
+#videira-store.videira-interior .vm-catalog-filter-panel :is(summary, label, button),
+#videira-store.videira-interior .vm-catalog-sort {
+  font-size: 16px !important;
+}
+.vd-nav .vd-search input[type="search"] { font-size: 16px; }
+.vd-nav .vd-search button { font-size: 14px; }
+.vd-nav .vd-search { padding-block: 4px; }
+@media (min-width: 901px) {
+  .vd-nav .vd-menu { font-size: clamp(13px, 1.2vw, 16px); }
+  .vd-nav .vd-pop ul {
+    padding: 9px;
+    min-width: 188px;
+    background: #fffcf7;
+    border: 1px solid #ead9d3;
+    border-radius: 14px;
+    box-shadow: 0 13px 26px #47072c22;
+  }
+  .vd-nav .vd-pop:first-of-type ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 3px 6px;
+  }
+  .vd-nav .vd-pop li a {
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 15px;
+  }
+  .vd-nav .vd-pop li a:is(:hover, :focus-visible) { background: #f6ede1; }
+}
+
+#videira-store.videira-interior main .vm-product-card > .vm-country-band,
+.videira-home-nova .vd-card-origin {
+  background: var(--videira-gradiente-verde) !important;
+  color: #fff !important;
+  border: 0;
+  font-size: 15px !important;
+}
+#videira-store.videira-interior main .vm-product-card:not(.vm-kit-card),
+.videira-home-nova main .vm-product-card {
+  border: 1px solid #e1d6da !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#videira-store.videira-interior main .vm-product-card:is(:hover, :focus-within),
+.videira-home-nova main .vm-product-card:is(:hover, :focus-within) {
+  border-color: #a47d90 !important;
+  box-shadow: 0 5px 15px #47072c12 !important;
+}
+#videira-store.videira-interior .sf-wine-info .vm-card-title h3,
+.videira-home-nova .sf-wine-info h3 {
+  display: block;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  font-size: clamp(16px, 1.55vw, 21px) !important;
+  line-height: 1.2 !important;
+}
+#videira-store.videira-interior .vm-product-card .vm-card-facts,
+#videira-store.videira-interior .vm-product-card .vm-card-facts :is(span,strong),
+.videira-home-nova .vd-card-facts {
+  font-family: var(--font-subtitle) !important;
+  font-size: clamp(14px, 1.2vw, 16px) !important;
+  line-height: 1.28;
+}
+.videira-home-nova .vm-card-purchase,
+#videira-store.videira-interior .vm-product-card .vm-card-purchase {
+  border-top: 1px solid #eee3e7;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+#videira-store .vd-related {
+  width: min(1220px, calc(100% - 28px));
+  margin: 32px auto 0;
+}
+#videira-store .vd-related .vd-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 4);
+  align-items: stretch;
+  scroll-padding-inline: 2px;
+}
+#videira-store .vd-related .vd-track > .vm-product-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  align-self: stretch;
+}
+#videira-store .vd-related h2 { margin: 0 40px 12px; }
+@media (max-width: 1010px) {
+  #videira-store .vd-related .vd-track { grid-auto-columns: calc((100% - 24px) / 3); }
+}
+@media (max-width: 760px) {
+  #videira-store .vd-related .vd-track { grid-auto-columns: calc((100% - 12px) / 2); }
+  #videira-store .vd-related h2 { margin-inline: 23px; }
+}
+@media (max-width: 400px) {
+  #videira-store .vd-related .vd-track { grid-auto-columns: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #videira-store .vm-catalog-filter-panel[open] form,
+  #videira-store .vm-facet-groups details[open] > div {
+    animation: videira-reveal .24s ease-out both;
+  }
+  .vd-nav .vd-search {
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .vd-nav .vd-search:focus-within {
+    border-color: #a57531;
+    box-shadow: 0 0 0 3px #a5753120;
+  }
+  .site-footer .vd-social a {
+    transition: color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .site-footer .vd-social a:hover {
+    transform: translateY(-2px);
+  }
+}
