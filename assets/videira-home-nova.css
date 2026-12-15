@@ -951,3 +951,156 @@ body.videira-interior,
     transform: translateY(-2px);
   }
 }
+
+/* Metropolis for commerce, New York for editorial headings, Chaparral for supporting copy. */
+@font-face {
+  font-family: Metropolis;
+  src: url("metropolis-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Metropolis;
+  src: url("metropolis-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Metropolis;
+  src: url("metropolis-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root { --font-sans: Metropolis, Arial, sans-serif; }
+
+body.videira-home-nova,
+#videira-store.videira-interior {
+  font-family: var(--font-sans) !important;
+  font-size: 16px;
+}
+.site-header,
+.site-footer,
+#videira-store.videira-interior :is(.site-header, .site-footer, .pd-summary, .pd-information, .vm-shipping-quote) :is(a, button, input, select, label, summary, p, small, span, strong, h1, h2, h3),
+#videira-store.videira-interior :is(.vd-nav, .vd-search, .vd-footer-grid h3, .pd-summary h1, .pd-information h2, .pd-information h3, .pd-technical-row dt, .pd-technical-row dd, .pd-price strong, .vd-cart-count),
+#videira-store.videira-interior .vm-product-card :is(h3, p, span, strong, button, input),
+.videira-home-nova :is(.vd-menu, .vd-search, .vd-footer-grid h3, .vm-product-card h3, .vm-card-vendor, .vd-card-facts, .vm-card-purchase strong, .vm-card-purchase p, button, input, select, label, summary) {
+  font-family: var(--font-sans) !important;
+}
+.site-header .vd-menu,
+#videira-store.videira-interior .site-header .vd-menu { font-weight: 700; }
+.site-footer .vd-footer-grid h3,
+#videira-store.videira-interior .site-footer .vd-footer-grid h3 {
+  font-size: clamp(16px, 1.65vw, 21px);
+  font-weight: 600 !important;
+}
+.site-footer .vd-footer-grid { font-size: 15px; }
+#videira-store.videira-interior .site-footer .footer-slogan,
+.videira-home-nova .site-footer .footer-slogan {
+  font-family: var(--font-subtitle) !important;
+  font-size: 18px;
+}
+.videira-home-nova :is(.vd-shelf h2, .editorial-section h2, .vd-newsletter h2),
+#videira-store.videira-interior :is(.vm-discovery h1, .vd-related h2) {
+  font-family: var(--font-display) !important;
+}
+#videira-store.videira-interior .pd-summary h1 {
+  font-size: clamp(26px, 3.15vw, 43px) !important;
+  font-weight: 600 !important;
+  line-height: 1.17;
+  overflow-wrap: anywhere;
+}
+#videira-store.videira-interior :is(.pd-breadcrumb, .sf-breadcrumb),
+#videira-store.videira-interior :is(.pd-breadcrumb, .sf-breadcrumb) :is(a, span),
+#videira-store.videira-interior .pd-summary :is(.vm-pix-price, .ux-payment-terms, small),
+#videira-store.videira-interior .vm-product-card :is(.vm-card-vendor, .vm-card-facts, .vm-card-facts span, .vm-card-facts strong, .vm-card-payment),
+.videira-home-nova .vm-product-card :is(.vm-card-vendor, .vd-card-facts, .vm-card-purchase p) {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+#videira-store.videira-interior .pd-technical-row :is(h3, p),
+#videira-store.videira-interior .pd-description .rte,
+#videira-store.videira-interior .pd-description .rte p,
+#videira-store.videira-interior .vm-information :is(p, li, summary, a) {
+  font-family: var(--font-sans) !important;
+  font-size: 16px !important;
+  line-height: 1.56 !important;
+}
+#videira-store.videira-interior .pd-technical-panel summary h2 {
+  font-weight: 600 !important;
+}
+
+/* Keep the newsletter confirmation compact on small and large screens. */
+.vd-newsletter .vm-newsletter-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(100%, 560px);
+  flex: 0 1 560px;
+  padding: 16px;
+  border: 1px solid #5c6b1e55;
+  border-radius: 12px;
+  background: #f5f5eb;
+  color: #34400f;
+  text-align: left;
+}
+.vd-newsletter .vm-newsletter-feedback > svg {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+.vd-newsletter .vm-newsletter-feedback h3 {
+  font: 700 17px/1.35 var(--font-sans);
+  margin: 0 0 4px;
+}
+.vd-newsletter .vm-newsletter-feedback p {
+  font: 400 15px/1.5 var(--font-sans);
+}
+.vd-newsletter .vm-newsletter-error {
+  display: block;
+  border-color: #7a1b4460;
+  background: #fcf2f5;
+  color: #47072c;
+}
+.vd-newsletter .vm-captcha-notice { font-size: 13px; line-height: 1.5; }
+
+/* Native Shopify policy markup, shared by all policy pages. */
+#videira-store.videira-interior .shopify-policy__container {
+  width: min(860px, calc(100% - 32px));
+  max-width: none;
+  margin: 18px auto 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e9dce1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 40px #47072c0b;
+}
+#videira-store.videira-interior .shopify-policy__title {
+  padding: clamp(21px, 4vw, 44px);
+  background: var(--videira-gradiente-vinho);
+  text-align: left;
+}
+#videira-store.videira-interior .shopify-policy__title h1 {
+  color: #fff !important;
+  margin: 0;
+  font-size: clamp(29px, 4.5vw, 52px) !important;
+}
+#videira-store.videira-interior .shopify-policy__body {
+  padding: clamp(16px, 4vw, 38px);
+}
+#videira-store.videira-interior .shopify-policy__body :is(.rte, p, li, a, td, th, span) {
+  font-family: var(--font-sans) !important;
+  font-size: 16px !important;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#videira-store.videira-interior .shopify-policy__body :is(h2, h3) {
+  margin: 1.25em 0 .55em;
+  color: #47072c;
+  font-size: clamp(19px, 2.4vw, 27px) !important;
+}
+#videira-store.videira-interior .shopify-policy__body :is(ul, ol) { padding-inline-start: 1.35em; }
+#videira-store.videira-interior .shopify-policy__body ul { list-style: disc; }
+#videira-store.videira-interior .shopify-policy__body ol { list-style: decimal; }
+#videira-store.videira-interior .shopify-policy__body a { text-decoration: underline; }
