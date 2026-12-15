@@ -1,0 +1,84 @@
+
+(() => {
+  const nav = document.querySelector('.vd-nav');
+  const toggle = nav.querySelector('.vd-menu-toggle');
+  const groups = [...nav.querySelectorAll('.vd-pop')];
+  function setMenu(open) {
+    nav.toggleAttribute('data-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (!open) groups.forEach(group => group.open = false);
+  }
+  toggle.addEventListener('click', () => setMenu(!nav.hasAttribute('data-menu-open')));
+  groups.forEach(group => group.addEventListener('toggle', () => {
+    if (group.open) groups.filter(other => other !== group).forEach(other => other.open = false);
+  }));
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = groups.find(group => group.open);
+    if (open) { groups.forEach(group => group.open = false); open.querySelector('summary').focus(); }
+    else if (nav.hasAttribute('data-menu-open')) { setMenu(false); toggle.focus(); }
+  });
+})();
+document.addEventListener('click', event => {
+  const step = event.target.closest('[data-vd-step]');
+  if (step) {
+    const track = step.closest('section').querySelector('.vd-track');
+    const distance = track.firstElementChild.getBoundingClientRect().width + 12;
+    track.scrollBy({left:Number(step.dataset.vdStep)*distance, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  const quantity = event.target.closest('#videira-vitrines [data-quantity-step]');
+  if (quantity) {
+    const input = quantity.closest('.vm-quantity').querySelector('input');
+    Number(quantity.dataset.quantityStep)>0 ? input.stepUp() : input.stepDown();
+  }
+});
+
+const header = document.querySelector('.site-header');
+function updateHeader() {
+  header.classList.toggle('is-scrolled', window.scrollY > 30);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+updateHeader();
+
+const slider = document.querySelector('.hero');
+const slides = [...slider.querySelectorAll('[data-slide]')];
+const indicators = [...slider.querySelectorAll('[data-slide-to]')];
+const pauseButton = slider.querySelector('[data-slide-pause]');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let active = 0;
+let paused = reduceMotion.matches;
+let timer;
+
+function showSlide(index) {
+  active = (index + slides.length) % slides.length;
+  slides.forEach((slide, i) => { slide.hidden = i !== active; });
+  indicators.forEach((button, i) => {
+    if (i === active) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+}
+function scheduleSlide() {
+  clearTimeout(timer);
+  if (paused || document.hidden || slider.matches(':focus-within')) return;
+  timer = setTimeout(() => {
+    showSlide(active + 1);
+    scheduleSlide();
+  }, 15000);
+}
+function updatePlayback() {
+  pauseButton.textContent = paused ? '▶︎' : 'Ⅱ';
+  pauseButton.setAttribute('aria-label', paused ? 'Reproduzir banners' : 'Pausar banners');
+  scheduleSlide();
+}
+indicators.forEach((button, index) => {
+  button.addEventListener('click', () => { showSlide(index); scheduleSlide(); });
+});
+pauseButton.addEventListener('click', () => { paused = !paused; updatePlayback(); });
+slider.addEventListener('focusin', scheduleSlide);
+slider.addEventListener('focusout', () => setTimeout(scheduleSlide, 0));
+document.addEventListener('visibilitychange', scheduleSlide);
+updatePlayback();

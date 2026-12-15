@@ -1,0 +1,208 @@
+@font-face{font-family:"New York";src:url("assets/new-york.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Chaparral Pro";src:url("assets/chaparral-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Chaparral Pro";src:url("assets/chaparral-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+
+html, body, body * { cursor: default !important; }
+input:not([type=button]), textarea { cursor: text !important; }
+.vd-nav { position:relative; gap:16px; color:#47072c; }
+.vd-nav a, .vd-nav summary, .vd-menu-toggle { color:#47072c; }
+.vd-logo, .vd-footer-logo { display:block; position:relative; flex:none; width:124px; height:44px; }
+.vd-logo::after, .vd-footer-logo::after { content:""; position:absolute; inset:0; background:#47072c; -webkit-mask: url("assets/logo-cabecalho.svg") center / contain no-repeat; mask: url("assets/logo-cabecalho.svg") center / contain no-repeat; }
+.vd-logo img, .vd-footer-logo img { opacity:0; }
+.vd-footer-logo { width:170px; height:60px; margin-bottom:16px; }
+.vd-footer-logo::after { background:#f1e9d2; }
+.vd-menu, .vd-actions { display:flex; gap:clamp(9px,1.4vw,20px); align-items:center; }
+.vd-menu { font:700 12px/1.4 var(--font-sans), sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+.vd-pop { position:relative; }
+.vd-pop summary { display:flex; align-items:center; gap:7px; list-style:none; }
+.vd-pop summary::-webkit-details-marker { display:none; }
+.vd-pop summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); margin-top:-3px; }
+.vd-pop[open] summary::after { transform:rotate(225deg); margin-top:3px; }
+.vd-pop ul { position:absolute; top:calc(100% + 17px); left:-14px; z-index:5; width:max-content; min-width:162px; padding:8px; margin:0; border:1px solid #47072c26; border-radius:16px; background:#f1e9d2; box-shadow:0 8px 32px #47072c20; }
+.vd-pop li a { display:block; padding:8px 11px; border-radius:8px; text-transform:none; letter-spacing:0; }
+.vd-pop li a:hover, .vd-pop li a:focus-visible { background:#47072c13; }
+.vd-icon-link, .vd-menu-toggle { display:grid; width:40px; height:40px; place-items:center; }
+.vd-buy { border-radius:999px; padding:10px 20px; font-size:12px; font-weight:700; text-transform:uppercase; color:#f1e9d2 !important; background:var(--videira-gradiente-vinho); }
+.vd-menu-toggle { display:none; }
+.vd-nav :is(a, summary, button):focus-visible, .vd-help:focus-visible { outline:2px solid #7a1b44; outline-offset:4px; }
+.vd-help { position:fixed; z-index:99; left:16px; bottom:16px; display:flex; align-items:center; gap:9px; min-height:48px; padding:8px 15px; border:1px solid #47072c24; border-radius:999px; background:#f1e9d2; color:#47072c; font-size:13px; font-weight:700; box-shadow:0 8px 28px #0002; }
+.vd-help svg { color:#5c6b1e; }
+.vd-footer-grid { color:#f1e9d2; font-size:14px; }
+.vd-footer-grid h3 { margin-bottom:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.vd-footer-grid :is(li, p) { margin-bottom:8px; }
+.vd-footer-grid a:hover, .vd-policies a:hover { text-decoration:underline; text-underline-offset:3px; }
+.vd-social { display:flex; flex-wrap:wrap; gap:12px 18px; margin:0 0 16px; }
+.vd-social a { display:inline-flex; align-items:center; gap:7px; min-height:32px; }
+.vd-payment { display:flex; flex-wrap:wrap; gap:8px; }
+.vd-payment li { border:1px solid #f1e9d26b; border-radius:8px; padding:5px 9px; }
+.vd-moderation { border:1px solid #f1e9d25c; color:#f1e9d2; text-align:center; padding:12px 20px; font-size:12px; font-weight:700; margin:0 auto 24px; }
+.vd-policies { display:flex; flex-wrap:wrap; gap:12px 24px; padding:0 0 18px; border-bottom:1px solid #f1e9d25c; color:#f1e9d2; font-size:13px; }
+.vd-copyright { padding:16px 0 45px; color:#f1e9d2; font-size:12px; }
+@media(max-width:900px) {
+  .vd-nav { gap:5px; padding:8px 12px; }
+  .vd-menu-toggle { display:grid; order:-1; flex:none; width:36px; }
+  .vd-logo { margin-right:auto; width:clamp(68px,22vw,115px); }
+  .vd-actions { gap:2px; }
+  .vd-icon-link { width:34px; }
+  .vd-buy { padding:9px 10px; font-size:10px; }
+  .vd-menu { display:none; position:absolute; left:0; right:0; top:calc(100% + 8px); max-height:65vh; overflow:auto; padding:10px 16px; border:1px solid #47072c26; border-radius:20px; background:#f1e9d2; box-shadow:0 8px 30px #47072c22; }
+  .vd-nav[data-menu-open] .vd-menu { display:grid; gap:4px; }
+  .vd-menu > a, .vd-pop > summary { min-height:42px; display:flex; align-items:center; }
+  .vd-pop ul { position:static; width:auto; margin:0 0 6px; box-shadow:none; }
+}
+
+.vd-hidden,.vd-newsletter .vm-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vd-mobile-search {display:none}
+@media(max-width:900px){
+ .vd-nav {flex-wrap:wrap;border-radius:28px}
+ .vd-mobile-search {display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;border:1px solid #47072c42;border-radius:999px;padding:3px 4px 3px 12px;background:#fff9;color:#47072c}
+ .vd-mobile-search input[type=search]{flex:1;min-width:0;padding:5px 0;background:transparent;color:#47072c;font-size:14px}
+ .vd-mobile-search button{border-radius:999px;background:#47072c;color:#fff;padding:7px 11px;font-size:12px}
+}
+.vd-footer-grid h3 {font-size:clamp(17px,2vw,22px);line-height:1.2;letter-spacing:.035em}
+.vd-footer-logo {width:clamp(152px,17vw,218px);height:auto;aspect-ratio:1177/1337}
+.vd-footer-logo::after {content:none}
+.vd-footer-logo img {opacity:1;position:static;width:100%;height:auto;display:block}
+.vd-social {display:grid;justify-items:start;gap:2px}
+.vd-payment {gap:6px}
+.vd-payment li{border:0;padding:0;margin:0;display:flex}
+.vd-payment svg{width:52px;height:32px}
+.vd-copyright {text-wrap:balance}
+#videira-vitrines{background:#f1e9d2;color:#47072c;padding:34px 0;position:relative;z-index:3}
+.vd-shelf,.vd-bodegas{width:min(1180px,calc(100% - 32px));margin:auto;padding:clamp(30px,5vw,64px) 0;text-align:center}
+.vd-shelf h2,.vd-bodegas h2,.vd-newsletter h2{font-size:clamp(32px,5vw,60px);line-height:1.1}
+.vd-shelf > p {margin:8px 0 21px}
+.vd-carousel,.vd-bodegas .vm-row-wrap{position:relative}
+.vd-track{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:5px 4px 12px;text-align:left}
+.vd-track > *{scroll-snap-align:start;min-width:0}
+.vd-carousel button[data-vd-step],.vd-bodegas button[data-vd-step]{display:grid;place-items:center;position:absolute;z-index:2;top:45%;width:36px;height:36px;border:1px solid #47072c52;border-radius:50%;background:#fff;color:#47072c}
+[data-vd-step="-1"]{left:1px;rotate:180deg}
+[data-vd-step="1"]{right:1px}
+.vd-carousel .vd-track{margin-inline:20px}
+.vd-outline{display:inline-block;margin-top:14px;border:1px solid #47072c;color:#47072c;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700}
+#videira-vitrines .vm-product-card{background:#fff;color:#2d2427;border:1px solid #47072c2c;border-radius:9px;overflow:hidden;display:flex;flex:0 0 calc((100% - 36px)/4);flex-direction:column;min-height:100%;position:relative}
+#videira-vitrines .sf-wine-visual{display:grid;place-items:center;position:relative;height:clamp(130px,24vw,230px);padding:10px}
+#videira-vitrines .wine-photo{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#videira-vitrines .vm-card-volume,#videira-vitrines .vm-stock-ribbon{position:absolute;bottom:6px;right:7px;background:#fffef8;padding:1px 4px;border-radius:4px;font-size:10px}
+#videira-vitrines .vm-stock-ribbon{background:#47072c;color:white;bottom:auto;top:6px;right:auto;left:6px}
+#videira-vitrines .vm-country-band{display:flex;gap:5px;align-items:center;justify-content:center;background:#f6eef1;color:#47072c;font-size:11px;padding:4px}
+#videira-vitrines .vm-country-band svg{width:14px;height:14px}
+#videira-vitrines .sf-wine-info{display:flex;flex-direction:column;flex:1;padding:9px;gap:10px}
+#videira-vitrines .vm-card-title h3{font-size:14px;font-weight:700;line-height:1.3}
+#videira-vitrines .vm-card-vendor,#videira-vitrines .ux-card-type,#videira-vitrines .vm-card-facts{font-size:11px}
+#videira-vitrines .vm-card-facts p:empty,#videira-vitrines .vm-price-note:empty{display:none}
+#videira-vitrines .vm-card-facts span{margin-right:4px}
+#videira-vitrines .vm-card-producer-logo{height:22px;width:auto}
+#videira-vitrines .vm-card-purchase{margin-top:auto}
+#videira-vitrines .sf-wine-price>strong{font-size:clamp(15px,2vw,22px);color:#47072c}
+#videira-vitrines .vm-card-payment,#videira-vitrines .vm-price-note,#videira-vitrines .vm-sold-out{font-size:11px;line-height:1.3;margin-bottom:5px}
+#videira-vitrines .vm-buy-row{display:flex;flex-wrap:wrap;gap:5px}
+#videira-vitrines .vm-quantity{display:flex;align-items:center;justify-content:center;border:1px solid #47072c40;border-radius:5px}
+#videira-vitrines .vm-quantity input{width:31px;text-align:center;appearance:textfield;background:transparent}
+#videira-vitrines .vm-quantity input::-webkit-inner-spin-button{appearance:none}
+#videira-vitrines .vm-quantity button{width:22px;min-height:34px}
+#videira-vitrines .sf-add{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;flex:1;border-radius:5px;padding-inline:6px;background:#47072c;color:white;font-size:11px;white-space:nowrap}
+#videira-vitrines .sf-add svg{width:14px;height:14px}
+.vd-bodegas .vd-track{margin:16px 22px 0}
+.vd-bodegas .vm-producer-tile{display:grid;place-items:center;flex:0 0 118px;gap:6px;background:#fff;border-radius:10px;padding:12px;text-align:center;font-size:13px}
+.vd-bodegas .vm-producer-tile img{width:90px;height:58px;object-fit:contain}
+.vd-newsletter{background:#f1e9d2;color:#47072c;padding:clamp(24px,5vw,56px);text-align:center;margin:32px auto 0;width:min(1120px,calc(100% - 32px));border-radius:24px}
+.vd-newsletter form{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:16px}
+.vd-newsletter input:not([type=checkbox]){background:#fff;border:1px solid #47072c45;border-radius:8px;padding:9px 12px}
+.vd-newsletter button{background:#47072c;color:white;padding:10px 15px;border-radius:999px}
+.vd-newsletter :is(.mi-newsletter-consent,.vm-captcha-notice){flex-basis:100%;font-size:12px}
+.vd-newsletter a{text-decoration:underline}
+@media(max-width:650px){
+ #videira-vitrines .vm-product-card{flex-basis:calc((100% - 12px)/2)}
+ .vd-carousel .vd-track{margin-inline:8px}
+ .vd-carousel button[data-vd-step],.vd-bodegas button[data-vd-step]{width:28px;height:28px}
+}
+#videira-vitrines .vm-pix-price{display:flex;flex-wrap:wrap;column-gap:4px}
+#videira-vitrines .vm-pix-price em{flex-basis:100%;font-style:normal}
+:root{--videira-cereja:#47072c;--videira-vinho:#7a1b44;--videira-oliva:#5c6b1e;--videira-verde-oliva:#7e871a;--videira-creme:#f1e9d2;--gold:#e7c789;--videira-gradiente-vinho:linear-gradient(90deg,#47072c,#7a1b44,#47072c);--videira-gradiente-verde:linear-gradient(90deg,#5c6b1e,#7e871a,#5c6b1e);--font-sans:"Chaparral Pro",Georgia,serif;--header-h:100px;scroll-padding-top:var(--header-h)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--videira-creme);color:var(--videira-cereja);font-family:var(--font-sans);font-size:16px}
+img{max-width:100%}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}
+input,button,summary{font:inherit}
+button{border:0;background:none;color:inherit;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.hero,.editorial-section,.vd-shelf,.olive-quote,.vd-newsletter{scroll-margin-top:var(--header-h)}
+.site-header{position:fixed;z-index:20;inset:0 0 auto;padding:12px 16px}
+.header-shell{max-width:1170px;margin:auto}
+.site-header .vd-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 16px;border-radius:36px;border:1px solid #e7c78966;background:transparent;color:var(--gold);transition:background-color .2s,color .2s}
+.site-header .vd-nav :is(a,summary,.vd-menu-toggle){color:inherit}
+.site-header .vd-nav .vd-pop ul{color:#47072c}
+.site-header .vd-nav .vd-logo::after{background:currentColor}
+.site-header .vd-nav .vd-buy{color:var(--gold)!important;border:1px solid #e7c78991;background:transparent;font-size:14px}
+.site-header.is-scrolled .vd-nav,.site-header .vd-nav[data-menu-open]{background:#f1e9d2;color:#47072c;border-color:#47072c33;box-shadow:0 6px 24px #47072c1a}
+.site-header.is-scrolled .vd-buy,.site-header .vd-nav[data-menu-open] .vd-buy{background:var(--videira-cereja);color:#fff!important;border-color:transparent}
+.vd-nav .vd-menu{font-size:14px}
+.vd-nav .vd-pop a,.vd-nav .vd-menu>a{white-space:nowrap}
+.vd-mobile-search input{border:0}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search{background:#47072c35;color:var(--gold);border-color:#e7c78988}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search input{color:var(--gold)}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search input::placeholder{color:#f1e9d2}
+.site-header:not(.is-scrolled) .vd-nav:not([data-menu-open]) .vd-mobile-search button{background:#e7c789;color:#47072c}
+.hero{position:relative;padding-top:calc(var(--header-h) - 14px);background:var(--videira-gradiente-vinho)}
+.hero-slide{min-height:clamp(285px,31vw,510px);display:grid;place-items:center;text-align:center;color:#fff8e8}
+.hero-image,.hero-image picture{display:block;width:100%}
+.hero-image img{display:block;width:100%;height:clamp(285px,31vw,510px);object-fit:contain}
+.hero-wine{background:var(--videira-gradiente-vinho)}
+.hero-olive{background:var(--videira-gradiente-verde)}
+.hero-slide>div{max-width:720px;padding:24px 22px}
+.hero h2,.editorial-section h2,.vd-shelf h2,.vd-newsletter h2,.olive-quote p{font-family:"New York",Georgia,serif;font-weight:400}
+.hero h2{font-size:clamp(36px,6vw,72px);line-height:1.04;margin:10px 0 16px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:#fff4d2}
+.hero-slide>div a{display:inline-block;border:1px solid #fff8e88c;border-radius:99px;padding:8px 20px}
+.hero-controls{display:flex;gap:10px;align-items:center;justify-content:center;min-height:42px;color:var(--gold)}
+.hero-controls button{width:26px;height:30px;display:grid;place-items:center}
+.hero-controls [data-slide-to]::before{content:"";border:1px solid currentColor;border-radius:50%;width:9px;height:9px}
+.hero-controls [data-slide-to][aria-current=true]::before{background:currentColor}
+.editorial-section{padding:clamp(28px,5vw,56px) 0;text-align:center;width:min(1180px,calc(100% - 32px));margin:auto}
+.editorial-section h2{font-size:clamp(31px,5vw,58px);line-height:1.1}
+.editorial-section p{margin:8px 0 15px}
+.vm-pairings-track{display:flex;gap:14px;overflow:auto;padding:4px 0 14px;scroll-snap-type:x mandatory}
+.vm-pairings-track>a{flex:0 0 clamp(107px,17vw,165px);scroll-snap-align:start;text-align:center}
+.vm-food-photo{display:block;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.vm-food-photo svg{display:block;width:100%;height:100%}
+.vm-pairings-track span{display:block;padding:5px;font-size:14px}
+#videira-vitrines{padding:0 0 20px}
+.vd-shelf{padding:clamp(23px,4vw,46px) 0}
+#videira-vitrines .sf-wine-visual{grid-template-rows:minmax(0,1fr)}
+.olive-quote{background:var(--videira-gradiente-verde);color:#fff8e8;text-align:center;padding:clamp(34px,6vw,86px) 22px}
+.olive-quote p{font-size:clamp(29px,5.2vw,64px);line-height:1.13;max-width:20ch;margin:auto}
+.site-footer{background:var(--videira-gradiente-vinho);color:var(--videira-creme);border-radius:32px 32px 0 0;padding:clamp(26px,5vw,60px) clamp(18px,4vw,70px) 12px;margin-top:36px}
+.site-footer>div{max-width:1200px;margin:auto}
+.vd-footer-grid{display:grid;grid-template-columns:1fr .65fr 1.55fr;gap:25px;padding-bottom:24px}
+.vd-footer-grid>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.site-footer .vd-footer-logo{margin-bottom:6px}
+.footer-slogan{font-size:18px;font-style:italic;margin:0 0 12px!important}
+.vd-newsletter{border:1px solid #47072c33}
+@media(max-width:900px){
+ :root{--header-h:117px}
+ .site-header{padding:8px 10px}
+ .site-header .vd-nav{gap:5px;padding:6px 8px;border-radius:24px}
+ .vd-nav .vd-menu{color:#47072c;font-size:14px}
+ .site-header .vd-nav .vd-buy{font-size:11px;padding-inline:10px}
+ .vd-menu-toggle{width:32px}
+ .vd-icon-link{width:34px}
+ .vd-actions{gap:1px}
+ .vd-mobile-search{margin-top:2px}
+ .hero-slide{min-height:245px}
+ .hero-image img{height:clamp(245px,69vw,380px)}
+}
+@media(max-width:650px){
+ .vd-footer-grid{grid-template-columns:1fr;gap:22px}
+ .vd-footer-grid>div:last-child{grid-template-columns:1fr}
+ .site-footer .vd-footer-logo{width:153px}
+}
+@media(prefers-reduced-motion:reduce){.site-header .vd-nav{transition:none}}
+
+.hero-slide:not([hidden]){animation:hero-slide-in .32s ease-out both}
+@keyframes hero-slide-in{from{opacity:.65;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.hero{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.hero-slide:not([hidden]){animation:none}}

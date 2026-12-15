@@ -1,7 +1,7 @@
 # Videira Vinhoteca
 
-Prévia HTML da página inicial da Videira Vinhoteca. Abra o arquivo `index.html` para revisar.
+Página inicial estática da Videira. Abra `index.html` ou sirva a pasta com `python -m http.server`.
 
-O cabeçalho e o rodapé usam a identidade da Videira. As vitrines de Novidades, Malbecs e Cabernet Sauvignon e a seção de Bodegas refletem o catálogo consultado na montagem desta versão. A busca, os links de produto, o carrinho e o formulário de newsletter apontam para a loja Shopify.
+A página inclui o cabeçalho transparente sobre a abertura, banners com avanço de 15 segundos e pausa, Harmonizações, vitrines de vinhos, newsletter e rodapé. As fotos dos produtos e dos pratos são servidas pela CDN da Videira. Produtos e preços são uma captura do catálogo, e os links de compra, pesquisa e inscrição levam à Shopify.
 
-A prévia contém imagens e fontes incorporadas e consulta imagens de produtos pela CDN da loja. As seções de referência da página continuam presentes. Este repositório contém uma prévia estática, sem sincronização automática com o catálogo. A publicação deste código no GitHub é independente da publicação do tema na Shopify.
+A página usa as famílias New York e Chaparral Pro presentes no material de referência autorizado. A publicação deste projeto é independente do tema ativo na Shopify.
