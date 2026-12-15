@@ -1320,6 +1320,7 @@ wl-page::part(remove) { color: #47072c; }
   align-items: center;
   gap: clamp(11px, 2vw, 21px);
   padding: clamp(10px, 1.55vw, 17px);
+  margin-bottom: 0;
   border: 1px solid #e7dce1;
   border-radius: 14px;
   background: #fffaf7;
@@ -1329,6 +1330,8 @@ wl-page::part(remove) { color: #47072c; }
 }
 #videira-store.videira-interior .sf-cart-page .vd-cart-photo {
   display: grid;
+  width: 100%;
+  min-width: 0;
   place-items: center;
   border-radius: 10px;
   background: #fff;
