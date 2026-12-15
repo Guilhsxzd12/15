@@ -1,5 +1,5 @@
 {% render 'section-customization', section: section %}
-<section class="sf-section sf-cart-page"><h1>{{ 'cart.title' | t }}</h1><div data-cart-content>{% render 'cart-content' %}</div></section>
+<section class="sf-section sf-cart-page"><h1>{{ 'cart.title' | t }}</h1><div data-cart-content data-cart-section="{{ section.id }}"><p class="vd-hidden" role="status" data-cart-line-status></p>{% render 'cart-content' %}</div></section>
 {% schema %}
 {
   "name": "Carrinho Videira",

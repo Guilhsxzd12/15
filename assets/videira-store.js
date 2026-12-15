@@ -64,6 +64,61 @@
   const media=matchMedia('(max-width:760px)');scope.querySelectorAll('[data-footer-group]').forEach(el=>{el.open=!media.matches;});
  };
  let cartUpdateTimer;
+ document.addEventListener('click', async event => {
+  const link = event.target.closest('[data-cart-remove]');
+  const content = link?.closest('[data-cart-content]');
+  if (!content?.dataset.cartSection || !link.dataset.lineKey || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (content.getAttribute('aria-busy') === 'true') return;
+  clearTimeout(cartUpdateTimer);
+  const form = link.closest('form');
+  const section = content.dataset.cartSection;
+  const root = window.Shopify?.routes?.root || '/';
+  const status = content.querySelector('[data-cart-line-status]');
+  // Preserve valid edits that are still waiting for the quantity debounce.
+  const updates = {};
+  form?.querySelectorAll('input[data-line-key]').forEach(input => {
+    if (input.validity.valid && input.value !== input.defaultValue) updates[input.dataset.lineKey] = Number(input.value);
+  });
+  updates[link.dataset.lineKey] = 0;
+  content.setAttribute('aria-busy', 'true');
+  link.setAttribute('aria-disabled', 'true');
+  const controls = Array.from(form?.querySelectorAll('button:not(:disabled), input:not(:disabled)') || []);
+  controls.forEach(control => { control.disabled = true; });
+  try {
+    const response = await fetch(root + 'cart/update.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ updates, sections: [section], sections_url: location.pathname })
+    });
+    const cart = await response.json();
+    if (!response.ok) throw new Error(cart.description || 'Não foi possível remover o produto.');
+    document.dispatchEvent(new CustomEvent('videira:cart-updated', { detail: { count: cart.item_count, cart } }));
+    let markup = cart.sections?.[section];
+    if (!markup) {
+      const url = new URL(location.href);
+      url.searchParams.set('section_id', section);
+      const sectionResponse = await fetch(url, { cache: 'no-store' });
+      if (!sectionResponse.ok) throw new Error('Produto removido. Atualize o carrinho para ver o total.');
+      markup = await sectionResponse.text();
+    }
+    const updated = new DOMParser().parseFromString(markup, 'text/html').querySelector('[data-cart-content]');
+    if (!updated) throw new Error('Produto removido. Atualize o carrinho para ver o total.');
+    content.replaceChildren(...updated.childNodes);
+    document.dispatchEvent(new CustomEvent('videira:cart-rendered', { detail: { content } }));
+    const nextStatus = content.querySelector('[data-cart-line-status]');
+    if (nextStatus) nextStatus.textContent = 'Produto removido do carrinho.';
+    const nextFocus = content.querySelector('[data-cart-remove], .sf-empty-cart a');
+    nextFocus?.focus({ preventScroll: true });
+  } catch (error) {
+    if (status) { status.classList.remove('vd-hidden'); status.textContent = error.message || 'Não foi possível remover o produto.'; }
+  } finally {
+    content.removeAttribute('aria-busy');
+    link.removeAttribute('aria-disabled');
+    controls.forEach(control => { control.disabled = false; });
+  }
+ });
  document.addEventListener('change',e=>{
   if(!e.target.matches('.vm-cart-quantity input'))return;
   const form=e.target.form;if(!form)return;clearTimeout(cartUpdateTimer);

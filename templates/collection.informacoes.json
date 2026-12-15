@@ -1,5 +1,8 @@
 {
   "sections": {
+    "historia": {
+      "type": "videira-sobre"
+    },
     "information": {
       "type": "videira-information",
       "settings": {},
@@ -42,6 +45,7 @@
     }
   },
   "order": [
+    "historia",
     "information"
   ]
 }

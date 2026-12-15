@@ -28,4 +28,5 @@
  });
  });
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>initialize());else initialize();document.addEventListener('shopify:section:load',e=>initialize(e.target));
+ document.addEventListener('videira:cart-rendered',e=>initialize(e.detail.content));
 })();

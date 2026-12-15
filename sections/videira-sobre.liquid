@@ -1,0 +1,47 @@
+<section class="vd-about" aria-labelledby="vd-about-title">
+  <div class="vd-about-hero">
+    <p class="vd-about-kicker">Sobre a Videira</p>
+    <h1 id="vd-about-title">{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.intro | escape }}</p>
+    <a class="vd-about-button" href="{{ routes.all_products_collection_url }}">Conheça nossos vinhos</a>
+  </div>
+  <div class="vd-about-story">
+    <div class="vd-about-seal">
+      {% if section.settings.seal != blank %}
+        {{ section.settings.seal | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,400,600', alt: 'Selo da Videira Vinhoteca' }}
+      {% else %}
+        <img src="{{ 'videira-selo.svg' | asset_url }}" width="400" height="400" loading="lazy" alt="Selo da Videira Vinhoteca">
+      {% endif %}
+    </div>
+    <div>
+      <p class="vd-about-kicker">Nossa história</p>
+      <h2>Um sonho que começou aos 20 anos</h2>
+      <p>{{ section.settings.story | escape | newline_to_br }}</p>
+    </div>
+  </div>
+  <div class="vd-about-service">
+    <h2>O vinho certo para o seu paladar</h2>
+    <p>{{ section.settings.service | escape }}</p>
+    <div class="vd-about-contact">
+      {% if settings.instagram_url != blank %}
+        <a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener">{% render 'social-icon', name: 'instagram' %} @videiravinhoteca</a>
+      {% endif %}
+      {% if settings.whatsapp != blank %}
+        <a href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener">{% render 'social-icon', name: 'whatsapp' %} Fale pelo WhatsApp</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Videira · Nossa história",
+  "settings": [
+    {"type":"text","id":"heading","label":"Título","default":"Uma paixão que virou Videira"},
+    {"type":"text","id":"intro","label":"Texto de abertura","default":"Vinhos escolhidos com cuidado e atendimento para ajudar você a encontrar o seu próximo rótulo."},
+    {"type":"textarea","id":"story","label":"Nossa história","default":"A Videira nasceu do sonho de um jovem de 20 anos de ter o próprio negócio. Trabalhando como vendedor de vinhos, ele se apaixonou pelo mundo do vinho e descobriu o prazer de ajudar outras pessoas a escolher uma boa garrafa.\n\nEm 2026, esse sonho virou a Videira Vinhoteca. Começamos como uma loja exclusivamente on-line."},
+    {"type":"textarea","id":"service","label":"Nosso atendimento","default":"Atendemos com cuidado, excelência e profissionalismo. Queremos ajudar você a escolher o melhor vinho para o seu paladar, porque todo mundo merece beber bem."},
+    {"type":"image_picker","id":"seal","label":"Selo da Videira"}
+  ],
+  "presets":[{"name":"Videira · Nossa história"}]
+}
+{% endschema %}
