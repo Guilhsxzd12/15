@@ -1,0 +1,162 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Teste Videira",
+    "theme_author": "Videira Vinhoteca",
+    "theme_version": "2.0.0",
+    "theme_documentation_url": "https://github.com/Guilhsxzd12/TestevBLACK",
+    "theme_support_url": "https://github.com/Guilhsxzd12/TestevBLACK/issues"
+  },
+  {
+    "name": "Videira — Identidade",
+    "settings": [
+      {
+        "type": "color",
+        "id": "wine_color",
+        "label": "Bordô",
+        "default": "#651242"
+      },
+      {
+        "type": "color",
+        "id": "gold_color",
+        "label": "Dourado",
+        "default": "#b59758"
+      },
+      {
+        "type": "color",
+        "id": "paper_color",
+        "label": "Fundo",
+        "default": "#ffffff"
+      },
+      {
+        "type": "image_picker",
+        "id": "brand_logo",
+        "label": "Logotipo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Imagem independente do logotipo, usada nas abas do navegador e disponível para o Google. Use uma imagem quadrada, preferencialmente PNG, com 96 × 96 px ou mais. Remova a imagem para desativar o favicon do tema."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp",
+        "label": "WhatsApp (DDD + número, somente dígitos)",
+        "default": "5545936181162"
+      },
+      {
+        "type": "checkbox",
+        "id": "age_gate_enabled",
+        "label": "Aviso 18+",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "company_cnpj",
+        "label": "CNPJ da Videira",
+        "default": "69.423.008/0001-67"
+      },
+      {
+        "type": "text",
+        "id": "customer_service_email",
+        "label": "E-mail público de atendimento",
+        "default": "videiravinhoteca@gmail.com"
+      }
+    ]
+  },
+  {
+    "name": "Caixas e kits",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "box_discount_enabled",
+        "label": "Exibir desconto automático já ativo na Shopify",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "box_discount_percent",
+        "label": "Desconto da regra automática (%)",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "type": "number",
+        "id": "box_discount_min",
+        "label": "Mínimo de itens da regra automática",
+        "default": 6
+      },
+      {
+        "type": "paragraph",
+        "content": "Os valores devem corresponder à regra automática criada em Descontos na Shopify. O tema não cria descontos no checkout."
+      }
+    ]
+  },
+  {
+    "name": "Videira — Compras",
+    "settings": [
+      {
+        "type": "range",
+        "id": "wine_card_radius",
+        "label": "Arredondamento dos cards",
+        "min": 0, "max": 20, "step": 1, "unit": "px", "default": 5
+      },
+      {
+        "type": "range",
+        "id": "wine_card_photo_height",
+        "label": "Altura da foto do card",
+        "min": 160, "max": 320, "step": 10, "unit": "px", "default": 220
+      },
+      {
+        "type": "number",
+        "id": "installment_minimum",
+        "label": "Parcela mínima em reais",
+        "default": 70
+      },
+      {
+        "type": "range",
+        "id": "card_pix_percent",
+        "label": "Desconto Pix quando não parcela",
+        "min": 0, "max": 20, "step": 1, "unit": "%", "default": 5
+      },
+      {
+        "type": "textarea",
+        "id": "payment_terms_text",
+        "label": "Condições reais de pagamento",
+        "info": "Deixe vazio para não anunciar condições. Preencha somente o que está ativo no checkout."
+      },
+      {
+        "type": "textarea",
+        "id": "dispatch_text",
+        "label": "Informações reais de expedição",
+        "info": "Informe o prazo praticado pela operação, sem incluir o tempo de transporte.",
+        "default": "Operamos com aquisição sob demanda junto aos fornecedores. Consulte a entrega para o seu CEP antes de concluir a compra."
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram oficial"
+      },
+      {
+        "type": "url",
+        "id": "facebook_url",
+        "label": "Facebook oficial"
+      },
+      {
+        "type": "text",
+        "id": "seo_home_title",
+        "label": "Título SEO da página inicial",
+        "default": "Videira Vinhoteca — Bons vinhos. Todos os dias."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_home_description",
+        "label": "Descrição SEO da página inicial",
+        "default": "Descubra vinhos selecionados com preços que cabem no seu cotidiano. Compre online na Videira Vinhoteca, com envio para todo o Brasil."
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+Original Videira logo: preserved unchanged from the original Videira theme.
+Product photographs: Videira public catalog; the installed theme uses current Shopify images.
+Reference presentation inspected at https://www.mistral.com.br/ in November 2026.
+Reference banner: https://cdn.mistral.com.br/destaques/img_1314.jpg and icon_1314.jpg.
+Reference category photos: https://cdn.mistral.com.br/v4/images/categories/home/ (selecao-malbec.png, novidades.jpg, vinhos-100-pontos.jpg, vinho-e-pizza.png, kits-exclusivos.jpg, vineyardBackground.jpeg).
+Crate photo: edited from novidades.jpg to remove the Mistral emblem; optimized to WebP. The original generated artifact remains outside the theme.
+Lexend and Playfair Display: source font resources from Mistral public CSS; SIL OFL licenses included. Poppins retained from original Videira, SIL OFL license included.
+Mobile Black Friday banner: adapted from the reference desktop banner to a shorter mobile composition, with the Videira campaign dates 27–30 November; optimized as WebP. Original generated artifact retained outside the theme.
+Pairing photographs: user-provided Cia do Vinho ZIP, images/carnes-vermelhas.png, pizzas.png, queijos.png, orientais.png, massas.png, frutos-do-mar.png, carnes-brancas.png, risotos.png, peixes.png, legumes.png, saladas.png and sobremesas.png. Original labels are clipped by the website layout and replaced with live text labels.
+Selection Malbec: Becas Reserva Malbec photograph from the live Videira product catalog, replacing Catena.
+Arrival banners: generated edits correcting the Videira engraving alignment to the crate lid; source artifacts retained in /workspace/generated_images.
+
+November 2026 case campaign and occasion imagery: original generated four-panel editorial photography, Videira logo supplied as reference. Source retained at /workspace/generated_images/exec-236d31a8-31b6-40b0-a232-999d9d57c37e.png. Optimized WebP used with independent SVG viewports; offer and shortcut captions remain live editable Shopify text. Black Friday artwork no longer used by the homepage.
+Pairing shadows: the original photographs remain intact; elliptical website clipping excludes the embedded cast shadows outside the dishes.
+
+Campaign bottle correction: generated edit replaces malformed bottles in the top-left panel with a closed Videira case and three full upright wine bottles. Source: /workspace/generated_images/exec-b7d96bc7-25ad-4ce0-8c90-8e4a9ae891c2.png. Category banners restored to prior photos and overlay captions by merchant request.
+
+November 2026 editorial campaign revision (merchant request to match supplied Mistral references):
+- Campaign layout is editable HTML/CSS, with separately framed photographic elements rather than a generated wine-room scene.
+- Cork detail: existing Mistral reference img_1314.jpg (URL above), resized and converted to videira-editorial-rolha.webp; the website SVG viewport displays only the cork/neck detail and excludes all baked campaign lettering.
+- Arrivals: existing videira-novidades.webp crate photo (source/brand removal documented above). The unchanged original Videira logo is positioned as a separate website overlay aligned to the lid. The background contour lines and grain are decorative SVG patterns.
+- Ponto Nero Celebration Moscatel Rosé: original public Videira catalog photograph, https://cdn.shopify.com/s/files/1/1068/6201/8720/files/IMG_1238.png?v=1793574757 (transparent original; resized/encoded as videira-editorial-rose.webp).
+- Naturelle Branco Frisante: original public Videira catalog photograph, https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Naturelle-Branco-Frisante-ecommerce.webp?v=1792880253 (resized/encoded as videira-editorial-frisante.webp; no generated bottle or label).
+- Bodoni Moda: Google Fonts, https://fonts.google.com/specimen/Bodoni+Moda, SIL Open Font License included as bodonimoda-license.txt. Used only within the hero campaign headings, offer and year detail.
+
+Videira identity update:
+- Boston Angel Regular: exact OpenType font supplied by the merchant; copied unchanged to boston-angel-regular.otf and used for the main headings. No replacement font is presented as Boston Angel.
+- Body/subhead typography: existing Poppins Light (300) and Regular (400) font files, with their existing OFL license.
+- Favicon: merchant's latest supplied burgundy Videira leaf; white background removed with image editing, preserving the leaf outline and veins. Transparent PNG output resized to 16, 32, 48, 180 and 192 px.
+
+Videira personalized campaign collection (December 2026):
+- Three original background compositions created with image generation for Videira: burgundy folded paper (Monte sua caixa), ivory botanical engraving (arrivals), burgundy sculptural paper arches and folded ornaments (approved centered year-end composition). Backgrounds contain no generated bottles, labels, logos or lettering. Mistral examples supplied by the merchant were used for general art-direction reference only.
+- Monte sua caixa and arrivals use original merchant catalog photographs, mechanically resized/encoded as WebP with their existing alpha transparency. Their bottle artwork and label text were not generated or redrawn:
+  - Becas Reserva Cabernet Sauvignon: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Cabernet-Sauvignon---2021.png?v=1793138858
+  - Becas Reserva Carménère: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/Becas---Carmenere---2021.png?v=1793138687
+  - Ponto Nero Celebration Moscatel Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/IMG_1238.png?v=1793574757
+  - Ponto Nero Live Zero Rosé: https://cdn.shopify.com/s/files/1/1068/6201/8720/files/live-zero-rose-scaled.png?v=1792881766
+- Campaign typography is live Boston Angel from the merchant-supplied font. Campaign copy, links, product choices, custom backgrounds and responsive heights remain editable in the Shopify section.
+
+- Year-end lighting revision: the supplied Ponto Nero Celebration Moscatel Rosé photograph was used as reference for a unified retouched studio scene with matching burgundy bounce light, a contact/cast shadow and short floor reflection. Separate desktop and mobile artwork are encoded as festive-scene WebP files. The original label is the product reference; typography outside the packaging remains live Boston Angel. Selecting a different product in the editor retains the independent-photo fallback.
+
+Commerce optimization (December 2026):
+- Boston Angel and Poppins 300/400/600/700 were re-encoded losslessly as WOFF from the existing merchant/OFL font files. cmap, hmtx, GPOS and GSUB tables and glyph order were verified unchanged. The original OTF/TTF files remain available.
+- Existing campaign artwork, original logo and all nine merchant producer logos are retained. The new introductory campaign reuses the existing Videira botanical background and real catalog bottle photographs.

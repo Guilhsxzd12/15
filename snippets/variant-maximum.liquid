@@ -1,0 +1,5 @@
+{%- assign maximum = variant.quantity_rule.max -%}
+{%- if variant.inventory_management != blank and variant.inventory_policy != 'continue' -%}
+ {%- if maximum == blank or variant.inventory_quantity < maximum -%}{%- assign maximum = variant.inventory_quantity | at_least: 0 -%}{%- endif -%}
+{%- endif -%}
+{{- maximum -}}

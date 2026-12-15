@@ -1,0 +1,54 @@
+{% doc %}
+Product card on the editorial home.
+@param {product} product - Shopify product.
+{% enddoc %}
+{%- assign variant = product.selected_or_first_available_variant -%}
+{%- assign amount = variant.price | default: product.price -%}
+{%- capture stock -%}{% render 'stock-available', variant: variant %}{%- endcapture -%}
+{%- assign stock = stock | strip -%}
+<article class="sf-wine-card vm-product-card">
+  <a class="vd-product-link" href="{{ product.url | escape }}">
+    <div class="sf-wine-visual">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 640 | image_tag: class: 'wine-photo', loading: 'lazy', widths: '180,360,540,640', sizes: '(max-width: 650px) 45vw, 260px', alt: product.title }}
+      {% endif %}
+    </div>
+    <div class="sf-wine-info">
+      <h3>{{ product.title | escape }}</h3>
+      <p class="vm-card-vendor">{{ product.vendor | escape }}</p>
+      <div class="vm-card-purchase">
+        <strong>{{ amount | money }}</strong>
+        {% assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 %}
+        {% assign installments = amount | divided_by: minimum | at_most: 3 %}
+        {% assign currency = cart.currency.iso_code | default: shop.currency | default: 'BRL' %}
+        {% if currency == 'BRL' %}
+          {% if installments >= 2 %}
+            {% assign installment = amount | times: 1.0 | divided_by: installments | round %}
+            <p>{{ installments }}x de {{ installment | money }} sem juros</p>
+          {% elsif settings.card_pix_percent > 0 %}
+            {% assign pix_factor = 100 | minus: settings.card_pix_percent %}
+            {% assign pix = amount | times: pix_factor | divided_by: 100.0 | round %}
+            <p>{{ pix | money }} no Pix</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </a>
+  <div class="vd-card-actions">
+    {% if stock == 'true' %}
+      <a class="vd-buy-card" href="{{ product.url | escape }}">Comprar</a>
+      {% if product.has_only_default_variant %}
+        {% form 'product', product %}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+          <button class="vd-add-card" type="submit" aria-label="Adicionar {{ product.title | escape }} ao carrinho">{% render 'icon', name: 'cart' %}</button>
+        {% endform %}
+      {% else %}
+        <a class="vd-add-card" href="{{ product.url | escape }}" aria-label="Escolher variante de {{ product.title | escape }}">{% render 'icon', name: 'cart' %}</a>
+      {% endif %}
+    {% else %}
+      <span class="vd-unavailable">Esgotado</span>
+    {% endif %}
+  </div>
+</article>

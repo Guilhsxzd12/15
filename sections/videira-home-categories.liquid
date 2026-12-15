@@ -1,0 +1,216 @@
+{% render 'section-customization', section: section %}
+<section class="mi-categories vm-campaign-minis vm-editorial-categories" aria-label="{{ section.settings.label | escape }}">
+  {% if section.settings.title != blank %}
+    <div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div>
+  {% endif %}
+  <div>
+    {% for block in section.blocks %}
+      {% liquid
+        assign file = 'videira-malbec-scene.webp'
+        assign tile_photo = nil
+        assign destination = routes.all_products_collection_url
+        case block.settings.style
+          when 'grapes'
+            assign tile_photo = all_products['puna-malbec'].featured_image
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&faceta=uva'
+          when 'producers'
+            assign tile_photo = all_products['luigi-bosca-malbec-2025'].featured_image
+            assign file = 'videira-caixa-occasions.webp'
+            assign destination = routes.root_url | append: '#bodegas'
+          when 'types'
+            assign tile_photo = all_products['origem-chardonnay'].featured_image
+            assign file = 'videira-campaign-arrivals-desktop.webp'
+            assign destination = routes.root_url | append: '#tipos-de-vinho'
+          when 'malbec'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&uva=Malbec'
+          when 'new'
+            assign file = 'videira-campanha-chegou-desktop.webp'
+            assign destination = routes.all_products_collection_url | append: '?sort_by=created-descending'
+          when 'pizza'
+            assign file = 'food-pizzas.png'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&harmonizacao=pizzas'
+          when 'kits'
+            assign tile_photo = all_products['origem-carmenere'].featured_image
+            assign file = 'videira-campanha-caixa-desktop.webp'
+            assign destination = routes.all_products_collection_url | append: '?view=descobrir&modo=caixas'
+          when 'sharing'
+            assign file = 'videira-caixa-occasions.webp'
+        endcase
+      %}
+      <a class="vm-mini--{{ block.settings.style }}{% if tile_photo and block.settings.image == blank %} vm-mini--catalog-photo{% endif %}{% if block.settings.style == 'malbec' %} vm-malbec-tile{% endif %}" href="{{ block.settings.link | default: destination | escape }}" {{ block.shopify_attributes }}>
+        {% if block.settings.image %}
+          {{ block.settings.image | image_url: width: 750 | image_tag: alt: '', loading: 'lazy', widths: '180,360,540,750', sizes: '(max-width: 760px) 45vw, 250px' }}
+        {% elsif tile_photo %}
+          {{ tile_photo | image_url: width: 480 | image_tag: alt: '', loading: 'lazy', widths: '180,320,480', sizes: '(max-width: 760px) 45vw, 225px' }}
+        {% elsif block.settings.style == 'grapes' or block.settings.style == 'producers' or block.settings.style == 'types' or block.settings.style == 'kits' %}
+          {% render 'menu-icon', name: 'bottle' %}
+        {% else %}
+          <img src="{{ file | asset_url }}" alt="" width="300" height="400" loading="lazy">
+        {% endif %}
+        <span>{{ block.settings.title | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Videira · Atalhos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Vinhos para diferentes ocasiões"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Descrição da seção",
+      "default": "Seleções de vinho"
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Atalhos",
+      "blocks": [
+        {
+          "type": "category"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Atalho com imagem",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nome",
+          "default": "Seleção Videira"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Destino"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Imagem e destino padrão",
+          "default": "selection",
+          "options": [
+            {
+              "value": "malbec",
+              "label": "Malbec"
+            },
+            {
+              "value": "new",
+              "label": "Novidades"
+            },
+            {
+              "value": "selection",
+              "label": "Seleção Videira"
+            },
+            {
+              "value": "pizza",
+              "label": "Vinho e pizza"
+            },
+            {
+              "value": "sharing",
+              "label": "Para compartilhar"
+            },
+            {
+              "value": "kits",
+              "label": "Caixas e kits"
+            },
+            {
+              "value": "grapes",
+              "label": "Uvas"
+            },
+            {
+              "value": "producers",
+              "label": "Bodegas"
+            },
+            {
+              "value": "types",
+              "label": "Tipos"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

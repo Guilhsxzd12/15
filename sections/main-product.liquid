@@ -1,0 +1,105 @@
+{% render 'section-customization', section: section %}
+{% assign variant = product.selected_or_first_available_variant %}{% if product.selected_variant == blank %}{% assign variant = product.selected_or_first_available_variant %}{% for stock_candidate in product.variants %}{% capture candidate_stock %}{% render 'stock-available', variant: stock_candidate %}{% endcapture %}{% assign candidate_stock = candidate_stock | strip %}{% if candidate_stock == 'true' %}{% assign variant = stock_candidate %}{% break %}{% endif %}{% endfor %}{% endif %}{% capture selected_stock %}{% render 'stock-available', variant: variant %}{% endcapture %}{% assign selected_stock = selected_stock | strip %}
+{% capture maximum_quantity %}{% render 'variant-maximum', variant: variant %}{% endcapture %}{% assign maximum_quantity = maximum_quantity | strip %}
+<section class="sf-section pd-product"><nav class="pd-breadcrumb" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span><a href="{{ routes.all_products_collection_url }}">{{ 'general.store' | t }}</a><span>/</span><span aria-current="page">{{ product.title | replace: 'Carménére', 'Carménère' | escape }}</span></nav>
+<div class="pd-grid"><div class="pd-gallery"><span class="vm-stock-ribbon" data-product-stock-ribbon role="status"{% if selected_stock == 'true' %} hidden{% endif %}>ESGOTADO</span><button class="pd-photo-button" type="button" data-product-zoom {% unless product.featured_image %}disabled{% endunless %} aria-label="{{ 'product.zoom' | t }}">{% if product.featured_image %}{{ product.featured_image | image_url: width: 1400 | image_tag: class: 'pd-original-photo', fetchpriority: 'high', widths: '400,700,1000,1400', sizes: '(max-width: 760px) 90vw, 45vw', alt: product.title }}<span class="pd-zoom-hint">{{ 'product.zoom' | t }} +</span>{% else %}<span class="pd-photo-missing">{% render 'icon', name: 'glass' %}{{ 'product.no_image' | t }}</span>{% endif %}</button>
+{% if product.images.size > 1 %}<div class="pd-thumbnails">{% for image in product.images %}<button type="button" data-product-image="{{ image | image_url: width: 1400 }}" aria-label="{{ image.alt | default: product.title | escape }}">{{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: image.alt }}</button>{% endfor %}</div>{% endif %}</div>
+{% capture product_country %}{% render 'product-fact', product: product, field: 'country' %}{% endcapture %}{% assign product_country = product_country | strip %}
+{% capture product_region %}{% render 'product-fact', product: product, field: 'region' %}{% endcapture %}{% assign product_region = product_region | strip %}
+{% capture product_grapes %}{% render 'product-fact', product: product, field: 'grape' %}{% endcapture %}{% assign product_grapes = product_grapes | strip %}
+{% capture product_volume %}{% render 'product-fact', product: product, field: 'volume' %}{% endcapture %}{% assign product_volume = product_volume | strip %}
+<div class="pd-summary"><h1>{{ product.title | replace: 'Carménére', 'Carménère' | escape }}</h1>{% if variant.sku != blank %}<p class="pd-product-code">Código {{ variant.sku | escape }}</p>{% endif %}
+{% form 'product', product, id: 'videira-product-form', data-shopify-add: '', data-cart-stay: '', data-stock-available: selected_stock %}<input type="hidden" name="return_to" value="{{ routes.cart_url }}">{{ form.errors | default_errors }}
+<div class="pd-purchase-dock"><div class="pd-price"><del data-product-compare {% unless variant.compare_at_price > variant.price %}hidden{% endunless %}>{{ variant.compare_at_price | money }}</del><strong data-product-price>{{ variant.price | money }}</strong></div>
+<div data-product-payment>{% render 'product-payment-offer', amount: variant.price %}</div>{% unless product.has_only_default_variant %}<label class="pd-variant-label" for="variant-select">{{ 'product.variant' | t }}</label><select class="pd-variant" id="variant-select" name="id">{% for option in product.variants %}{% capture option_stock %}{% render 'stock-available', variant: option %}{% endcapture %}{% assign option_stock = option_stock | strip %}<option value="{{ option.id }}" {% if option.id == variant.id %}selected{% endif %}>{{ option.title | escape }}{% unless option_stock == 'true' %} — {{ 'product.sold_out' | t }}{% endunless %}</option>{% endfor %}</select>{% else %}<input type="hidden" name="id" value="{{ variant.id }}">{% endunless %}
+<div class="pd-purchase"><div class="vm-quantity pd-quantity"><button type="button" data-quantity-step="-1" aria-label="Diminuir quantidade">−</button><input id="product-quantity" aria-label="Quantidade" name="quantity" type="number" min="{{ variant.quantity_rule.min | default: 1 }}" step="{{ variant.quantity_rule.increment | default: 1 }}" {% if maximum_quantity != blank %}max="{{ maximum_quantity }}"{% endif %} value="{{ variant.quantity_rule.min | default: 1 }}"><button type="button" data-quantity-step="1" aria-label="Aumentar quantidade">+</button></div><button class="sf-button" type="submit" data-product-submit data-product-buy-label="Adicionar ao carrinho" {% unless selected_stock == 'true' %}disabled{% endunless %}><span data-product-button-label>{% if selected_stock == 'true' %}Adicionar ao carrinho{% else %}{{ 'product.sold_out' | t }}{% endif %}</span></button></div><button class="ux-buy-now mi-outline" type="submit" data-buy-now {% unless selected_stock == 'true' %}disabled{% endunless %}>Comprar agora</button><p class="pd-shipping-note">{{ 'product.delivery' | t }}</p></div><p class="pd-added" data-add-status role="status"></p>{% endform %}{% if section.settings.show_native_shipping != false %}{% render 'shipping-quote' %}{% endif %}{% for block in section.blocks %}{% render block %}{% endfor %}
+<script type="application/json" data-product-variants>[{% for v in product.variants %}{% capture variant_stock %}{% render 'stock-available', variant: v %}{% endcapture %}{% assign variant_stock = variant_stock | strip %}{% capture payment %}{% render 'product-payment-offer', amount: v.price %}{% endcapture %}{"payment":{{ payment | strip | json }},"id":{{ v.id | json }},"available":{{ variant_stock }},"price":{{ v.price | money | json }},"compare":{{ v.compare_at_price | money | json }},"on_sale":{% if v.compare_at_price > v.price %}true{% else %}false{% endif %},"image":{% if v.featured_image %}{{ v.featured_image | image_url: width: 1400 | json }}{% else %}null{% endif %},"min":{{ v.quantity_rule.min | default: 1 }},"step":{{ v.quantity_rule.increment | default: 1 }},"max":{% capture variant_maximum %}{% render 'variant-maximum', variant: v %}{% endcapture %}{% assign variant_maximum = variant_maximum | strip %}{% if variant_maximum != blank %}{{ variant_maximum | plus: 0 }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script></div></div>
+<div class="pd-information pd-compact-information">{% if product.description != blank %}<section class="pd-description"><h2>{{ 'product.about' | t }}</h2><div class="rte">{{ product.description }}</div></section>{% endif %}
+<details id="ficha-tecnica" class="pd-detail-panel pd-technical-panel"><summary><h2>Ficha técnica</h2></summary><div class="pd-technical-list">{% assign tech_keys = 'country,region,producer,type,grape,vintage,alcohol,volume,sweetness,aging,aromas,palate,visual,pairing' | split: ',' %}{% assign tech_labels = 'País,Região,Produtor,Tipo de vinho,Uvas,Safra,Grau alcoólico,Volume,Doçura,Amadurecimento,Aromas,Paladar,Visual,Harmonização' | split: ',' %}{% for key in tech_keys %}{% capture technical_value %}{% render 'product-fact', product: product, field: key %}{% endcapture %}{% assign technical_value = technical_value | strip %}{% if technical_value != blank %}<div class="pd-technical-row{% if forloop.index > 9 or technical_value.size > 72 %} pd-technical-row--wide{% endif %}">{% render 'technical-icon', name: key %}<div><h3>{{ tech_labels[forloop.index0] }}</h3><p>{{ technical_value }}</p></div></div>{% endif %}{% endfor %}</div></details></div>
+{% if product.featured_image %}<dialog class="pd-zoom" data-zoom-dialog aria-label="{{ 'product.zoom' | t }}"><button class="pd-zoom-close" type="button" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>{{ product.featured_image | image_url: width: 1800 | image_tag: class: 'pd-original-photo', loading: 'lazy', alt: product.title }}</dialog>{% endif %}
+<script type="application/ld+json">{{ product | structured_data | replace: 'Carménére', 'Carménère' }}</script></section>
+{% assign source = collection | default: collections.all %}{% capture related_cards %}{% assign shown = 0 %}{% for related in source.products %}{% unless related.id == product.id %}{% render 'product-card', product: related %}{% assign shown = shown | plus: 1 %}{% if shown == 8 %}{% break %}{% endif %}{% endunless %}{% endfor %}{% endcapture %}{% assign related_cards = related_cards | strip %}{% if related_cards != blank %}<section class="wc-section"><div class="wc-heading"><h2>{{ 'product.related' | t }}</h2></div><div class="wc-viewport"><div class="wc-track"><div class="wc-group">{{ related_cards }}</div></div></div></section>{% endif %}
+{% schema %}
+{
+  "name": "Produto Videira",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_native_shipping",
+      "label": "Exibir calculadora de frete do tema",
+      "default": true,
+      "info": "Usa o frete da Shopify, incluindo Frenet. Se instalar um bloco próprio de frete do aplicativo, desative esta opção para evitar duplicidade."
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

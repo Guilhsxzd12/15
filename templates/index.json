@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "destaques": {
+      "type": "videira-nova-hero"
+    },
+    "harmonizacoes": {
+      "type": "videira-nova-harmonias"
+    },
+    "selecao": {
+      "type": "videira-nova-vitrine",
+      "settings": {
+        "title": "Seleção Videira",
+        "subtitle": "Nosso convite para descobrir novos rótulos.",
+        "anchor": "selecao"
+      }
+    },
+    "malbecs": {
+      "type": "videira-nova-vitrine",
+      "settings": {
+        "title": "Malbecs",
+        "filter": "Malbec",
+        "anchor": "malbecs"
+      }
+    },
+    "cabernet": {
+      "type": "videira-nova-vitrine",
+      "settings": {
+        "title": "Cabernet Sauvignon",
+        "filter": "Cabernet Sauvignon",
+        "anchor": "cabernet-sauvignon"
+      }
+    },
+    "frase": {
+      "type": "videira-nova-frase"
+    },
+    "espumantes": {
+      "type": "videira-nova-vitrine",
+      "settings": {
+        "title": "Espumantes",
+        "filter": "Espumante",
+        "anchor": "espumantes"
+      }
+    },
+    "frisantes": {
+      "type": "videira-nova-vitrine",
+      "settings": {
+        "title": "Frisantes",
+        "filter": "Frisante",
+        "anchor": "frisantes"
+      }
+    },
+    "newsletter": {
+      "type": "videira-nova-newsletter"
+    }
+  },
+  "order": [
+    "destaques",
+    "harmonizacoes",
+    "selecao",
+    "malbecs",
+    "cabernet",
+    "frase",
+    "espumantes",
+    "frisantes",
+    "newsletter"
+  ]
+}

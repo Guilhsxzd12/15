@@ -1,0 +1,108 @@
+{% if section.blocks.size > 0 or settings.payment_terms_text != blank %}
+  <div class="vm-announcement-bar" data-store-announcements role="region" aria-label="Avisos da Videira">
+    <div class="vm-announcement-track">
+      {% if section.settings.announcement_icon %}
+        {{ section.settings.announcement_icon | image_url: width: 96 | image_tag: width: 24, height: 24, alt: '' }}
+      {% else %}
+        {% render 'menu-icon', name: 'percent' %}
+      {% endif %}
+      <span class="vm-announcement-text">
+        {% for block in section.blocks %}
+          <span data-store-message{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+        {% else %}
+          <span data-store-message>{{ settings.payment_terms_text | escape }}</span>
+        {% endfor %}
+      </span>
+    </div>
+  </div>
+{% endif %}
+<header class="zip-header vn-header vm-header{% unless section.settings.editorial_header == false %} vm-header--editorial{% endunless %}">
+<div class="vm-header-frame"><div class="vm-header-main vm-container"><button type="button" class="vm-menu-button" data-menu-toggle aria-expanded="false" aria-controls="vn-mobile" aria-label="Abrir menu">{% render 'icon', name: 'menu' %}</button><a class="vm-logo" href="{{ routes.root_url }}" aria-label="Videira Vinhoteca — início">{% render 'logo' %}</a><form class="zip-search vm-search" action="{{ routes.all_products_collection_url }}" method="get" role="search"><input type="hidden" name="view" value="descobrir"><input type="search" name="q" placeholder="O que você procura?" value="{% render 'search-label' %}" aria-label="Pesquisar vinhos"><button type="submit" aria-label="Pesquisar">{% render 'icon', name: 'search' %}</button></form><div class="vm-header-actions">{% if settings.whatsapp != blank %}<a class="mi-support" href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">ATENDIMENTO</a>{% endif %}{% if shop.customer_accounts_enabled %}<a class="vm-account" aria-label="Minha conta" href="{{ routes.account_url }}">{% render 'menu-icon', name: 'account' %}<span class="vm-action-label">Minha conta</span></a>{% endif %}<a class="vm-favorites" href="{{ routes.all_products_collection_url }}?view=descobrir&amp;modo=favoritos" aria-label="Meus favoritos">{% render 'icon', name: 'heart' %}<span class="vm-action-label">Favoritos</span><span data-favorites-count hidden>0</span></a><a class="vm-cart" href="{{ routes.cart_url }}" aria-label="Abrir carrinho">{% render 'menu-icon', name: 'bag' %}<span class="vm-action-label">Carrinho</span><span data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a></div></div>
+<nav class="vm-desktop-nav" aria-label="Navegação principal"><div class="vm-container"><a class="vm-nav-accent" href="/loja">{{ section.settings.shop_label | default: 'Loja' | escape }}</a>{% if section.settings.primary_menu.links.size > 0 %}
+  {% for link in section.settings.primary_menu.links %}
+    {% if link.links.size > 0 %}
+      <details class="nv-nav-group vn-group">
+        <summary>{{ link.title | escape }} <span class="vm-nav-chevron" aria-hidden="true">{% render 'menu-icon', name: 'chevron' %}</span></summary>
+        <div class="mi-mega"><div>
+          <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+          {% for child in link.links %}
+            <a href="{{ child.url | escape }}">{{ child.title | escape }}</a>
+            {% for grandchild in child.links %}
+              <a href="{{ grandchild.url | escape }}">{{ grandchild.title | escape }}</a>
+            {% endfor %}
+          {% endfor %}
+        </div></div>
+      </details>
+    {% else %}
+      <a href="{{ link.url | escape }}">{{ link.title | escape }}</a>
+    {% endif %}
+  {% endfor %}
+{% else %}
+<details class="nv-nav-group vn-group"><summary>País e região <span class="vm-nav-chevron" aria-hidden="true">{% render 'menu-icon', name: 'chevron' %}</span></summary><div class="mi-mega"><div><h2>Países</h2>{% assign countries = 'Argentina,Chile,Brasil' | split: ',' %}{% for country in countries %}<a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;pais={{ country | url_encode }}">{{ country }}</a>{% endfor %}<a href="{{ routes.root_url }}#paises">Ver todos os países →</a></div><div><h2>Explore por origem</h2><p>Encontre os rótulos e as bodegas que fazem parte da seleção Videira.</p><a href="{{ routes.all_products_collection_url }}">Explorar a seleção →</a></div></div></details><a href="{{ routes.root_url }}#bodegas">Produtores</a><details class="nv-nav-group vn-group"><summary>Tipos e uvas <span class="vm-nav-chevron" aria-hidden="true">{% render 'menu-icon', name: 'chevron' %}</span></summary><div class="mi-mega"><div><h2>Tipos de vinho</h2>{% assign categories = 'tinto,branco,rose,espumante,frisante' | split: ',' %}{% assign labels = 'Tinto,Branco,Rosado,Espumante,Frisante' | split: ',' %}{% for category in categories %}{% capture destination %}{% render 'category-link', category: category %}{% endcapture %}<a href="{{ destination | strip }}">{{ labels[forloop.index0] }}</a>{% endfor %}</div><div><h2>Uvas</h2>{% assign grapes = 'Cabernet Sauvignon,Malbec,Chardonnay,Pinot Noir,Merlot,Carménère,Syrah,Sauvignon Blanc' | split: ',' %}{% for grape in grapes %}<a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;uva={{ grape | url_encode }}">{{ grape }}</a>{% endfor %}</div></div></details><a href="{{ routes.root_url }}#harmonizacoes">Harmonizações</a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;sort_by=created-descending">Novidades</a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;modo=caixas">Caixas e kits</a><details class="nv-nav-group vn-group"><summary>Por preço <span class="vm-nav-chevron" aria-hidden="true">{% render 'menu-icon', name: 'chevron' %}</span></summary><div class="mi-mega ux-price-menu"><div><h2>Escolha por preço</h2>{% render 'price-links' %}</div><div><p>Bons vinhos para o seu cotidiano.</p><a href="{{ routes.all_products_collection_url }}">Explorar todos os vinhos →</a></div></div></details>{% if section.settings.menu.links.size > 0 %}<details class="nv-nav-group vn-group"><summary>Mais <span class="vm-nav-chevron" aria-hidden="true">{% render 'menu-icon', name: 'chevron' %}</span></summary><div class="mi-mega"><div>{% for link in section.settings.menu.links %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% for child in link.links %}<a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>{% endfor %}{% endfor %}</div></div></details>{% endif %}{% endif %}</div></nav></div>
+<div id="vn-mobile" class="vm-menu-shell" role="dialog" aria-modal="true" aria-label="Menu da Videira" hidden><button type="button" class="vm-menu-backdrop" data-menu-close aria-label="Fechar menu"></button><nav class="vm-menu-panel" aria-label="Menu para celular"><div class="vm-menu-toolbar"><button type="button" data-menu-close aria-label="Fechar menu">{% render 'menu-icon', name: 'close' %}</button><div>{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{% render 'menu-icon', name: 'account' %}<span>Minha conta</span></a>{% endif %}<a href="{{ routes.cart_url }}" aria-label="Meu carrinho">{% render 'menu-icon', name: 'bag' %}</a></div></div>
+<div class="vm-menu-content"><h2 class="vm-menu-highlights-title">Destaques</h2><div class="vm-menu-highlights">{% capture reds %}{% render 'category-link', category: 'tinto' %}{% endcapture %}<a href="{{ reds | strip }}">{% render 'menu-icon', name: 'bottle' %}<span>Vinhos tintos</span></a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;pais=Argentina">{% render 'menu-icon', name: 'glass' %}<span>Vinhos argentinos</span></a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;modo=caixas">{% render 'icon', name: 'cart' %}<span>Caixas e kits</span></a></div>
+<div class="vm-menu-links vm-reference-links"><details class="vm-menu-wines"><summary>Por preço {% render 'menu-icon', name: 'chevron' %}</summary><div>{% render 'price-links' %}</div></details><details class="vm-menu-wines"><summary>Uvas {% render 'menu-icon', name: 'chevron' %}</summary><div>{% for grape in grapes %}<a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;uva={{ grape | url_encode }}">{{ grape }}</a>{% endfor %}</div></details><a href="{{ routes.root_url }}#harmonizacoes">Harmonizações</a><details class="vm-menu-wines"><summary>Vinhos {% render 'menu-icon', name: 'chevron' %}</summary><div><a href="{{ routes.all_products_collection_url }}">Todos os vinhos</a>{% for category in categories %}{% capture destination %}{% render 'category-link', category: category %}{% endcapture %}<a href="{{ destination | strip }}">{{ labels[forloop.index0] }}</a>{% endfor %}<a href="{{ routes.root_url }}#paises">Países e regiões</a></div></details><a href="{{ routes.root_url }}#bodegas">Produtores</a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;modo=caixas">Caixas e kits</a><a href="{{ routes.root_url }}#selecao">Seleção Videira</a><a href="{{ routes.all_products_collection_url }}?view=descobrir&amp;sort_by=created-descending">Novidades</a>{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div></div>
+<div class="vm-menu-service">{% if settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">{% render 'menu-icon', name: 'chat' %}<span>Atendimento</span></a>{% endif %}</div></nav></div></header>
+
+{% schema %}
+{
+  "name": "Videira · Cabeçalho",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "editorial_header",
+      "label": "Cabeçalho arredondado",
+      "default": true
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Links adicionais da navegação"
+    },
+    {
+      "type": "text",
+      "id": "announcement_shipping",
+      "label": "Mensagem de envio",
+      "default": "ENVIO PARA TODO O BRASIL"
+    },
+    {
+      "type": "text",
+      "id": "announcement_campaign",
+      "label": "Mensagem de campanha",
+      "default": "CAIXAS COM 5% OFF · A PARTIR DE 6 GARRAFAS"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Nome do botão da loja",
+      "default": "Loja"
+    },
+    {
+      "type": "image_picker",
+      "id": "announcement_icon",
+      "label": "Ícone do anúncio"
+    },
+    {
+      "type": "link_list",
+      "id": "primary_menu",
+      "label": "Menu principal de desktop",
+      "info": "Ao escolher um menu, ele substitui as categorias padrão."
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Anúncio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Mensagem",
+          "default": "Parcele em até 3x sem juros"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

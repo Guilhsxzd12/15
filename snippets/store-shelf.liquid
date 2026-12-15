@@ -1,0 +1,39 @@
+{% assign render_limit = product_limit | default: 12 %}
+{% capture filter_label %}{% render 'shelf-facet', value: filter_type %}{% endcapture %}
+{% capture facet %}{% render 'shelf-facet', value: filter_type, mode: 'field' %}{% endcapture %}
+{% assign facet = facet | strip %}
+{% assign filter_label = filter_label | strip %}
+{% assign wanted = filter_label | downcase | handleize %}
+{% assign token = wanted | prepend: '-' | append: '-' %}
+{% assign field = 'grape' %}
+{% if facet == 'tipo' %}{% assign field = 'type' %}{% endif %}
+{% assign shown = 0 %}
+{% capture shelf_cards %}
+  {% for product in products %}
+    {% assign show_product = false %}
+    {% if wanted == blank %}
+      {% assign show_product = true %}
+    {% else %}
+      {% capture values %}{% render 'product-fact', product: product, field: field %}, {% render 'product-fact', product: product, field: field, source: 'taxonomy' %}{% if field == 'type' %}, {{ product.type }}{% endif %}{% endcapture %}
+      {% assign values = values | replace: ';', ',' | split: ',' %}
+      {% for value in values %}
+        {% capture label %}{% render 'shelf-facet', value: value %}{% endcapture %}
+        {% assign tokenized = label | strip | downcase | handleize | prepend: '-' | append: '-' %}
+        {% if tokenized contains token %}
+          {% assign show_product = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if show_product %}
+      {% render 'product-card', product: product %}
+      {% assign shown = shown | plus: 1 %}
+      {% if shown >= render_limit %}{% break %}{% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign shelf_cards = shelf_cards | strip %}
+{% if shelf_cards != blank %}<section class="vm-shelf vm-container wc-section"{% if anchor != blank %} id="{{ anchor }}"{% endif %}><div class="vm-section-heading">{% if logo != blank %}{{ logo | image_url: width: 360 | image_tag: class: 'vm-shelf-logo', loading: 'lazy', alt: title }}{% endif %}<h2>{{ title | escape }}</h2>{% if subtitle != blank %}<p>{{ subtitle | escape }}</p>{% endif %}</div><div class="vm-shelf-wrap"><button type="button" class="vm-shelf-prev" data-carousel-step="-1" aria-label="Vinhos anteriores">{% render 'menu-icon', name: 'chevron' %}</button><div class="wc-viewport" tabindex="0" aria-label="{{ title | escape }}"><div class="wc-track"><div class="wc-group">{{ shelf_cards }}</div></div></div><button type="button" class="vm-shelf-next" data-carousel-step="1" aria-label="Próximos vinhos">{% render 'menu-icon', name: 'chevron' %}</button></div><a class="mi-outline mi-shelf-all" href="{{ destination | default: routes.all_products_collection_url }}">{{ button_label | default: 'VER TODOS OS VINHOS' | escape }}</a></section>{% endif %}
+{% if shelf_cards == blank and request.design_mode %}
+  <div class="vm-container"><p>Nenhum produto corresponde ao filtro “{{ filter_label | escape }}” nesta vitrine.</p></div>
+{% endif %}

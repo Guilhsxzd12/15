@@ -1,0 +1,147 @@
+{% render 'section-customization', section: section %}
+{% capture reviews %}{% for block in section.blocks %}{% if block.type == '@app' %}<div class="ux-review-app" {{ block.shopify_attributes }}>{% render block %}</div>{% elsif block.settings.author != blank and block.settings.text != blank %}<figure class="ux-review" {{ block.shopify_attributes }}>{% unless block.settings.rating == 'none' %}<p aria-label="{{ block.settings.rating }} de 5 estrelas">{% assign rating = block.settings.rating | plus: 0 %}{% for star in (1..rating) %}★{% endfor %}</p>{% endunless %}<blockquote>{{ block.settings.text | escape | newline_to_br }}</blockquote><figcaption>{{ block.settings.author | escape }}{% if block.settings.date != blank %} · {{ block.settings.date | escape }}{% endif %}</figcaption></figure>{% endif %}{% endfor %}{% endcapture %}{% assign reviews = reviews | strip %}{% if reviews != blank %}<section class="ux-section vm-container"><div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div><div class="ux-reviews">{{ reviews }}</div></section>{% elsif request.design_mode %}<section class="ux-section vm-container"><h2>{{ section.settings.title | escape }}</h2><p>Adicione seu aplicativo de avaliações ou depoimentos reais autorizados. Esta seção permanece oculta na loja enquanto não houver conteúdo.</p></section>{% endif %}
+{% schema %}
+{
+  "name": "Videira · Avaliações",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Quem compra, conta"
+    },
+    {
+      "type": "paragraph",
+      "content": "Publique somente depoimentos reais autorizados ou utilize o aplicativo de avaliações. Não são geradas notas ou avaliações automáticas."
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "review",
+      "name": "Depoimento real",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Nome autorizado do cliente"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Depoimento original"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Data informada pelo cliente (opcional)"
+        },
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Nota real (opcional)",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "Sem nota"
+            },
+            {
+              "value": "1",
+              "label": "1 estrelas"
+            },
+            {
+              "value": "2",
+              "label": "2 estrelas"
+            },
+            {
+              "value": "3",
+              "label": "3 estrelas"
+            },
+            {
+              "value": "4",
+              "label": "4 estrelas"
+            },
+            {
+              "value": "5",
+              "label": "5 estrelas"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Avaliações"
+    }
+  ]
+}
+{% endschema %}

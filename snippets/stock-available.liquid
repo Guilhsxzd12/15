@@ -1,0 +1,20 @@
+{%- comment -%}Follow Shopify availability and merchant-authorized backorders. Denied tracked stock must cover the native minimum quantity.{%- endcomment -%}
+{%- assign stock_available = false -%}
+{%- if mode == 'product' -%}
+ {%- if product.available -%}
+  {%- for stock_option in product.variants -%}
+   {%- assign stock_minimum = stock_option.quantity_rule.min | default: 1 | at_least: 1 -%}
+   {%- if stock_option.available -%}
+    {%- if stock_option.inventory_management == blank or stock_option.inventory_policy == 'continue' or stock_option.inventory_quantity >= stock_minimum -%}
+     {%- assign stock_available = true -%}{%- break -%}
+    {%- endif -%}
+   {%- endif -%}
+  {%- endfor -%}
+ {%- endif -%}
+{%- elsif variant.available -%}
+ {%- assign stock_minimum = variant.quantity_rule.min | default: 1 | at_least: 1 -%}
+ {%- if variant.inventory_management == blank or variant.inventory_policy == 'continue' or variant.inventory_quantity >= stock_minimum -%}
+  {%- assign stock_available = true -%}
+ {%- endif -%}
+{%- endif -%}
+{{- stock_available -}}

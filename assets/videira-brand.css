@@ -1,0 +1,24 @@
+/* The reference uses Lexend for commerce UI and Playfair Display for editorial headings. */
+#videira-store,
+#videira-store :where(*) {
+  font-family: Lexend, Arial, sans-serif !important;
+  font-weight: 400;
+}
+
+#videira-store :is(
+  h1, h2, .vm-footer-signature, .vm-campaign-offer > strong,
+  .vm-editorial-ribbon, .vm-editorial-year
+),
+#videira-store :is(h1, h2, .vm-footer-signature) :where(*) {
+  font-family: 'Playfair Display', Georgia, serif !important;
+  font-weight: 600 !important;
+  font-synthesis: none;
+}
+
+#videira-store :is(.vm-desktop-nav, .vm-menu-panel, .vm-filter-header, .vm-footer-links) h2 {
+  font-family: Lexend, Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+#videira-store .pd-summary { min-width: 0; }
+#videira-store .pd-variant { max-width: 100%; }

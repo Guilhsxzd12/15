@@ -1,0 +1,64 @@
+{%- assign source = section.settings.collection | default: collections.all -%}
+{%- capture label -%}{% render 'shelf-facet', value: section.settings.filter %}{%- endcapture -%}
+{%- capture facet -%}{% render 'shelf-facet', value: section.settings.filter, mode: 'field' %}{%- endcapture -%}
+{%- assign label = label | strip -%}
+{%- assign facet = facet | strip -%}
+{%- assign wanted = label | downcase | handleize | prepend: '-' | append: '-' -%}
+{%- assign field = 'grape' -%}
+{%- if facet == 'tipo' -%}{%- assign field = 'type' -%}{%- endif -%}
+{%- assign destination = source.url | default: routes.all_products_collection_url -%}
+{%- if label != blank -%}
+  {%- assign encoded = label | url_encode -%}
+  {%- assign destination = destination | append: '?view=descobrir&' | append: facet | append: '=' | append: encoded -%}
+{%- endif -%}
+{%- assign limit = section.settings.limit | default: 12 -%}
+{%- assign count = 0 -%}
+{%- capture cards -%}
+  {%- for product in source.products -%}
+    {%- assign matches = false -%}
+    {%- if label == blank -%}
+      {%- assign matches = true -%}
+    {%- else -%}
+      {%- capture facts -%}{% render 'product-fact', product: product, field: field %}, {% render 'product-fact', product: product, field: field, source: 'taxonomy' %}{%- endcapture -%}
+      {%- assign values = facts | replace: ';', ',' | split: ',' -%}
+      {%- for value in values -%}
+        {%- capture normalized -%}{% render 'shelf-facet', value: value %}{%- endcapture -%}
+        {%- assign key = normalized | strip | downcase | handleize | prepend: '-' | append: '-' -%}
+        {%- if key contains wanted -%}{%- assign matches = true -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if matches -%}
+      {% render 'videira-nova-card', product: product %}
+      {%- assign count = count | plus: 1 -%}
+      {%- if count >= limit -%}{%- break -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if count > 0 %}
+  <section class="vd-shelf" id="{{ section.settings.anchor | default: section.id | escape }}">
+    <h2>{{ section.settings.title | escape }}</h2>
+    {% if section.settings.subtitle != blank %}<p>{{ section.settings.subtitle | escape }}</p>{% endif %}
+    <div class="vd-carousel">
+      <button type="button" data-vd-step="-1" aria-label="Produtos anteriores">{% render 'menu-icon', name: 'chevron' %}</button>
+      <div class="vd-track" tabindex="0" aria-label="{{ section.settings.title | escape }}">{{ cards }}</div>
+      <button type="button" data-vd-step="1" aria-label="Próximos produtos">{% render 'menu-icon', name: 'chevron' %}</button>
+    </div>
+    <a class="vd-outline" href="{{ destination | escape }}">Ver todos os vinhos</a>
+  </section>
+{% elsif request.design_mode %}
+  <p class="vd-shelf">Nenhum produto corresponde à seleção da vitrine {{ section.settings.title | escape }}.</p>
+{% endif %}
+{% schema %}
+{
+  "name": "Videira · Vitrine nova",
+  "settings": [
+    {"type":"text","id":"title","label":"Título","default":"Seleção Videira"},
+    {"type":"text","id":"subtitle","label":"Subtítulo"},
+    {"type":"text","id":"filter","label":"Tipo ou uva","info":"Exemplos: Espumante, Frisante ou Malbec."},
+    {"type":"collection","id":"collection","label":"Coleção"},
+    {"type":"text","id":"anchor","label":"Âncora"},
+    {"type":"range","id":"limit","min":2,"max":16,"step":1,"default":12,"label":"Limite de produtos"}
+  ],
+  "presets":[{"name":"Videira · Vitrine nova"}]
+}
+{% endschema %}

@@ -1,0 +1,1 @@
+{%- assign terms = search.terms -%}{%- if terms contains 'title:Espumante OR' -%}Espumantes{%- elsif terms contains 'title:Branco OR' -%}Brancos{%- elsif terms contains 'title:Tinto OR' -%}Tintos{%- elsif terms contains 'title:Rosé OR' -%}Rosés{%- elsif terms contains 'vendor:' -%}Vinhos{%- else -%}{{- terms | escape -}}{%- endif -%}

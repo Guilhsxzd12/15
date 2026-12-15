@@ -1,0 +1,13 @@
+{%- comment -%}
+  Preço no Pix a partir do metacampo custom.preco_pix (número inteiro, em reais).
+  Parâmetros: product (obrigatório), amount (preço atual em centavos, obrigatório).
+  Só aparece quando o produto tem valor preenchido, o preço não varia entre variantes e o Pix é menor que o preço atual.
+{%- endcomment -%}
+{%- assign pix_value = product.metafields.custom.preco_pix.value -%}
+{%- unless pix_value == blank or product.price_varies -%}
+  {%- assign pix_cents = pix_value | times: 100 -%}
+  {%- if pix_cents > 0 and pix_cents < amount -%}
+    {%- assign pix_off = amount | minus: pix_cents | times: 100.0 | divided_by: amount | floor -%}
+    <p class="vm-pix-price"><b>{{ pix_cents | money }}</b><span>{{ 'pix.on_pix' | t }}</span>{% if pix_off > 0 %}<em>{{ 'pix.off' | t: percent: pix_off }}</em>{% endif %}</p>
+  {%- endif -%}
+{%- endunless -%}

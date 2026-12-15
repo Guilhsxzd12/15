@@ -1,0 +1,378 @@
+{% render 'section-customization', section: section %}
+<section
+  id="{{ section.settings.anchor | default: 'monte-sua-caixa' | escape }}"
+  class="mi-hero vm-photo-campaigns"
+  style="--campaign-height: {{ section.settings.desktop_height | default: 360 }}px; --campaign-mobile-height: {{ section.settings.mobile_height | default: 280 }}px"
+  {% if section.settings.primary_banner %}data-editorial-hero{% endif %}
+  data-banner-slider data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}"
+>
+  <div class="mi-hero-stage vm-photo-stage">
+    {% for block in section.blocks %}
+      {% liquid
+        assign style = block.settings.style | default: 'boxes'
+        assign heading = 'Conheça a loja'
+        assign button_label = 'Ver vinhos'
+        assign destination = '/loja'
+        assign fallback_product = all_products['puna-malbec']
+        case style
+          when 'welcome'
+            assign heading = 'Bons vinhos. Todos os dias.'
+            assign button_label = 'Explorar vinhos'
+            assign destination = routes.all_products_collection_url
+            assign fallback_product = all_products['origem-chardonnay']
+          when 'arrivals'
+            assign heading = 'Novidades no catálogo'
+            assign button_label = 'Ver novidades'
+            assign destination = routes.all_products_collection_url | append: '?sort_by=created-descending'
+            assign fallback_product = all_products['la-linda-malbec']
+          when 'festive'
+            assign heading = 'Vinhos para a sua mesa'
+            assign button_label = 'Conhecer a seleção'
+            assign destination = routes.all_products_collection_url
+            assign fallback_product = all_products['luigi-bosca-malbec-2025']
+        endcase
+
+        assign heading = block.settings.headline | default: heading
+        assign button_label = block.settings.button_label | default: button_label
+        assign destination = block.settings.link | default: destination
+        assign custom_image = block.settings.image | default: block.settings.mobile_image
+        assign first_product = block.settings.product_one | default: fallback_product
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        assign heading_tag = 'h2'
+        if forloop.first and section.settings.primary_banner
+          assign heading_tag = 'h1'
+          assign loading = 'eager'
+          assign priority = 'high'
+        endif
+
+        assign image_only = false
+        if custom_image and block.settings.image_only
+          assign image_only = true
+        endif
+      %}
+      <div data-banner-slide{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+        <a class="vm-photo-campaign vm-photo-campaign--{{ style }}{% if image_only %} vm-photo-campaign--image-only{% endif %}" href="{{ destination | escape }}">
+          {% if image_only %}
+            <{{ heading_tag }} class="vm-sr-only">{{ block.settings.title | default: heading | escape }}</{{ heading_tag }}>
+          {% else %}
+            <div class="vm-photo-copy">
+              {% if block.settings.eyebrow != blank %}<p class="vm-campaign-eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <{{ heading_tag }}>{{ heading | escape }}</{{ heading_tag }}>
+              {% if block.settings.description != blank %}<p>{{ block.settings.description | escape }}</p>{% endif %}
+              <span class="vm-photo-cta">{{ button_label | escape }} {% render 'icon', name: 'arrow' %}</span>
+              {% if style == 'boxes' and block.settings.note != blank %}<small>{{ block.settings.note | escape }}</small>{% endif %}
+            </div>
+          {% endif %}
+          {% if custom_image %}
+            <picture class="vm-photo-art" aria-hidden="true">
+              {% if block.settings.mobile_image %}
+                <source media="(max-width: 760px)" srcset="{{ block.settings.mobile_image | image_url: width: 960 }}">
+              {% endif %}
+              {{ custom_image | image_url: width: 2160 | image_tag: widths: '480,760,1080,1440,2160', sizes: '100vw', loading: loading, fetchpriority: priority, alt: '' }}
+            </picture>
+          {% elsif first_product.featured_image or block.settings.product_two.featured_image or block.settings.product_three.featured_image %}
+            <div class="vm-photo-art vm-photo-products">
+              {% assign products = 'first,second,third' | split: ',' %}
+              {% for position in products %}
+                {% case position %}
+                  {% when 'first' %}{% assign featured_product = first_product %}
+                  {% when 'second' %}{% assign featured_product = block.settings.product_two %}
+                  {% when 'third' %}{% assign featured_product = block.settings.product_three %}
+                {% endcase %}
+                {% if featured_product.featured_image %}
+                  {{ featured_product.featured_image | image_url: width: 640 | image_tag: widths: '180,280,400,640', sizes: '(max-width: 760px) 48vw, 360px', loading: loading, fetchpriority: priority, alt: featured_product.title }}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{% if section.blocks.size > 1 %}
+<button class="vm-hero-arrow vm-hero-arrow--prev" type="button" data-banner-step="-1" aria-label="Banner anterior">{% render 'menu-icon', name: 'chevron' %}</button>
+<button class="vm-hero-arrow vm-hero-arrow--next" type="button" data-banner-step="1" aria-label="Próximo banner">{% render 'menu-icon', name: 'chevron' %}</button>
+<div class="mi-banner-dots">{% for block in section.blocks %}<button type="button" data-banner-dot="{{ forloop.index0 }}" aria-label="Mostrar banner {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}{% if section.settings.autoplay %}<button type="button" class="vm-banner-playback" data-banner-playback aria-pressed="false" hidden>Pausar banners</button>{% endif %}</div>{% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Videira · Banners",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "primary_banner",
+      "label": "Banner principal com título H1",
+      "default": false,
+      "info": "Ative somente no banner principal da página para manter um único H1."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_case_progress",
+      "label": "Mostrar progresso da caixa",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "page_heading",
+      "label": "Título da página",
+      "default": "Videira Vinhoteca — a sua seleção de vinhos"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Identificador do link",
+      "default": "monte-sua-caixa"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Alternar automaticamente",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Intervalo em segundos",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Altura no computador",
+      "min": 260,
+      "max": 640,
+      "step": 20,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Altura no celular",
+      "min": 240,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Banners",
+      "blocks": [
+        {
+          "type": "banner",
+          "settings": {
+            "style": "boxes"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "style": "arrivals"
+          }
+        },
+        {
+          "type": "banner",
+          "settings": {
+            "style": "festive"
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Descrição da imagem",
+          "default": "Banner Videira"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Estilo do banner",
+          "default": "boxes",
+          "options": [
+            {
+              "value": "welcome",
+              "label": "Bons vinhos. Todos os dias."
+            },
+            {
+              "value": "boxes",
+              "label": "Chamada da loja"
+            },
+            {
+              "value": "arrivals",
+              "label": "Acabou de chegar"
+            },
+            {
+              "value": "festive",
+              "label": "Final de ano — espumantes e frisantes"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Fotografia para computador"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Fotografia para celular"
+        },
+        {
+          "type": "header",
+          "content": "Rótulos da campanha"
+        },
+        {
+          "type": "paragraph",
+          "content": "Escolha os vinhos para exibir as fotos do catálogo. As imagens de desktop e celular substituem a seleção de garrafas."
+        },
+        {
+          "type": "product",
+          "id": "product_one",
+          "label": "Primeiro rótulo"
+        },
+        {
+          "type": "product",
+          "id": "product_two",
+          "label": "Segundo rótulo"
+        },
+        {
+          "type": "product",
+          "id": "product_three",
+          "label": "Terceiro rótulo (opcional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Destino"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Chamada da oferta"
+        },
+        {
+          "type": "text",
+          "id": "headline",
+          "label": "Título da oferta"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Descrição da campanha"
+        },
+        {
+          "type": "text",
+          "id": "offer",
+          "label": "Desconto anunciado"
+        },
+        {
+          "type": "text",
+          "id": "payment",
+          "label": "Forma de pagamento"
+        },
+        {
+          "type": "text",
+          "id": "conditions",
+          "label": "Condição da oferta"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Texto do botão"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Nota da oferta",
+          "default": "Confira os valores e as condições no checkout."
+        },
+        {
+          "type": "checkbox",
+          "id": "image_only",
+          "label": "Exibir só a imagem enviada",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

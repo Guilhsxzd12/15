@@ -1,0 +1,26 @@
+<section class="vm-container sf-catalog vm-native-search">
+  <h1>Buscar vinhos</h1>
+  <form class="vm-native-search-form" action="{{ routes.search_url }}" method="get" role="search" aria-label="Busca no catálogo">
+    <input type="hidden" name="type" value="product">
+    <label for="NativeSearch-{{ section.id }}">Nome do vinho ou produtor</label>
+    <input id="NativeSearch-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" required>
+    <button type="submit" class="sf-button">Pesquisar</button>
+  </form>
+  {% if search.performed %}
+    {% paginate search.results by 24 %}
+      <p>{{ search.results_count }} resultado(s) para “{{ search.terms | escape }}”</p>
+      <div class="sf-catalog-grid">
+        {% for result in search.results %}
+          {% if result.object_type == 'product' %}
+            {% render 'product-card', product: result %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      {{ paginate | default_pagination }}
+    {% endpaginate %}
+    <a class="vm-refine-search" href="{{ routes.all_products_collection_url }}?view=descobrir&amp;q={{ search.terms | url_encode }}">Buscar com filtros de vinho</a>
+  {% endif %}
+</section>
+{% schema %}
+{"name": "Busca Videira", "settings": []}
+{% endschema %}

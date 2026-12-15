@@ -1,0 +1,13 @@
+{% doc %}
+Real catalog photography, separate from the campaign background and editable copy.
+The merchant can replace each bottle by selecting another product in the banner block.
+{% enddoc %}
+{% assign bottle_loading = loading | default: 'lazy' %}
+{% assign bottle_image = bottle_product.featured_image %}
+<div class="vm-campaign-bottle vm-campaign-bottle--{{ position }}">
+{% if bottle_image %}
+{{ bottle_image | image_url: height: 1000 | image_tag: alt: bottle_product.title, loading: bottle_loading, draggable: 'false' }}
+{% else %}
+<img src="{{ fallback_asset | asset_url }}" alt="{{ fallback_title | escape }}" loading="{{ bottle_loading }}" draggable="false" width="{{ photo_width }}" height="1000">
+{% endif %}
+</div>

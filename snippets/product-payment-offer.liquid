@@ -1,0 +1,31 @@
+{% doc %}
+Displays applicable payment terms for an offer or the cart subtotal.
+@param {number} amount - Amount in the customer's currency minor units.
+@param {string} [mode] - Use cart for a summary, or kit for a total that changes after render.
+{% enddoc %}
+{%- assign currency = cart.currency.iso_code | default: shop.currency | default: 'BRL' -%}
+{%- if amount > 0 and currency == 'BRL' -%}
+  {%- assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 -%}
+  {%- assign installments = amount | divided_by: minimum | floor | at_most: 3 -%}
+  {%- assign percent = settings.card_pix_percent | default: 5 -%}
+  {%- if mode == 'cart' -%}
+    <p class="ux-payment-terms vm-cart-payment-terms">
+      {%- if percent > 0 -%}
+        <strong>Pague no Pix e ganhe {{ percent }}% de desconto</strong>
+      {%- endif -%}
+      {%- if installments >= 2 -%}
+        {% if percent > 0 %} ou {% endif %}
+        <strong>parcele em até {{ installments }}x sem juros</strong>
+        <small>Parcela mínima de {{ minimum | money }}.</small>
+      {%- endif -%}
+    </p>
+  {%- elsif installments >= 2 or percent > 0 -%}
+    <p class="ux-payment-terms"{% if mode == 'kit' %} data-kit-payment data-minimum="{{ minimum }}" data-pix-percent="{{ percent }}"{% endif %}>
+      {%- if installments >= 2 -%}
+        Parcele em até {{ installments }}x sem juros
+      {%- else -%}
+        {{ percent }}% de desconto no Pix
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+{%- endif -%}

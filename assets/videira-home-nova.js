@@ -121,7 +121,7 @@ function showSlide(index) {
 }
 function scheduleSlide() {
   clearTimeout(timer);
-  if (paused || document.hidden || slider.matches(':focus-within')) return;
+  if (window.Shopify?.designMode || paused || document.hidden || slider.matches(':focus-within')) return;
   timer = setTimeout(() => {
     showSlide(active + 1);
     scheduleSlide();

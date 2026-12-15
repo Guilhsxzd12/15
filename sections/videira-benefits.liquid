@@ -1,0 +1,152 @@
+{% render 'section-customization', section: section %}
+<section class="ux-benefits vm-container" aria-label="{{ section.settings.title | escape }}"><div>{% for block in section.blocks %}<div {{ block.shopify_attributes }}>{% render 'ux-icon', name: block.settings.icon %}<span>{{ block.settings.text | escape }}</span></div>{% endfor %}</div></section>
+{% schema %}
+{
+  "name": "Videira · Benefícios",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Descrição",
+      "default": "Benefícios da Videira"
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefício",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ícone",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Envio"
+            },
+            {
+              "value": "shield",
+              "label": "Segurança"
+            },
+            {
+              "value": "glass",
+              "label": "Seleção"
+            },
+            {
+              "value": "chat",
+              "label": "Atendimento"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Texto"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Benefícios",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "text": "Envio nacional"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "text": "Compra segura"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "glass",
+            "text": "Vinhos selecionados"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "text": "Atendimento personalizado"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

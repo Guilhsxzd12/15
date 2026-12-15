@@ -1,0 +1,38 @@
+<section id="destaques" class="hero" aria-label="Destaques da Videira" aria-roledescription="carrossel">
+ <h1 class="vd-hidden">Videira Vinhoteca</h1>
+ <div class="hero-slide" data-slide><a class="hero-image" href="{{ routes.all_products_collection_url }}?view=descobrir">{% if section.settings.banner != blank %}<picture>{% if section.settings.mobile_banner != blank %}<source media="(max-width: 760px)" srcset="{{ section.settings.mobile_banner | image_url: width: 900 }}">{% endif %}{{ section.settings.banner | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480,760,1080,1440,2160' }}</picture>{% else %}<picture class="vm-photo-art" >
+
+                <source media="(max-width: 760px)" srcset="https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_c277d5be-6282-4e89-9b01-3c9558d00f32.png?v=1797183174&width=960">
+
+              <img src="https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=2160" alt="Ofertas da semana da Videira Vinhoteca" srcset="https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=480 480w, https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=760 760w, https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=1080 1080w, https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=1440 1440w, https://www.videiravinhoteca.shop/cdn/shop/files/Inserir_um_titulo_1920_x_480_px.png?v=1797183604&amp;width=2160 2160w" width="2160" height="540" loading="eager" sizes="100vw" fetchpriority="high">
+            </picture>{% endif %}</a></div>
+ <div class="hero-slide hero-wine" data-slide hidden><div><p class="eyebrow">Seleção Videira</p><h2>Bons vinhos para a sua mesa</h2><a href="#selecao">Conheça a seleção</a></div></div>
+ <div class="hero-slide hero-olive" data-slide hidden><div><p class="eyebrow">Harmonizações</p><h2>Do prato à taça</h2><a href="#harmonizacoes">Encontre a combinação</a></div></div>
+ <div class="hero-controls" aria-label="Controles dos banners">
+  <button type="button" data-slide-to="0" aria-label="Banner 1 de 3" aria-current="true"></button>
+  <button type="button" data-slide-to="1" aria-label="Banner 2 de 3"></button>
+  <button type="button" data-slide-to="2" aria-label="Banner 3 de 3"></button>
+  <button type="button" class="hero-pause" data-slide-pause aria-label="Pausar banners">Ⅱ</button>
+ </div></section>
+{% schema %}
+{
+  "name": "Videira · Banners",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "banner",
+      "label": "Banner principal"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_banner",
+      "label": "Banner no celular"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Banners"
+    }
+  ]
+}
+{% endschema %}

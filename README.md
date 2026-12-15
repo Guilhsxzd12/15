@@ -1,7 +1,5 @@
-# Videira Vinhoteca
+# Tema Shopify · Videira Vinhoteca
 
-Página inicial estática da Videira. Abra `index.html` ou sirva a pasta com `python -m http.server`.
+Conecte o repositório `Guilhsxzd12/15` pela branch `tema-shopify` na biblioteca de temas Shopify.
 
-A página inclui o cabeçalho transparente sobre a abertura, banners com avanço de 15 segundos e pausa, Harmonizações, vitrines de vinhos, newsletter e rodapé. As fotos dos produtos e dos pratos são servidas pela CDN da Videira. Produtos e preços são uma captura do catálogo, e os links de compra, pesquisa e inscrição levam à Shopify.
-
-A página usa as famílias New York e Chaparral Pro presentes no material de referência autorizado. A publicação deste projeto é independente do tema ativo na Shopify.
+A home usa as seções editáveis Videira · Banners, Harmonizações, Vitrine nova, Citação e Newsletter. Nas vitrines, escolha uma coleção ou informe uma uva ou tipo de vinho. Preços, produtos, estoque, conta, carrinho e políticas usam os dados da loja. Os arquivos do tema estão na raiz da branch.

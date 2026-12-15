@@ -1,0 +1,19 @@
+<section id="frase-videira" class="olive-quote" aria-label="Videira Vinhoteca"><p>{{ section.settings.quote | escape }}</p></section>
+{% schema %}
+{
+  "name": "Videira · Citação",
+  "settings": [
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Frase",
+      "default": "Uma boa taça faz a gente ficar mais um pouco à mesa."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Citação"
+    }
+  ]
+}
+{% endschema %}

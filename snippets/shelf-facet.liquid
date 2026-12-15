@@ -1,0 +1,25 @@
+{% doc %}
+Normalizes shelf filters and returns the value shared by the shelf and the catalog.
+@param {string} value - Wine type or grape name.
+@param {string} [mode] - Set to field to return the catalog parameter.
+{% enddoc %}
+{%- assign label = value | strip -%}
+{%- if label contains 'metaobjects' and label contains '.label' -%}
+  {%- assign label = label | split: '.label' | first | split: '.' | last | replace: '_', '-' | replace: '-', ' ' | strip -%}
+{%- endif -%}
+{%- assign key = label | downcase | handleize -%}
+{%- case key -%}
+  {%- when 'tintos', 'red', 'red-wine', 'vinho-tinto' -%}{%- assign label = 'Tinto' -%}
+  {%- when 'brancos', 'white', 'white-wine', 'vinho-branco' -%}{%- assign label = 'Branco' -%}
+  {%- when 'rosados', 'rosadas', 'roses', 'rosado', 'rosada' -%}{%- assign label = 'Rosé' -%}
+  {%- when 'espumante', 'espumantes', 'sparkling', 'sparkling-wine', 'vinho-espumante' -%}{%- assign label = 'Espumante' -%}
+  {%- when 'frisantes' -%}{%- assign label = 'Frisante' -%}
+  {%- when 'malbecs' -%}{%- assign label = 'Malbec' -%}
+{%- endcase -%}
+{%- if mode == 'field' -%}
+  {%- assign key = label | downcase | handleize -%}
+  {%- assign types = 'tinto,branco,rose,espumante,frisante,fortificado,porto' | split: ',' -%}
+  {%- if types contains key -%}tipo{%- else -%}uva{%- endif -%}
+{%- else -%}
+  {{- label -}}
+{%- endif -%}

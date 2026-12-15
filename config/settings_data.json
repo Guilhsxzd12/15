@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "instagram_url": "https://www.instagram.com/videiravinhoteca/",
+    "wine_color": "#651242",
+    "gold_color": "#b59758",
+    "paper_color": "#ffffff",
+    "favicon": "shopify://shop_images/IMG_1138.png",
+    "whatsapp": "5545936181162",
+    "age_gate_enabled": true,
+    "company_cnpj": "69.423.008/0001-67",
+    "customer_service_email": "videiravinhoteca@gmail.com",
+    "content_for_index": [],
+    "box_discount_enabled": false,
+    "payment_terms_text": "Parcele em até 3x sem juros"
+  }
+}

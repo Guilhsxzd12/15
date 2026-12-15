@@ -1,0 +1,134 @@
+#videira-store {
+  --vd-editorial-paper: #f8f4ee;
+  --vd-editorial-line: #d9cec4;
+  --vd-editorial-gutter: clamp(12px, 3vw, 48px);
+}
+
+/* The floating outline leaves the menu and its dropdowns free to extend outside it. */
+#videira-store .vm-header--editorial {
+  padding: 12px var(--vd-editorial-gutter);
+  background: #fff;
+  border-bottom: 0;
+}
+
+#videira-store .vm-header--editorial .vm-header-frame {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  border: 1px solid var(--vd-editorial-line);
+  border-radius: 44px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(58, 33, 45, .05);
+}
+
+#videira-store .vm-header--editorial .vm-header-main {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px clamp(18px, 2.25vw, 34px);
+}
+
+#videira-store .vm-header--editorial .vm-search {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--vd-editorial-line);
+  border-radius: 999px;
+  background: var(--vd-editorial-paper);
+}
+
+#videira-store .vm-header--editorial .vm-search input {
+  background: transparent;
+}
+
+#videira-store .vm-header--editorial .vm-desktop-nav {
+  border: 0;
+  background: transparent;
+}
+
+#videira-store .vm-header--editorial .vm-desktop-nav > .vm-container {
+  width: calc(100% - 54px);
+  min-height: 44px;
+  padding-inline: 0;
+  border-top: 1px solid #eee7df;
+}
+
+#videira-store .vm-header--editorial .vm-desktop-nav > .vm-container > a,
+#videira-store .vm-header--editorial .vm-desktop-nav summary {
+  font-size: clamp(14px, 1.25vw, 18px) !important;
+  text-transform: none;
+}
+
+#videira-store .vm-header--editorial .vm-desktop-nav details > .mi-mega {
+  border-radius: 16px;
+}
+
+#videira-store.template-index .vm-photo-campaigns {
+  width: min(1440px, calc(100% - 2 * var(--vd-editorial-gutter)));
+  margin-inline: auto;
+}
+
+#videira-store.template-index .vm-photo-stage {
+  border-radius: clamp(16px, 2vw, 32px);
+  overflow: hidden;
+}
+
+#videira-store .vm-photo-copy :is(h1, h2),
+#videira-store.template-index .vm-section-heading h2,
+#videira-store .vm-discovery h1 {
+  font-family: 'Boston Angel', Georgia, serif !important;
+  font-weight: 400 !important;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+#videira-store .vm-photo-copy :is(h1, h2) {
+  font-size: clamp(31px, 4.8vw, 68px);
+}
+
+#videira-store.template-index .vm-section-heading h2 {
+  font-size: clamp(31px, 4.1vw, 56px);
+  letter-spacing: -.02em;
+}
+
+#videira-store.template-index .vm-section-heading p {
+  max-width: 42ch;
+  margin-inline: auto;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+#videira-store.template-index :is(.vm-photo-cta, .mi-shelf-all) {
+  border-radius: 999px;
+  padding-inline: 24px;
+}
+
+@media (max-width: 1023px) {
+  #videira-store .vm-header--editorial {
+    padding-block: 8px;
+  }
+
+  #videira-store .vm-header--editorial .vm-header-frame {
+    border-radius: 28px;
+  }
+
+  #videira-store .vm-header--editorial .vm-header-main {
+    min-height: auto;
+    padding: 5px 12px 9px;
+  }
+}
+
+@media (max-width: 359px) {
+  #videira-store .vm-header--editorial .vm-header-main {
+    padding-inline: 8px;
+  }
+}
+
+#videira-store .vm-header--editorial .vm-desktop-nav .vm-nav-accent {
+  min-height: 36px;
+  padding: 6px 18px;
+  border-color: var(--vd-editorial-line);
+  border-radius: 999px;
+  background: var(--vd-editorial-paper);
+}
+
+#videira-store.template-index .vm-photo-campaigns {
+  border-radius: clamp(16px, 2vw, 32px);
+}

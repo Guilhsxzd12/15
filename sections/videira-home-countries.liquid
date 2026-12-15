@@ -1,0 +1,135 @@
+{% render 'section-customization', section: section %}
+<section id="{{ section.settings.anchor | default: 'paises' | escape }}" class="vm-origins vm-container" data-horizontal-carousel><div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div><div class="vm-row-wrap"><div class="vm-inline-controls"><button type="button" data-row-prev aria-label="Países anteriores">{% render 'menu-icon', name: 'chevron' %}</button><button type="button" data-row-next aria-label="Próximos países">{% render 'menu-icon', name: 'chevron' %}</button></div><div class="vm-origins-track" data-row-track tabindex="0" aria-label="Países de origem">{% for block in section.blocks %}<a href="{% if block.settings.link != blank %}{{ block.settings.link }}{% else %}{{ routes.all_products_collection_url }}?view=descobrir&amp;pais={{ block.settings.title | url_encode }}{% endif %}" {{ block.shopify_attributes }}>{% if block.settings.flag %}{{ block.settings.flag | image_url: width: 480 | image_tag: class: 'vm-custom-flag', loading: 'lazy', alt: block.settings.title }}{% else %}{% render 'country-flag', country: block.settings.title %}{% endif %}<strong>{{ block.settings.title | escape }}</strong></a>{% endfor %}</div></div></section>
+{% schema %}
+{
+  "name": "Videira · Países",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Países e regiões"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Identificador do link",
+      "default": "paises"
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Países",
+      "blocks": [
+        {
+          "type": "country",
+          "settings": {
+            "title": "Argentina"
+          }
+        },
+        {
+          "type": "country",
+          "settings": {
+            "title": "Chile"
+          }
+        },
+        {
+          "type": "country",
+          "settings": {
+            "title": "Brasil"
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "country",
+      "name": "País",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nome",
+          "default": "Portugal"
+        },
+        {
+          "type": "image_picker",
+          "id": "flag",
+          "label": "Bandeira personalizada"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Destino personalizado"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

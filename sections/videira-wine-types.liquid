@@ -1,0 +1,119 @@
+{% render 'section-customization', section: section %}
+<section class="ux-section vm-container" id="{{ section.settings.anchor | escape }}"><div class="vm-section-heading"><h2>{{ section.settings.title | escape }}</h2></div><div class="ux-wine-types">{% for block in section.blocks %}<a href="{{ block.settings.link | default: routes.all_products_collection_url }}{% if block.settings.link == blank %}?view=descobrir&amp;tipo={{ block.settings.type | url_encode }}{% endif %}" {{ block.shopify_attributes }}>{% if block.settings.image %}{{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', alt: block.settings.title }}{% else %}{% render 'menu-icon', name: 'bottle' %}{% endif %}<h3>{{ block.settings.title | escape }}</h3></a>{% endfor %}</div></section>
+{% schema %}
+{
+  "name": "Videira · Tipos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Explore por tipo de vinho"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Identificador do link",
+      "default": "tipos-de-vinho"
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "wine_type",
+      "name": "Tipo de vinho",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nome"
+        },
+        {
+          "type": "text",
+          "id": "type",
+          "label": "Tipo no catálogo"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagem"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Destino personalizado"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Videira · Tipos"
+    }
+  ]
+}
+{% endschema %}

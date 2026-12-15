@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Cabeçalho",
+  "sections": {
+    "header": {
+      "type": "videira-header",
+      "settings": {
+        "menu": "",
+        "announcement_shipping": "ENVIO PARA TODO O BRASIL",
+        "announcement_campaign": "PARCELE EM ATÉ 3X SEM JUROS",
+        "shop_label": "Loja"
+      },
+      "blocks": {
+        "shipping": {
+          "type": "announcement",
+          "settings": {
+            "text": "Envio para todo o Brasil"
+          }
+        },
+        "installments": {
+          "type": "announcement",
+          "settings": {
+            "text": "Parcele em até 3x sem juros"
+          }
+        }
+      },
+      "block_order": [
+        "shipping",
+        "installments"
+      ]
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

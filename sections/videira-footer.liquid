@@ -1,0 +1,119 @@
+{% render 'section-customization', section: section %}
+<footer id="videira-contact" class="vm-footer"><div class="vm-container vm-footer-layout"><div class="vm-footer-brand"><a class="vm-logo" href="{{ routes.root_url }}" aria-label="Videira Vinhoteca — início">{% render 'logo' %}</a><p class="vm-footer-signature">{{ section.settings.signature | escape }}<br>{{ section.settings.signature_second | escape }}</p><small class="vm-footer-description">{{ section.settings.description | escape | newline_to_br }}</small><div class="vm-footer-social">{% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener" aria-label="Instagram da Videira">{% render 'social-icon', name: 'instagram' %}<span>{{ settings.instagram_url | remove: 'https://' | remove: 'http://' | remove: 'www.' | remove: 'instagram.com/' | split: '/' | first | prepend: '@' | escape }}</span></a>{% endif %}{% if settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener" aria-label="WhatsApp da Videira">{% render 'social-icon', name: 'whatsapp' %}<span>WhatsApp</span></a>{% endif %}</div></div><div class="vm-footer-links">
+<details data-footer-group open><summary>{{ section.settings.institutional_title | default: 'Institucional' | escape }}</summary><div><a href="{{ routes.all_products_collection_url }}?view=informacoes">Sobre a Videira</a>{% if shop.privacy_policy.url != blank %}<a href="{{ shop.privacy_policy.url }}">{{ shop.privacy_policy.title | escape }}</a>{% endif %}{% if shop.terms_of_service.url != blank %}<a href="{{ shop.terms_of_service.url }}">{{ shop.terms_of_service.title | escape }}</a>{% endif %}{% for link in section.settings.footer_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div></details>
+<details data-footer-group open><summary>{{ section.settings.service_title | default: 'Atendimento' | escape }}</summary><div>{% if shop.contact_information.url != blank %}<a href="{{ shop.contact_information.url }}">{{ shop.contact_information.title | escape }}</a>{% endif %}{% if settings.customer_service_email != blank %}<a href="mailto:{{ settings.customer_service_email | escape }}">Fale conosco</a>{% endif %}{% if settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}<a href="{{ routes.all_products_collection_url }}?view=informacoes#perguntas-frequentes">Perguntas frequentes</a></div></details>
+<details data-footer-group open><summary>{{ section.settings.purchase_title | default: 'Informações de compra' | escape }}</summary><div>{% if shop.shipping_policy.url != blank %}<a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title | escape }}</a>{% endif %}{% if shop.refund_policy.url != blank %}<a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a>{% endif %}<a href="{{ routes.all_products_collection_url }}?view=informacoes#pagamento">Formas de pagamento</a>{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">Acompanhamento de pedidos</a>{% elsif settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">Acompanhamento de pedidos</a>{% endif %}{% if shop.enabled_payment_types.size > 0 %}<div class="vm-payment-icons">{% for payment_type in shop.enabled_payment_types %}{{ payment_type | payment_type_svg_tag }}{% endfor %}</div>{% endif %}<p>Condições confirmadas no checkout seguro da Shopify.</p></div></details>
+</div></div><div class="vm-footer-bottom">{% if settings.company_cnpj != blank %}<p>{{ shop.name | escape }} · CNPJ {{ settings.company_cnpj | escape }}</p>{% endif %}<p>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. Todos os direitos reservados.</p><p>Venda proibida para menores de 18 anos. Beba com moderação. Se beber, não dirija.</p></div></footer>
+{% schema %}
+{
+  "name": "Videira · Rodapé",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Menu institucional"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Assinatura — linha 1",
+      "default": "Uma seleção de vinhos."
+    },
+    {
+      "type": "text",
+      "id": "signature_second",
+      "label": "Assinatura — linha 2",
+      "default": "Um mundo para descobrir."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Texto da marca",
+      "default": "Rótulos, origens e produtores para cada ocasião. Explore a Videira e encontre o vinho que combina com você."
+    },
+    {
+      "type": "header",
+      "content": "Cores e espaçamento"
+    },
+    {
+      "type": "color",
+      "id": "section_background",
+      "label": "Fundo da seção"
+    },
+    {
+      "type": "color",
+      "id": "section_text",
+      "label": "Cor dos textos"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Imagem de abertura (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_spacing",
+      "label": "Personalizar espaçamento",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Espaço superior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Espaço inferior — PC",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Espaço superior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Espaço inferior — celular",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "text",
+      "id": "institutional_title",
+      "label": "Título – Institucional",
+      "default": "Institucional"
+    },
+    {
+      "type": "text",
+      "id": "service_title",
+      "label": "Título – Atendimento",
+      "default": "Atendimento"
+    },
+    {
+      "type": "text",
+      "id": "purchase_title",
+      "label": "Título – Informações de compra",
+      "default": "Informações de compra"
+    }
+  ]
+}
+{% endschema %}
