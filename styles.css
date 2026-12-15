@@ -376,3 +376,36 @@ body{font-size:15px;line-height:1.55}
     padding-inline: 9px;
   }
 }
+
+.vd-copyright{text-align:center}
+.hero{padding-top:0}
+.hero-slide>div{padding-top:calc(var(--header-h) + 12px)}
+.hero-image{position:relative}
+.hero-image::after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--header-h) + 18px);background:linear-gradient(#220d19c7,transparent);pointer-events:none}
+.hero-image img{min-height:285px;object-fit:cover}
+.vd-search:focus-within{outline:2px solid #a57741;outline-offset:2px}
+.vd-search input[type=search]:focus-visible{outline:none}
+.vd-search input[type=search]{padding-block:5px}
+.vd-search button{font-weight:600}
+.vd-card-actions{display:flex;align-items:center;gap:7px;padding:0 12px 13px}
+.vd-buy-card,.vd-add-card,.vd-unavailable{display:grid;place-items:center;min-height:38px;border-radius:999px;font-size:12px;font-weight:600}
+.vd-buy-card{flex:1;background:#47072c;color:#fff}
+.vd-add-card{width:38px;border:1px solid #d8c4cd;color:#47072c}
+.vd-buy-card:hover{background:#7a1b44}
+.vd-add-card:hover{background:#f5eaf0}
+.vd-card-actions form{margin:0}
+.vd-unavailable{color:#664757}
+.vd-carousel .vd-track.is-dragging{scroll-snap-type:none;user-select:none;cursor:grabbing!important}
+.vd-carousel .vd-track.is-dragging *{cursor:grabbing!important}
+@media(hover:hover) and (pointer:fine){
+ .vd-carousel .vd-track:not(.is-dragging),.vd-carousel .vd-track:not(.is-dragging) .vd-product-link,.vd-carousel .vm-pairings-track:not(.is-dragging) a{cursor:grab!important}
+}
+@media(min-width:901px){
+ .vd-nav .vd-pop ul{top:100%;border-radius:14px;border-color:#e6d5d9;background:#fffdf9;box-shadow:0 12px 30px #47072c25}
+ .vd-nav .vd-pop summary{min-height:34px}
+ .vd-nav .vd-pop summary::after{width:7px;height:7px;border-width:0 1.5px 1.5px 0}
+ .vd-nav .vd-menu :is(a,summary):hover{color:#a57531}
+ .site-header:not(.is-scrolled) .vd-nav .vd-menu :is(a,summary):hover{color:#fff0b5}
+ .site-header:not(.is-scrolled) .vd-nav .vd-pop li a:hover{color:#8c5d21}
+ .vd-nav .vd-pop li a:hover{background:#f6ede3}
+}

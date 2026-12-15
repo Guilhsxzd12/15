@@ -13,6 +13,19 @@
   groups.forEach(group => group.addEventListener('toggle', () => {
     if (group.open) groups.filter(other => other !== group).forEach(other => other.open = false);
   }));
+  const desktopHover = matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)');
+  groups.forEach(group => {
+    group.addEventListener('pointerenter', event => {
+      if (!desktopHover.matches || event.pointerType !== 'mouse') return;
+      groups.forEach(other => { other.open = other === group; });
+    });
+    group.addEventListener('pointerleave', event => {
+      if (desktopHover.matches && event.pointerType === 'mouse') group.open = false;
+    });
+    group.querySelector('summary').addEventListener('click', event => {
+      if (desktopHover.matches && event.detail > 0 && group.matches(':hover')) event.preventDefault();
+    });
+  });
   document.addEventListener('click', event => {
     if (!nav.contains(event.target)) setMenu(false);
   });
@@ -43,6 +56,40 @@ document.querySelectorAll('.vd-carousel').forEach(carousel => {
     previous.disabled = track.scrollLeft < 2;
     next.disabled = track.scrollLeft > end - 2;
   }
+  let drag = null;
+  let suppressClick = false;
+  track.addEventListener('dragstart', event => event.preventDefault());
+  track.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return;
+    drag = { id: event.pointerId, x: event.clientX, scroll: track.scrollLeft };
+  });
+  track.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    if (!event.buttons) { drag = null; return; }
+    const distance = event.clientX - drag.x;
+    if (!suppressClick && Math.abs(distance) < 7) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(event.pointerId);
+    }
+    track.scrollLeft = drag.scroll - distance;
+  });
+  function endDrag() {
+    drag = null;
+    if (suppressClick) requestAnimationFrame(() => track.classList.remove('is-dragging'));
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+  track.addEventListener('click', event => {
+    if (suppressClick && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }
+  }, true);
   track.addEventListener('scroll', updateButtons, { passive: true });
   new ResizeObserver(updateButtons).observe(track);
   updateButtons();
