@@ -1,3 +1,15 @@
-{% doc %}Age confirmation, keeping the original Videira presentation.{% enddoc %}
-{% if settings.age_gate_enabled %}<dialog class="age-gate" data-age-gate aria-labelledby="age-title"><div class="age-card">{% render 'logo' %}<p class="age-kicker">{{ 'age.welcome' | t }}</p><h2 id="age-title">{{ 'age.question' | t }}</h2><p>{{ 'age.intro' | t }}</p><div class="age-actions"><button type="button" data-age-confirm>{{ 'age.accept' | t }}</button><button type="button" data-age-deny>{{ 'age.deny' | t }}</button></div><p data-age-denied hidden role="alert">{{ 'age.denied' | t }}</p></div></dialog>{% endif %}
-
+{% doc %}Videira age verification dialog.{% enddoc %}
+{% if settings.age_gate_enabled %}
+  <dialog class="vd-age-gate" data-age-gate aria-labelledby="age-title" aria-describedby="age-intro">
+    <span class="vd-age-logo" role="img" aria-label="{{ shop.name | escape }}"></span>
+    <p class="vd-age-kicker">{{ 'age.welcome' | t }}</p>
+    <h2 id="age-title">{{ 'age.question' | t }}</h2>
+    <p id="age-intro">{{ 'age.intro' | t }}</p>
+    <div class="vd-age-actions" data-age-actions>
+      <button type="button" data-age-confirm>{{ 'age.accept' | t }}</button>
+      <button type="button" data-age-deny>{{ 'age.deny' | t }}</button>
+    </div>
+    <p data-age-denied hidden role="alert">{{ 'age.denied' | t }}</p>
+    <p class="vd-age-note">{{ 'age.responsible' | t }}</p>
+  </dialog>
+{% endif %}

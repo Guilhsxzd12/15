@@ -49,6 +49,9 @@
         "anchor": "frisantes"
       }
     },
+    "uvas": {
+      "type": "videira-home-grapes"
+    },
     "newsletter": {
       "type": "videira-nova-newsletter"
     },
@@ -160,6 +163,7 @@
     "espumantes",
     "frisantes",
     "bodegas",
+    "uvas",
     "newsletter"
   ]
 }

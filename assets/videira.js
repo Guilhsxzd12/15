@@ -197,26 +197,36 @@
     if (age) {
       const choiceKey = 'videira-age-choice-v2', legacyKey = 'videira-age-session-v1';
       const lifetime = 30 * 24 * 60 * 60 * 1000;
-      const actions = age.querySelector('.age-actions'), denied = age.querySelector('[data-age-denied]');
+      const actions = age.querySelector('[data-age-actions]'), denied = age.querySelector('[data-age-denied]');
       const saveChoice = answer => {
         const choice = {answer, expiresAt: Date.now() + lifetime};
-        try { localStorage.setItem(choiceKey, JSON.stringify(choice)); } catch {}
-        try { sessionStorage.setItem(choiceKey, JSON.stringify(choice)); sessionStorage.removeItem(legacyKey); } catch {}
+        const value = JSON.stringify(choice);
+        try { localStorage.setItem(choiceKey, value); } catch {}
+        try { sessionStorage.setItem(choiceKey, value); sessionStorage.removeItem(legacyKey); } catch {}
+        try {
+          document.cookie = `${choiceKey}=${encodeURIComponent(value)}; Max-Age=${lifetime / 1000}; Path=/; SameSite=Lax; Secure`;
+        } catch {}
         return choice;
       };
       const readChoice = () => {
-        let raw = null;
-        try { raw = localStorage.getItem(choiceKey); } catch {}
-        if (!raw) try { raw = sessionStorage.getItem(choiceKey); } catch {}
-        if (raw) {
+        const records = [];
+        try { records.push(localStorage.getItem(choiceKey)); } catch {}
+        try { records.push(sessionStorage.getItem(choiceKey)); } catch {}
+        try {
+          const cookie = document.cookie.split('; ').find(entry => entry.startsWith(choiceKey + '='));
+          if (cookie) records.push(decodeURIComponent(cookie.slice(choiceKey.length + 1)));
+        } catch {}
+        const now = Date.now();
+        let latest = null;
+        for (const record of records) {
+          if (!record) continue;
           try {
-            const choice = JSON.parse(raw);
-            if (['adult', 'underage'].includes(choice.answer) && Number.isFinite(choice.expiresAt) && choice.expiresAt > Date.now() && choice.expiresAt <= Date.now() + lifetime) return choice;
+            const choice = JSON.parse(record);
+            if (['adult', 'underage'].includes(choice?.answer) && choice.expiresAt > now &&
+                choice.expiresAt <= now + lifetime && (!latest || choice.expiresAt > latest.expiresAt)) latest = choice;
           } catch {}
-          try { localStorage.removeItem(choiceKey); } catch {}
-          try { sessionStorage.removeItem(choiceKey); sessionStorage.removeItem(legacyKey); } catch {}
-          return null;
         }
+        if (latest) return latest;
         // Migrate a confirmation already made in this tab, without renewing it on every visit.
         try { if (sessionStorage.getItem(legacyKey) === '1') return saveChoice('adult'); } catch {}
         return null;

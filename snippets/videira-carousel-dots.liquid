@@ -1,0 +1,6 @@
+{% doc %}Three carousel controls, updated against the actual scroll positions.{% enddoc %}
+<div class="vd-shelf-dots" data-shelf-dots role="group" aria-label="Posições do carrossel">
+  {% for position in (1..3) %}
+    <button type="button" aria-label="Posição {{ position }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" disabled></button>
+  {% endfor %}
+</div>

@@ -53,62 +53,93 @@ document.addEventListener('click', event => {
   }
 });
 
-document.querySelectorAll('.vd-carousel').forEach(carousel => {
-  const track = carousel.querySelector('.vd-track');
-  const previous = carousel.querySelector('[data-vd-step="-1"]');
-  const next = carousel.querySelector('[data-vd-step="1"]');
-  const dots = carousel.nextElementSibling?.matches('[data-shelf-dots]') ? carousel.nextElementSibling : null;
-  const previousDot = dots?.querySelector('[data-vd-step="-1"]');
-  const nextDot = dots?.querySelector('[data-vd-step="1"]');
-  function updateButtons() {
-    const end = track.scrollWidth - track.clientWidth;
-    const fits = end < 2;
-    previous.hidden = next.hidden = fits;
-    previous.disabled = track.scrollLeft < 2;
-    next.disabled = track.scrollLeft > end - 2;
-    if (previousDot && nextDot) {
-      previousDot.disabled = fits || previous.disabled;
-      nextDot.disabled = fits || next.disabled;
+function setupCarousels(scope = document) {
+  scope.querySelectorAll('.vd-carousel').forEach(carousel => {
+    if (carousel.dataset.vdReady) return;
+    carousel.dataset.vdReady = 'true';
+    const track = carousel.querySelector('.vd-track');
+    const previous = carousel.querySelector('[data-vd-step="-1"]');
+    const next = carousel.querySelector('[data-vd-step="1"]');
+    const dots = [...(carousel.nextElementSibling?.matches('[data-shelf-dots]')
+      ? carousel.nextElementSibling.querySelectorAll('button') : [])];
+    let positions = [0];
+    let targets = [];
+    function measure() {
+      const end = track.scrollWidth - track.clientWidth;
+      const first = track.firstElementChild?.getBoundingClientRect().left ?? 0;
+      positions = [0];
+      for (const card of track.children) {
+        const position = Math.min(end, card.getBoundingClientRect().left - first);
+        if (position - positions.at(-1) > 2) positions.push(position);
+      }
+      if (end - positions.at(-1) > 2) positions.push(end);
+      updateButtons();
     }
-  }
-  let drag = null;
-  let suppressClick = false;
-  track.addEventListener('dragstart', event => event.preventDefault());
-  track.addEventListener('pointerdown', event => {
-    suppressClick = false;
-    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return;
-    drag = { id: event.pointerId, x: event.clientX, scroll: track.scrollLeft };
-  });
-  track.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    if (!event.buttons) { drag = null; return; }
-    const distance = event.clientX - drag.x;
-    if (!suppressClick && Math.abs(distance) < 7) return;
-    if (!suppressClick) {
-      suppressClick = true;
-      track.classList.add('is-dragging');
-      track.setPointerCapture(event.pointerId);
+    function updateButtons() {
+      const end = positions.at(-1);
+      previous.hidden = next.hidden = positions.length === 1;
+      previous.disabled = track.scrollLeft < 2;
+      next.disabled = track.scrollLeft > end - 2;
+      if (!dots.length) return;
+      const active = positions.reduce((closest, position, index) =>
+        Math.abs(position - track.scrollLeft) < Math.abs(positions[closest] - track.scrollLeft) ? index : closest, 0);
+      const first = Math.max(0, Math.min(Math.floor(active / dots.length) * dots.length, positions.length - dots.length));
+      targets = positions.length === 1 ? [null, 0, null] : dots.map((_, i) => positions[first + i] === undefined ? null : first + i);
+      dots.forEach((dot, index) => {
+        const target = targets[index];
+        dot.disabled = target === null;
+        dot.setAttribute('aria-current', String(target === active));
+        dot.setAttribute('aria-label', target === null ? 'Posição indisponível' : `Posição ${target + 1} de ${positions.length}`);
+      });
     }
-    track.scrollLeft = drag.scroll - distance;
-  });
-  function endDrag() {
-    drag = null;
-    if (suppressClick) requestAnimationFrame(() => track.classList.remove('is-dragging'));
-  }
-  track.addEventListener('pointerup', endDrag);
-  track.addEventListener('pointercancel', endDrag);
-  track.addEventListener('lostpointercapture', endDrag);
-  track.addEventListener('click', event => {
-    if (suppressClick && event.detail) {
-      event.preventDefault();
-      event.stopPropagation();
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      const target = targets[index];
+      if (target === null || target === undefined) return;
+      track.scrollTo({ left: positions[target], behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }));
+    let drag = null;
+    let suppressClick = false;
+    track.addEventListener('dragstart', event => event.preventDefault());
+    track.addEventListener('pointerdown', event => {
       suppressClick = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button')) return;
+      drag = { id: event.pointerId, x: event.clientX, scroll: track.scrollLeft };
+    });
+    track.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      if (!event.buttons) { drag = null; return; }
+      const distance = event.clientX - drag.x;
+      if (!suppressClick && Math.abs(distance) < 7) return;
+      if (!suppressClick) {
+        suppressClick = true;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(event.pointerId);
+      }
+      track.scrollLeft = drag.scroll - distance;
+    });
+    function endDrag() {
+      drag = null;
+      if (suppressClick) requestAnimationFrame(() => track.classList.remove('is-dragging'));
     }
-  }, true);
-  track.addEventListener('scroll', updateButtons, { passive: true });
-  new ResizeObserver(updateButtons).observe(track);
-  updateButtons();
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('lostpointercapture', endDrag);
+    track.addEventListener('click', event => {
+      if (suppressClick && event.detail) {
+        event.preventDefault();
+        event.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    if (track.firstElementChild) observer.observe(track.firstElementChild);
+    measure();
 });
+}
+setupCarousels();
+document.addEventListener('shopify:section:load', event => setupCarousels(event.target));
 
 const header = document.querySelector('.site-header');
 function updateHeader() {
@@ -131,6 +162,7 @@ function setupBanner(slider) {
 
   function showSlide(index) {
     active = (index + slides.length) % slides.length;
+    slider.classList.toggle('hero-has-wine-slide', slides[active].classList.contains('hero-wine'));
     slides.forEach((slide, i) => { slide.hidden = i !== active; });
     indicators.forEach((button, i) => {
       if (i === active) button.setAttribute('aria-current', 'true');

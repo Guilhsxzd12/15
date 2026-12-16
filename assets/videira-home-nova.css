@@ -410,11 +410,6 @@ body{font-size:15px;line-height:1.55}
  .vd-nav .vd-pop li a:hover{background:#f6ede3}
 }
 
-.age-gate{max-width:min(430px,calc(100% - 28px));border:1px solid #47072c30;border-radius:24px;padding:28px;text-align:center;background:#f1e9d2;color:#47072c}
-.age-gate::backdrop{background:#230917bd}
-.age-card img{display:block;max-width:150px;height:auto;margin:0 auto 15px}
-.age-actions{display:flex;justify-content:center;gap:12px;margin-top:14px}
-.age-actions button{border:1px solid currentColor;border-radius:999px;padding:8px 14px}
 .sf-skip{position:fixed;left:8px;top:8px;z-index:50;transform:translateY(-180%);background:#fff;padding:8px}
 .sf-skip:focus{transform:none}
 .vd-carousel [data-vd-step="-1"] .vm-menu-icon{rotate:-90deg;width:18px;height:18px}
@@ -1508,33 +1503,46 @@ body > shop-cart-sync {
 body > wl-toast { display: block; }
 #videira-store.videira-interior.template-product { padding-bottom: 0 !important; }
 
+/* Carousel indicators use the same ring on banners and product rows. */
 .vd-shelf-dots {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 2px;
-  margin-top: 4px;
+  gap: 3px;
+  margin-top: 5px;
 }
-.vd-shelf-dots :is(button, span) {
+.vd-shelf-dots button {
   display: grid;
   place-items: center;
-  width: 25px;
-  height: 24px;
+  width: 30px;
+  height: 32px;
 }
-.vd-shelf-dots :is(button, span)::before {
+.hero-controls { --vd-active-dot: #67183d; }
+.hero-has-wine-slide .hero-controls { --vd-active-dot: #c1cc79; }
+.vd-shelf-dots button::before,
+.hero-controls [data-slide-to]::before {
+  content: "";
   width: 8px;
   height: 8px;
+  border: 0;
   border-radius: 50%;
   background: #f1e9d2;
-  content: "";
+  box-shadow: none;
 }
-.vd-shelf-dots span::before {
-  width: 9px;
-  height: 9px;
-  background: #47072c;
+.vd-shelf-dots button[aria-current="true"]::before,
+.hero-controls [data-slide-to][aria-current="true"]::before {
+  width: 11px;
+  height: 11px;
+  background: var(--vd-active-dot, #67183d);
+  outline: 1px solid var(--vd-active-dot, #67183d);
+  outline-offset: 3px;
 }
-.vd-shelf-dots button:hover:not(:disabled)::before {
-  background: #c399ad;
+.hero:not(.hero-has-wine-slide) .hero-controls [data-slide-to][aria-current="true"]::before {
+  box-shadow: 0 0 0 3px #f1e9d2;
+}
+.vd-grapes .vm-producer-tile {
+  min-height: 106px;
+  font: 400 clamp(19px, 2vw, 26px)/1.12 var(--font-display);
+  text-wrap: balance;
 }
 .vd-shelf-dots + .vd-outline { margin-top: 10px; }
 
@@ -1616,3 +1624,70 @@ body > wl-toast { display: block; }
     color: #47072c;
   }
 }
+
+
+.vd-age-gate {
+  box-sizing: border-box;
+  width: min(410px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: clamp(18px, 5vw, 30px);
+  border: 1px solid #be869e;
+  border-top: 3px solid #e6c68b;
+  border-radius: 21px;
+  background: radial-gradient(ellipse at top left, #69163d, #47072c 64%, #360621);
+  color: #fff8ef;
+  box-shadow: 0 24px 75px #26061988;
+  text-align: center;
+  font: 400 14px/1.55 var(--font-sans);
+  overflow: auto;
+}
+.vd-age-gate::backdrop { background: #270719c4; }
+.vd-age-logo {
+  display: block;
+  width: min(168px, 66%);
+  height: 61px;
+  margin: 0 auto 14px;
+  background: #fff8ef;
+  mask: url("logo-cabecalho.svg") center / contain no-repeat;
+}
+.vd-age-gate .vd-age-kicker {
+  margin: 0 0 7px;
+  color: #efd4ac;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.vd-age-gate h2 {
+  margin: 0 auto 12px;
+  max-width: 12ch;
+  color: inherit;
+  font: 400 clamp(28px, 7vw, 36px)/1.08 var(--font-display);
+  text-wrap: balance;
+}
+.vd-age-gate p { margin: 0; }
+.vd-age-actions:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 22px 0 12px;
+}
+.vd-age-actions button {
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid #e7afca;
+  border-radius: 10px;
+  color: inherit;
+  background: transparent;
+  font: 700 12px/1.25 var(--font-sans);
+  cursor: pointer;
+}
+.vd-age-actions [data-age-confirm] {
+  border-color: #dce5a6;
+  background: #c1cc79;
+  color: #252b0f;
+}
+.vd-age-actions button:focus-visible { outline: 2px solid #f1d4a2; outline-offset: 2px; }
+.vd-age-actions button:hover { box-shadow: inset 0 0 0 1px #fff8ef; }
+.vd-age-gate .vd-age-note { margin-top: 12px; color: #efcbdc; font-size: 11px; }
+.vd-age-gate [data-age-denied] { margin-top: 16px; font-weight: 700; }

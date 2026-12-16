@@ -1,0 +1,27 @@
+{% assign grapes = section.settings.grapes | newline_to_br | split: '<br />' %}
+<section class="vd-bodegas vd-grapes" id="uvas" aria-labelledby="vd-grapes-{{ section.id }}">
+  <h2 id="vd-grapes-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+  <div class="vd-carousel">
+    <button type="button" data-vd-step="-1" aria-label="Uvas anteriores">{% render 'menu-icon', name: 'chevron' %}</button>
+    <div class="vd-track" tabindex="0" aria-label="{{ section.settings.title | escape }}">
+      {% for line in grapes %}
+        {% assign grape = line | strip %}
+        {% unless grape == blank %}
+          <a class="vm-producer-tile" href="{{ routes.all_products_collection_url }}?view=descobrir&amp;uva={{ grape | url_encode }}">{{ grape | escape }}</a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+    <button type="button" data-vd-step="1" aria-label="Próximas uvas">{% render 'menu-icon', name: 'chevron' %}</button>
+  </div>
+  {% render 'videira-carousel-dots' %}
+</section>
+{% schema %}
+{
+  "name": "Videira · Uvas",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Título", "default": "Uvas" },
+    { "type": "textarea", "id": "grapes", "label": "Nomes das uvas, um por linha", "default": "Cabernet Sauvignon\nMalbec\nChardonnay\nPinot Noir\nMerlot\nCarménère\nSyrah\nSauvignon Blanc\nMoscatel" }
+  ],
+  "presets": [{ "name": "Videira · Uvas" }]
+}
+{% endschema %}

@@ -133,12 +133,13 @@
     "responsible": "Venda proibida para menores de 18 anos. Beba com moderação."
   },
   "age": {
-    "welcome": "BEM-VINDO À VIDEIRA",
+    "welcome": "VERIFICAÇÃO DE IDADE",
     "question": "Você tem 18 anos ou mais?",
     "intro": "Este site contém informações sobre bebidas alcoólicas e é destinado somente a maiores de 18 anos.",
     "accept": "Sim, tenho 18+",
-    "deny": "Não",
-    "denied": "Obrigado pela sinceridade. Este conteúdo é destinado exclusivamente a maiores de 18 anos. Se você selecionou Não por engano, atualize esta página."
+    "deny": "Não tenho 18",
+    "responsible": "Beba com moderação. Venda proibida para menores de 18 anos.",
+    "denied": "Obrigado pela sinceridade. Este conteúdo é destinado exclusivamente a maiores de 18 anos."
   },
   "spec": {
     "country": "País",
