@@ -43,6 +43,11 @@
       <div class="vd-track" tabindex="0" aria-label="{{ section.settings.title | escape }}">{{ cards }}</div>
       <button type="button" data-vd-step="1" aria-label="Próximos produtos">{% render 'menu-icon', name: 'chevron' %}</button>
     </div>
+    <div class="vd-shelf-dots" data-shelf-dots>
+      <button type="button" data-vd-step="-1" aria-label="Vinhos anteriores"></button>
+      <span aria-hidden="true"></span>
+      <button type="button" data-vd-step="1" aria-label="Próximos vinhos"></button>
+    </div>
     <a class="vd-outline" href="{{ destination | escape }}">Ver todos os vinhos</a>
   </section>
 {% elsif request.design_mode %}

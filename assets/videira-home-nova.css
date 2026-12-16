@@ -1499,3 +1499,120 @@ wl-page::part(remove) { color: #47072c; }
   .vd-about-story { grid-template-columns: 1fr; }
   .vd-about-seal img { width: min(65vw, 210px); }
 }
+
+/* Keep invisible integrations outside the flow after the footer. */
+body > shop-cart-sync {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+body > wl-toast { display: block; }
+#videira-store.videira-interior.template-product { padding-bottom: 0 !important; }
+
+.vd-shelf-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+.vd-shelf-dots :is(button, span) {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 24px;
+}
+.vd-shelf-dots :is(button, span)::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f1e9d2;
+  content: "";
+}
+.vd-shelf-dots span::before {
+  width: 9px;
+  height: 9px;
+  background: #47072c;
+}
+.vd-shelf-dots button:hover:not(:disabled)::before {
+  background: #c399ad;
+}
+.vd-shelf-dots + .vd-outline { margin-top: 10px; }
+
+#videira-store.videira-interior :is([data-shipping-options], [data-cart-shipping-options]) {
+  display: grid;
+  gap: 8px;
+}
+#videira-store.videira-interior li.vd-shipping-rate {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  grid-template-areas: "truck carrier price" "truck estimate estimate";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 3px;
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #e7d8db;
+  border-radius: 12px;
+  background: #fffbf7;
+}
+.vd-shipping-rate::before {
+  grid-area: truck;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f1e9d2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c6b1e' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2 6h12v10H2zM14 9h4l4 4v3h-8'/%3E%3Ccircle cx='6' cy='17' r='2' fill='%23f1e9d2'/%3E%3Ccircle cx='18' cy='17' r='2' fill='%23f1e9d2'/%3E%3C/svg%3E") center / 20px no-repeat;
+  content: "";
+}
+#videira-store .vd-shipping-rate .vd-shipping-carrier {
+  grid-area: carrier;
+  color: #47072c;
+  font-size: 15px;
+}
+#videira-store .vd-shipping-rate .vd-shipping-price {
+  grid-area: price;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #f1e6ec;
+  color: #47072c;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#videira-store .vd-shipping-rate .vd-shipping-estimate {
+  grid-area: estimate;
+  margin: 0;
+  font-size: 13px;
+  color: #67565d;
+}
+@media (max-width: 900px) {
+  .vd-help { bottom: calc(27px + env(safe-area-inset-bottom)); }
+  .site-header .vd-nav[data-menu-open] .vd-menu {
+    gap: 2px;
+    padding: 8px 14px;
+    background: #fffaf5;
+    border: 1px solid #d9bfc9;
+    box-shadow: 0 14px 35px #47072c26;
+  }
+  .site-header .vd-menu > :is(a, details) {
+    border-bottom: 1px solid #efe1e4;
+  }
+  .site-header .vd-menu > :is(a, details):last-child { border-bottom: 0; }
+  .site-header .vd-menu .vd-pop summary {
+    justify-content: space-between;
+    padding: 0 8px;
+    color: #47072c;
+  }
+  .site-header .vd-menu > a { padding-inline: 8px; }
+  .site-header .vd-menu .vd-pop[open] summary { color: #7a1b44; }
+  .site-header .vd-menu .vd-pop ul {
+    margin: 0 0 8px;
+    border: 1px solid #eddee2;
+    background: #f7edf1;
+    border-radius: 10px;
+  }
+  .site-header .vd-menu .vd-pop li a {
+    min-height: 40px;
+    padding: 8px 9px;
+    color: #47072c;
+  }
+}

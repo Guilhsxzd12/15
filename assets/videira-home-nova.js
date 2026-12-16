@@ -57,12 +57,19 @@ document.querySelectorAll('.vd-carousel').forEach(carousel => {
   const track = carousel.querySelector('.vd-track');
   const previous = carousel.querySelector('[data-vd-step="-1"]');
   const next = carousel.querySelector('[data-vd-step="1"]');
+  const dots = carousel.nextElementSibling?.matches('[data-shelf-dots]') ? carousel.nextElementSibling : null;
+  const previousDot = dots?.querySelector('[data-vd-step="-1"]');
+  const nextDot = dots?.querySelector('[data-vd-step="1"]');
   function updateButtons() {
     const end = track.scrollWidth - track.clientWidth;
     const fits = end < 2;
     previous.hidden = next.hidden = fits;
     previous.disabled = track.scrollLeft < 2;
     next.disabled = track.scrollLeft > end - 2;
+    if (previousDot && nextDot) {
+      previousDot.disabled = fits || previous.disabled;
+      nextDot.disabled = fits || next.disabled;
+    }
   }
   let drag = null;
   let suppressClick = false;

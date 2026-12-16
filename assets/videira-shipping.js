@@ -23,7 +23,22 @@
    if(!rates||Date.now()-rates.time>120000){const query='mutation($input:CartInput!){cartCreate(input:$input){cart{id lines(first:250){nodes{quantity merchandise{... on ProductVariant{id}}}}} userErrors{message}}}';const parts=await graphql(query,{input:{lines:selection.lines,buyerIdentity:{countryCode:'BR'},delivery:{addresses:[{address:{deliveryAddress:address},selected:true,oneTimeUse:true}]}}});const creation=parts[0].data?.cartCreate;if(creation?.userErrors?.length||!creation?.cart?.id)throw Error('unavailable');const requested=new Map(),quoted=new Map();for(const line of selection.lines)requested.set(line.merchandiseId,(requested.get(line.merchandiseId)||0)+line.quantity);for(const line of creation.cart.lines?.nodes||[])quoted.set(line.merchandise.id,(quoted.get(line.merchandise.id)||0)+line.quantity);if(requested.size!==quoted.size||[...requested].some(([id,quantity])=>quoted.get(id)!==quantity))throw Error('unavailable');
     if(version!==current)return;const quote=await graphql('query($id:ID!){cart(id:$id){... on Cart @defer {deliveryGroups(first:10,withCarrierRates:true){nodes{deliveryOptions{title description deliveryMethodType estimatedCost{amount currencyCode}}}}}}}',{id:creation.cart.id});let groups=[];for(const part of quote){groups.push(...(part.data?.cart?.deliveryGroups?.nodes||[]));for(const patch of part.incremental||[])groups.push(...(patch.data?.deliveryGroups?.nodes||[]));}if(groups.length>1)throw Error('split');rates={time:Date.now(),options:groups.flatMap(g=>g.deliveryOptions||[]).filter(o=>(o.deliveryMethodType==='SHIPPING'||o.deliveryMethodType==='LOCAL')&&Number.isFinite(Number(o.estimatedCost?.amount))&&Number(o.estimatedCost.amount)>=0&&/^[A-Z]{3}$/.test(o.estimatedCost.currencyCode))};cache.set(key,rates);}
    if(version!==current)return;const latest=await context();if(latest.signature!==selection.signature){reset();return;}if(!rates.options.length){status.textContent='Não há opções de entrega disponíveis para este CEP e quantidade. Consulte nosso atendimento.';return;}
-   status.textContent='Entrega para '+address.city+' – '+address.provinceCode+' · '+selection.quantity+' '+(selection.quantity===1?'unidade':'unidades');for(const option of rates.options){const item=document.createElement('li'),name=document.createElement('strong'),price=document.createElement('span'),description=document.createElement('small');name.textContent=option.title||'Entrega';price.textContent=Number(option.estimatedCost.amount)===0?'Grátis':new Intl.NumberFormat('pt-BR',{style:'currency',currency:option.estimatedCost.currencyCode}).format(Number(option.estimatedCost.amount));description.textContent=option.description||'Prazo informado no checkout.';item.append(name,price,description);list.append(item);}
+   status.textContent = 'Entrega para ' + address.city + ' – ' + address.provinceCode + ' · ' + selection.quantity + ' ' + (selection.quantity === 1 ? 'unidade' : 'unidades');
+   for (const option of rates.options) {
+     const item = document.createElement('li');
+     const carrier = document.createElement('strong');
+     const price = document.createElement('span');
+     const estimate = document.createElement('small');
+     item.className = 'vd-shipping-rate';
+     carrier.className = 'vd-shipping-carrier';
+     price.className = 'vd-shipping-price';
+     estimate.className = 'vd-shipping-estimate';
+     carrier.textContent = option.title || 'Entrega';
+     price.textContent = Number(option.estimatedCost.amount) === 0 ? 'Grátis' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: option.estimatedCost.currencyCode }).format(Number(option.estimatedCost.amount));
+     estimate.textContent = option.description || 'Prazo informado no checkout.';
+     item.append(carrier, price, estimate);
+     list.append(item);
+   }
   }catch(error){if(version===current)status.textContent=error.message==='split'?'Esta quantidade exige mais de um envio. Consulte o frete completo no checkout.':error.message==='cep'?'CEP não encontrado. Confira os números e tente novamente.':error.message==='unavailable'?'Não foi possível cotar esta opção ou quantidade. Confira a disponibilidade do vinho.':'Não foi possível consultar o frete agora. Tente novamente ou fale com nosso atendimento.';}finally{clearTimeout(timeout);if(version===current){button.disabled=false;root.removeAttribute('aria-busy');}}
  });
  });
