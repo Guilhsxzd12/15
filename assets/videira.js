@@ -231,9 +231,45 @@
         try { if (sessionStorage.getItem(legacyKey) === '1') return saveChoice('adult'); } catch {}
         return null;
       };
+      const app = document.getElementById('age-verification-root');
+      const home = document.body.classList.contains('videira-home-nova');
+      let appHandlesHome = false;
+      try {
+        const config = JSON.parse(app?.dataset.jetsConfig || 'null');
+        appHandlesHome = home && config?.widgets?.some(widget =>
+          widget.isEnabled && !widget.isDeleted &&
+          (widget.settings.visibility.type !== 'selected' || widget.settings.visibility.targets.home.enabled));
+      } catch {}
+      if (appHandlesHome) {
+        const copy = {
+          'av-header': age.querySelector('#age-title').textContent,
+          'av-description': age.querySelector('#age-intro').textContent,
+          'av-footer': age.querySelector('.vd-age-note').textContent,
+          'av-confirm-btn': age.querySelector('[data-age-confirm]').textContent,
+          'av-decline-btn': age.querySelector('[data-age-deny]').textContent,
+          'av-restriction p': denied.textContent
+        };
+        const updateApp = () => {
+          const popup = app.querySelector('#av-popup');
+          if (!popup) return;
+          popup.setAttribute('role', 'dialog');
+          popup.setAttribute('aria-modal', 'true');
+          popup.setAttribute('aria-label', age.querySelector('.vd-age-kicker').textContent);
+          for (const [selector, label] of Object.entries(copy)) {
+            const element = popup.querySelector('#' + selector);
+            if (element && element.textContent !== label) element.textContent = label;
+          }
+        };
+        new MutationObserver(updateApp).observe(app, {childList: true, subtree: true});
+        updateApp();
+        app.addEventListener('click', event => {
+          if (event.target.closest('#av-confirm-btn')) saveChoice('adult');
+          if (event.target.closest('#av-decline-btn')) saveChoice('underage');
+        }, true);
+      }
       const applyChoice = choice => {
         if (window.Shopify?.designMode) return;
-        if (choice?.answer === 'adult') { age.close(); return; }
+        if (choice?.answer !== 'underage' && (appHandlesHome || choice?.answer === 'adult')) { age.close(); return; }
         actions.hidden = choice?.answer === 'underage';
         denied.hidden = choice?.answer !== 'underage';
         if (!age.open) show(age);
