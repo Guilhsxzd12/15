@@ -26,6 +26,11 @@
         "type": "shopify://apps/themivo-wishlist-alerts/blocks/app-embed/01a14420-e70c-70da-8020-94dd93db9d7a",
         "disabled": false,
         "settings": {}
+      },
+      "9398385448332453512": {
+        "type": "shopify://apps/age-verification-18/blocks/embed/019d53f1-d1b7-7315-a535-abe266c36892",
+        "disabled": false,
+        "settings": {}
       }
     }
   }
