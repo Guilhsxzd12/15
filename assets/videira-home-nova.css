@@ -1631,9 +1631,8 @@ body > wl-toast { display: block; }
   margin: auto;
   padding: clamp(18px, 5vw, 30px);
   border: 1px solid #be869e;
-  border-top: 3px solid #e6c68b;
-  border-radius: 21px;
-  background: radial-gradient(ellipse at top left, #69163d, #47072c 64%, #360621);
+  border-radius: 14px;
+  background: #47072c;
   color: #fff8ef;
   box-shadow: 0 24px 75px #26061988;
   text-align: center;
@@ -1642,13 +1641,14 @@ body > wl-toast { display: block; }
 }
 .vd-age-gate::backdrop { background: #270719c4; }
 .vd-age-logo,
-#age-verification-root #av-logo {
+#age-verification-root #av-popup:has(#av-header)::before {
+  content: "";
   display: block;
-  width: min(168px, 66%);
-  height: 61px;
-  margin: 0 auto 14px;
+  width: 76px;
+  height: 86px;
+  margin: 0 auto 18px;
   background: #fff8ef;
-  mask: url("logo-cabecalho.svg") center / contain no-repeat;
+  mask: url("logo-rodape.svg") center / contain no-repeat;
 }
 .vd-age-gate .vd-age-kicker {
   margin: 0 0 7px;
@@ -1676,7 +1676,7 @@ body > wl-toast { display: block; }
 #age-verification-root :is(#av-confirm-btn, #av-decline-btn) {
   min-height: 48px;
   padding: 8px;
-  border: 1px solid #e7afca;
+  border: 2px solid #ab7893;
   border-radius: 10px;
   color: inherit;
   background: transparent;
@@ -1685,9 +1685,9 @@ body > wl-toast { display: block; }
 }
 .vd-age-actions [data-age-confirm],
 #age-verification-root #av-confirm-btn {
-  border-color: #dce5a6;
-  background: #c1cc79;
-  color: #252b0f;
+  border-color: #657019;
+  background: #657019;
+  color: #fff8ef;
 }
 .vd-age-actions button:focus-visible { outline: 2px solid #f1d4a2; outline-offset: 2px; }
 .vd-age-actions button:hover { box-shadow: inset 0 0 0 1px #fff8ef; }
@@ -1697,11 +1697,24 @@ body > wl-toast { display: block; }
 #age-verification-root #av-overlay { background-color: #270719c4 !important; }
 .jets-early-backdrop { background-color: #270719c4 !important; }
 #age-verification-root #av-popup {
-  background: radial-gradient(ellipse at top left, #69163d, #47072c 64%, #360621) !important;
-  border-radius: 21px !important;
+  background: #47072c !important;
+  border-radius: 14px !important;
   max-width: none;
 }
-#age-verification-root #av-logo > * { display: none; }
+#age-verification-root #av-logo { display: none !important; }
+#age-verification-root #av-popup { display: flex; flex-direction: column; }
+#age-verification-root #av-popup :is(#av-confirm-btn, #av-decline-btn) {
+  min-height: 48px !important;
+  background-color: transparent !important;
+  color: #fff8ef !important;
+  border: 2px solid #ab7893 !important;
+  border-radius: 10px !important;
+  font: 700 13px/1.25 var(--font-sans) !important;
+}
+#age-verification-root #av-popup #av-confirm-btn {
+  background-color: #657019 !important;
+  border-color: #657019 !important;
+}
 #age-verification-root #av-header {
   color: #fff8ef !important;
   font: 400 clamp(28px, 7vw, 36px)/1.08 var(--font-display) !important;
@@ -1723,9 +1736,11 @@ body > wl-toast { display: block; }
   font: 400 11px/1.45 var(--font-sans) !important;
 }
 #age-verification-root #av-popup div:has(> #av-confirm-btn):has(> #av-decline-btn) {
-  display: grid;
+  display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 10px;
+  order: 1;
+  margin-top: 22px;
 }
 #age-verification-root #av-popup :is(button, a):focus-visible {
   outline: 2px solid #f1d4a2;
