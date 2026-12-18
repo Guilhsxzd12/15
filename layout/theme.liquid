@@ -11,7 +11,7 @@
 <title>{{ seo_title | strip | replace: 'Carménére', 'Carménère' | escape }}{% unless seo_title contains shop.name %} — {{ shop.name | escape }}{% endunless %}</title>
 {% if request.page_type == 'index' and settings.seo_home_description != blank %}<meta name="description" content="{{ settings.seo_home_description | escape }}">{% elsif page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
-
+<meta name="google-site-verification" content="JLboSoLzyiyepFC8C6NSMuBurf5dJmcKiVjs_3Z_3nU" />
 
 
 <style>@font-face{font-family:Poppins;font-style:normal;font-weight:300;font-display:swap;src:url('{{ 'poppins-300.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:swap;src:url('{{ 'poppins-400.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url('{{ 'poppins-600.woff' | asset_url }}') format('woff')}@font-face{font-family:Poppins;font-style:normal;font-weight:700;font-display:swap;src:url('{{ 'poppins-700.woff' | asset_url }}') format('woff')}</style>
