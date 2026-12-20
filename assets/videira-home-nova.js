@@ -222,7 +222,7 @@ function setupBanner(slider) {
 
 // Reveal each heading once. Keep content visible without JavaScript.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .vd-bodegas > h2, .vd-related > h2, .olive-quote > p, .vd-newsletter h2');
+  const headings = document.querySelectorAll('.editorial-section .vm-section-heading, .vd-shelf > h2, .vd-related > h2, .olive-quote > p, .vd-newsletter h2');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target, isIntersecting}) => {
       if (!isIntersecting) return;
@@ -252,3 +252,14 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     observeCards(catalog);
   }
 }
+
+
+// The app does not expose a shadow part for its product thumbnail.
+customElements.whenDefined('wl-page').then(() => {
+  document.querySelectorAll('wl-page').forEach(page => {
+    if (!page.shadowRoot) return;
+    const style = document.createElement('style');
+    style.textContent = '.wl-item > .wl-media { aspect-ratio: 3 / 4; background: white; } .wl-item > .wl-media img { object-fit: contain; }';
+    page.shadowRoot.append(style);
+  });
+});

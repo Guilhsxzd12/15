@@ -5,14 +5,14 @@
     <p>{{ section.settings.intro | escape }}</p>
     <a class="vd-about-button" href="{{ routes.all_products_collection_url }}">Conheça nossos vinhos</a>
   </div>
-  <div class="vd-about-story">
-    <div class="vd-about-seal">
+  <div class="vd-about-seal">
       {% if section.settings.seal != blank %}
         {{ section.settings.seal | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200,400,600', alt: 'Selo da Videira Vinhoteca' }}
       {% else %}
         <img src="{{ 'videira-selo.svg' | asset_url }}" width="400" height="400" loading="lazy" alt="Selo da Videira Vinhoteca">
       {% endif %}
-    </div>
+  </div>
+  <div class="vd-about-story">
     <div>
       <p class="vd-about-kicker">Nossa história</p>
       <h2>Um sonho que começou aos 20 anos</h2>

@@ -18,7 +18,7 @@
   <div class="vd-footer-commerce">
     <div>
       <h3>Formas de pagamento</h3>
-      <ul class="vd-payment" aria-label="Bandeiras aceitas e Pix">{% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor %}{% if settings.card_pix_percent > 0 %}<li><svg role="img" aria-label="Pix" viewBox="0 0 64 32" width="64" height="32"><rect width="64" height="32" rx="5" fill="#fff"/><path d="M5 16l7-7c1-1 2-1 3 0l6 6c1 1 2 1 3 0l4-4 4 4c.5.6.5 1.4 0 2l-4 4-4-4c-1-1-2-1-3 0l-6 6c-1 1-2 1-3 0z" fill="#32bcad"/><text x="34" y="21" font-family="Arial,sans-serif" font-size="15" fill="#28383c">pix</text></svg></li>{% endif %}</ul>
+      <ul class="vd-payment" aria-label="Bandeiras aceitas e Pix">{% for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor %}{% if settings.card_pix_percent > 0 %}<li><img class="vd-pix-mark" src="{{ 'pix-marca.webp' | asset_url }}" alt="Pix" width="52" height="32" loading="lazy"></li>{% endif %}</ul>
     </div>
     <div>
       <h3>Horário de atendimento</h3>

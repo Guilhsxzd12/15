@@ -1149,6 +1149,8 @@ body.videira-home-nova,
 
 .vd-bodegas h2 {
   font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
   color: #47072c;
   margin-bottom: 14px;
 }
@@ -1277,14 +1279,19 @@ wl-page::part(list) {
 }
 wl-page::part(items) {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 wl-page::part(item) {
-  border: 1px solid #e3d5dc;
-  border-radius: 16px;
-  padding: 12px;
-  background: #fff;
+  grid-template-columns: clamp(62px, 14vw, 100px) minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: center;
+  gap: clamp(11px, 2vw, 21px);
+  border: 1px solid #e7dce1;
+  border-radius: 14px;
+  padding: clamp(10px, 1.55vw, 17px);
+  background: #fffaf7;
+
 }
 wl-page::part(item-title) {
   color: #47072c;
@@ -1301,7 +1308,10 @@ wl-page::part(add-to-cart) {
   font: 700 14px/1.4 var(--font-sans);
   min-height: 42px;
 }
-wl-page::part(remove) { color: #47072c; }
+wl-page::part(remove),
+wl-page::part(move) { color: #47072c; }
+wl-page::part(item-title),
+wl-page::part(price) { overflow-wrap: anywhere; }
 
 /* Cart line items stay horizontal, even in narrow viewports. */
 #videira-store.videira-interior .sf-cart-page .sf-cart-items {
@@ -1405,7 +1415,7 @@ wl-page::part(remove) { color: #47072c; }
   background: var(--videira-gradiente-vinho);
   color: #fff;
   text-align: center;
-  padding: clamp(48px, 8vw, 116px) clamp(18px, 6vw, 70px);
+  padding: clamp(48px, 8vw, 116px) clamp(18px, 6vw, 70px) clamp(88px, 11vw, 150px);
 }
 #videira-store.videira-interior .vd-about-hero h1 {
   color: #fff !important;
@@ -1439,13 +1449,10 @@ wl-page::part(remove) { color: #47072c; }
 }
 .vd-about-button:hover { background: #fff1cd; }
 .vd-about-story {
-  width: min(1060px, calc(100% - 32px));
+  width: min(760px, calc(100% - 36px));
   margin-inline: auto;
-  padding-block: clamp(34px, 7vw, 86px);
-  display: grid;
-  grid-template-columns: minmax(180px, .85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(22px, 7vw, 84px);
+  padding-block: 20px clamp(42px, 7vw, 86px);
+  text-align: center;
 }
 .vd-about-story h2,
 .vd-about-service h2 {
@@ -1459,10 +1466,20 @@ wl-page::part(remove) { color: #47072c; }
   line-height: 1.65;
 }
 .vd-about-seal {
+  position: relative;
   display: grid;
   place-items: center;
+  width: clamp(94px, 19vw, 154px);
+  margin: calc(clamp(94px, 19vw, 154px) / -2) auto 0;
 }
-.vd-about-seal img { width: min(100%, 300px); height: auto; }
+.vd-about-seal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #e5c88f;
+  border-radius: 50%;
+  box-shadow: 0 10px 26px #47072c29;
+}
 .vd-about-service {
   background: #f8f3e8;
   text-align: center;
@@ -1491,8 +1508,6 @@ wl-page::part(remove) { color: #47072c; }
 .vd-about-contact a:hover { background: #47072c; color: #fff; }
 .vd-about-contact svg { width: 19px; height: 19px; }
 @media (max-width: 650px) {
-  .vd-about-story { grid-template-columns: 1fr; }
-  .vd-about-seal img { width: min(65vw, 210px); }
 }
 
 /* Keep invisible integrations outside the flow after the footer. */
@@ -1774,3 +1789,16 @@ wl-toast::part(toast-action) {
 @media (max-width: 760px) {
   wl-toast::part(toasts) { bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); }
 }
+
+
+.site-footer .vd-pix-mark {
+  width: 52px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+#videira-store .pd-summary .pd-added:empty { display: none; }
+#videira-store .pd-summary > wl-button { margin-block: 8px 0 !important; }
