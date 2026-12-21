@@ -8,10 +8,12 @@ Displays applicable payment terms for an offer or the cart subtotal.
   {%- assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 -%}
   {%- assign installments = amount | divided_by: minimum | floor | at_most: 3 -%}
   {%- assign percent = settings.card_pix_percent | default: 5 -%}
+  {%- assign pix_factor = 100 | minus: percent -%}
+  {%- assign pix_amount = amount | times: pix_factor | divided_by: 100.0 | round -%}
   {%- if mode == 'cart' -%}
     <p class="ux-payment-terms vm-cart-payment-terms">
       {%- if percent > 0 -%}
-        <strong>Pague no Pix e ganhe {{ percent }}% de desconto</strong>
+        <strong>{{ pix_amount | money }} no Pix</strong>
       {%- endif -%}
       {%- if installments >= 2 -%}
         {% if percent > 0 %} ou {% endif %}
@@ -23,8 +25,10 @@ Displays applicable payment terms for an offer or the cart subtotal.
     <p class="ux-payment-terms"{% if mode == 'kit' %} data-kit-payment data-minimum="{{ minimum }}" data-pix-percent="{{ percent }}"{% endif %}>
       {%- if installments >= 2 -%}
         Parcele em até {{ installments }}x sem juros
-      {%- else -%}
-        {{ percent }}% de desconto no Pix
+      {%- endif -%}
+      {%- if installments >= 2 and percent > 0 %} · {% endif -%}
+      {%- if percent > 0 -%}
+        {{ pix_amount | money }} no Pix
       {%- endif -%}
     </p>
   {%- endif -%}

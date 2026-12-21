@@ -16,7 +16,10 @@
     const installments=Math.min(3,Math.floor(total/Number(payment.dataset.minimum)));
     const percent=Number(payment.dataset.pixPercent);
     payment.hidden=total<=0||(installments<2&&percent<=0);
-    payment.textContent=installments>=2?`Parcele em até ${installments}x sem juros`:`${percent}% de desconto no Pix`;
+    const terms=[];
+    if(installments>=2)terms.push(`Parcele em até ${installments}x sem juros`);
+    if(percent>0)terms.push(`${money(Math.round(total*(100-percent)/100))} no Pix`);
+    payment.textContent=terms.join(' · ');
    }
    const stockRibbon=form.closest('[data-kit-card]')?.querySelector('[data-kit-stock-ribbon]');if(stockRibbon)stockRibbon.hidden=available;
    const valid=native>=min&&native>0&&native%increment===0&&native<=maximum;form.dataset.stockAvailable=String(available);form.dataset.quantityValid=String(valid);submit.disabled=!available||!valid;form.querySelector('[data-kit-buy-label]').textContent=!available?'Esgotado':!valid?'Quantidade indisponível':`Adicionar · ${money(total)}`;

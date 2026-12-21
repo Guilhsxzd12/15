@@ -1802,3 +1802,58 @@ wl-toast::part(toast-action) {
 
 #videira-store .pd-summary .pd-added:empty { display: none; }
 #videira-store .pd-summary > wl-button { margin-block: 8px 0 !important; }
+
+:root { --vd-button-radius: 10px; }
+body:is(.videira-home-nova, .videira-interior) :is(button, input[type="submit"], [role="button"], .sf-button, .vd-buy, .vd-menu-buy, .vd-buy-card, .vd-outline, .vd-help, .vd-about-button, .vd-about-contact a, .hero-slide a):not([data-slide-to], [data-shelf-dots] button, .hero-pause, .pd-photo-button),
+#videira-store.videira-interior main :is(.sf-button, .sf-add, .vm-filter-actions button[type="submit"], .vm-shipping-quote button[type="submit"]),
+#age-verification-root #av-popup :is(#av-confirm-btn, #av-decline-btn) {
+  border-radius: var(--vd-button-radius) !important;
+}
+body:is(.videira-home-nova, .videira-interior) :is(.vd-icon-link, .vd-add-card) {
+  border-radius: var(--vd-button-radius) !important;
+}
+wl-page::part(add-to-cart),
+wl-toast::part(toast-action),
+wl-button::part(button),
+wl-card-button::part(button) { border-radius: var(--vd-button-radius) !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vd-about-seal img { animation: vd-seal-breathe 5s ease-in-out infinite; }
+}
+@keyframes vd-seal-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.03); }
+}
+
+.vd-about-chapters {
+  width: min(980px, calc(100% - 36px));
+  margin: 0 auto clamp(36px, 6vw, 76px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 18px;
+}
+.vd-about-chapters section {
+  padding: clamp(22px, 4vw, 40px);
+  border: 1px solid #e7dce1;
+  border-radius: 14px;
+  background: #fbf6ee;
+}
+.vd-about-chapters h2 { margin: 10px 0; font: 400 clamp(28px, 4vw, 43px)/1.08 var(--font-display); }
+.vd-about-chapters p:last-child { margin: 0; line-height: 1.65; }
+#videira-store .vm-information { max-width: 1050px; }
+#videira-store .vd-info-heading { margin: 0 auto 26px; text-align: center; }
+#videira-store .vd-info-heading h2 { margin: 8px 0; font-size: clamp(30px, 4.5vw, 48px); }
+#videira-store .vm-information-grid { gap: 14px; }
+#videira-store .vm-information-grid > section {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 25px);
+  background: #fbf6ee;
+  border: 1px solid #e7dce1;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#videira-store .vm-information :is(.vm-information-faq, .vm-information-issues, .vm-information-policies) {
+  margin-block: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #e7dce1;
+}

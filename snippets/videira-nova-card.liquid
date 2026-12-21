@@ -48,7 +48,8 @@ Product card on the editorial home.
           {% if installments >= 2 %}
             {% assign installment = amount | times: 1.0 | divided_by: installments | round %}
             <p>{{ installments }}x de {{ installment | money }} sem juros</p>
-          {% elsif settings.card_pix_percent > 0 %}
+          {% endif %}
+          {% if settings.card_pix_percent > 0 %}
             {% assign pix_factor = 100 | minus: settings.card_pix_percent %}
             {% assign pix = amount | times: pix_factor | divided_by: 100.0 | round %}
             <p>{{ pix | money }} no Pix</p>

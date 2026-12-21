@@ -19,6 +19,18 @@
       <p>{{ section.settings.story | escape | newline_to_br }}</p>
     </div>
   </div>
+  <div class="vd-about-chapters">
+    <section>
+      <p class="vd-about-kicker">Nossas raízes</p>
+      <h2>Da terra das Cataratas</h2>
+      <p>{{ section.settings.roots | escape | newline_to_br }}</p>
+    </section>
+    <section>
+      <p class="vd-about-kicker">O próximo capítulo</p>
+      <h2>Uma vinhoteca de portas abertas</h2>
+      <p>{{ section.settings.dream | escape | newline_to_br }}</p>
+    </section>
+  </div>
   <div class="vd-about-service">
     <h2>O vinho certo para o seu paladar</h2>
     <p>{{ section.settings.service | escape }}</p>
@@ -38,8 +50,10 @@
   "settings": [
     {"type":"text","id":"heading","label":"Título","default":"Uma paixão que virou Videira"},
     {"type":"text","id":"intro","label":"Texto de abertura","default":"Vinhos escolhidos com cuidado e atendimento para ajudar você a encontrar o seu próximo rótulo."},
-    {"type":"textarea","id":"story","label":"Nossa história","default":"A Videira nasceu do sonho de um jovem de 20 anos de ter o próprio negócio. Trabalhando como vendedor de vinhos, ele se apaixonou pelo mundo do vinho e descobriu o prazer de ajudar outras pessoas a escolher uma boa garrafa.\n\nEm 2026, esse sonho virou a Videira Vinhoteca. Começamos como uma loja exclusivamente on-line."},
-    {"type":"textarea","id":"service","label":"Nosso atendimento","default":"Atendemos com cuidado, excelência e profissionalismo. Queremos ajudar você a escolher o melhor vinho para o seu paladar, porque todo mundo merece beber bem."},
+    {"type":"textarea","id":"story","label":"Nossa história","default":"Aos 20 anos, eu sonhava em ter meu próprio negócio. Foi trabalhando como vendedor de vinhos que descobri o que mais me encantava nesse mundo: conversar com as pessoas, entender o que elas gostavam de beber e ajudá-las a escolher uma garrafa com confiança.\n\nEm 2026, essa paixão ganhou nome: Videira Vinhoteca. Abri a loja on-line para continuar fazendo o que mais gostava no balcão: ouvir, orientar e ajudar cada pessoa a encontrar um vinho para o seu paladar."},
+    {"type":"textarea","id":"roots","label":"Nossas raízes","default":"A Videira nasceu em Foz do Iguaçu, a terra das Cataratas. É daqui que escolhemos os rótulos da loja e atendemos quem procura um vinho para o jantar, para presentear ou para descobrir algo novo."},
+    {"type":"textarea","id":"dream","label":"O próximo capítulo","default":"Meu sonho é abrir uma vinhoteca física em Foz, um lugar onde a gente possa conversar sobre vinho e descobrir novos rótulos. Hoje, a Videira funciona on-line. O mesmo cuidado que quero ter no balcão já faz parte de cada conversa por aqui."},
+    {"type":"textarea","id":"service","label":"Nosso atendimento","default":"Conte para nós o que você gosta de beber, o que vai servir ou quanto pretende gastar. A gente ajuda você a escolher uma garrafa que faça sentido para o seu gosto e para a ocasião."},
     {"type":"image_picker","id":"seal","label":"Selo da Videira"}
   ],
   "presets":[{"name":"Videira · Nossa história"}]
