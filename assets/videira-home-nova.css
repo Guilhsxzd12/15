@@ -749,7 +749,7 @@ body.videira-interior,
 .vd-cart-count {
   position: absolute;
   top: -2px;
-  right: -4px;
+  right: 2px;
   display: grid;
   place-items: center;
   min-width: 18px;
@@ -1481,7 +1481,8 @@ wl-page::part(price) { overflow-wrap: anywhere; }
   box-shadow: 0 10px 26px #47072c29;
 }
 .vd-about-service {
-  background: #f8f3e8;
+  background: linear-gradient(#20290532, #20290532), var(--videira-gradiente-verde);
+  color: #fff8e8;
   text-align: center;
   padding: clamp(30px, 6vw, 68px) 18px;
 }
@@ -1499,13 +1500,17 @@ wl-page::part(price) { overflow-wrap: anywhere; }
   gap: 7px;
   min-height: 44px;
   padding: 7px 15px;
-  border: 1px solid #47072c40;
+  border: 1px solid #fff8e8b0;
   border-radius: 999px;
-  color: #47072c;
+  color: #fff8e8;
   font-size: 14px;
   font-weight: 600;
 }
-.vd-about-contact a:hover { background: #47072c; color: #fff; }
+#videira-store.videira-interior .vd-about-service :is(h2, p, a) { color: #fff8e8 !important; }
+#videira-store.videira-interior .vd-about-contact a:is(:hover, :focus-visible) {
+  background: #fff8e8;
+  color: #364010 !important;
+}
 .vd-about-contact svg { width: 19px; height: 19px; }
 @media (max-width: 650px) {
 }
@@ -1857,3 +1862,13 @@ wl-card-button::part(button) { border-radius: var(--vd-button-radius) !important
   padding-top: 18px;
   border-top: 1px solid #e7dce1;
 }
+
+
+body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy, .vd-search button) {
+  border-radius: 999px !important;
+}
+#videira-store .vm-information :is(.vm-information-grid, .vm-information-issues, .vm-information-policies) a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23em;
+}
+#videira-store .vm-information a:hover { text-decoration-thickness: 2px; }

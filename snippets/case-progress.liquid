@@ -5,6 +5,6 @@
 <progress data-case-meter value="{{ cart.item_count | default: 0 | at_most: threshold }}" max="{{ threshold }}" aria-label="Garrafas adicionadas"></progress>
 <p data-case-saving{% unless cart.total_discount > 0 %} hidden{% endunless %}>Economia aplicada ao pedido: <strong>{{ cart.total_discount | money }}</strong></p>
 <small>Escolha rótulos diferentes. Confira as condições da promoção e o desconto aplicado no resumo da compra.</small>
-<a href="{{ routes.cart_url }}">Conferir minha caixa →</a>
+<a href="{{ routes.cart_url }}">Conferir minha caixa</a>
 <script type="application/json" data-case-cart>{"item_count":{{ cart.item_count | default: 0 | json }},"total_discount":{{ cart.total_discount | default: 0 | json }}}</script></aside>
 {% endif %}
