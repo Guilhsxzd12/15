@@ -30,6 +30,9 @@
   #videira-store{--wine-card-radius:{{ settings.wine_card_radius | default: 5 }}px;--wine-card-photo-height:{{ settings.wine_card_photo_height | default: 220 }}px;--videira-hover-gold:{{ settings.gold_color | default: '#B59758' }}}
 </style>
 {% endunless %}
+<link rel="preload" href="{{ 'metropolis-Regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'metropolis-SemiBold.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ 'new-york.otf' | asset_url }}" as="font" type="font/otf" crossorigin>
 {{ 'videira-home-nova.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'videira-home-nova.js' | asset_url }}" defer></script>
 {% if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'search' or request.page_type == 'cart' %}<script src="{{ 'videira-commerce.js' | asset_url }}" defer></script>{% endif %}
@@ -44,7 +47,9 @@
 <a class="sf-skip" href="#conteudo">{{ 'general.skip' | t }}</a>
 {% render 'videira-home-nav' %}
 <main id="conteudo" class="{% if request.page_type == 'index' %}nv-home{% elsif request.page_type == 'product' %}pd-main{% endif %}">{{ content_for_layout }}</main>
+{% if template.suffix == 'informacoes' %}<div class="vd-about-footer-backdrop">{% endif %}
 {% render 'videira-home-footer' %}
+{% if template.suffix == 'informacoes' %}</div>{% endif %}
 {% render 'age-gate' %}
 <div class="sf-toast" role="status" aria-live="polite" data-cart-status></div>
 </body></html>

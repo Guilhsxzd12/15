@@ -1,6 +1,6 @@
-@font-face{font-family:"New York";src:url("new-york.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Chaparral Pro";src:url("chaparral-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Chaparral Pro";src:url("chaparral-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"New York";src:url("new-york.otf") format("opentype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Chaparral Pro";src:url("chaparral-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Chaparral Pro";src:url("chaparral-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:block}
 
 html, body, body * { cursor: default !important; }
 input:not([type=button]), textarea { cursor: text !important; }
@@ -952,19 +952,19 @@ body.videira-interior,
   font-family: Metropolis;
   src: url("metropolis-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: Metropolis;
   src: url("metropolis-SemiBold.woff2") format("woff2");
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
 }
 @font-face {
   font-family: Metropolis;
   src: url("metropolis-Bold.woff2") format("woff2");
   font-weight: 700;
-  font-display: swap;
+  font-display: block;
 }
 :root { --font-sans: Metropolis, Arial, sans-serif; }
 
@@ -981,8 +981,11 @@ body.videira-home-nova,
 .videira-home-nova :is(.vd-menu, .vd-search, .vd-footer-grid h3, .vm-product-card h3, .vm-card-vendor, .vd-card-facts, .vm-card-purchase strong, .vm-card-purchase p, button, input, select, label, summary) {
   font-family: var(--font-sans) !important;
 }
-.site-header .vd-menu,
-#videira-store.videira-interior .site-header .vd-menu { font-weight: 700; }
+body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-menu, .vd-menu a, .vd-menu summary, .vd-buy, .vd-search button) {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  font-synthesis: none;
+}
 .site-footer .vd-footer-grid h3,
 #videira-store.videira-interior .site-footer .vd-footer-grid h3 {
   font-size: clamp(16px, 1.65vw, 21px);
@@ -1927,3 +1930,8 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
 #videira-store.videira-about-page #conteudo { background: #fff; }
 #videira-store.videira-about-page .vd-about-service { background: var(--vd-about-service-background); }
 #videira-store.videira-about-page .site-footer { margin-top: 0; }
+
+#videira-store.videira-about-page .vd-about-footer-backdrop {
+  background: var(--vd-about-service-background);
+  display: flow-root;
+}

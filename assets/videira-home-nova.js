@@ -269,7 +269,8 @@ customElements.whenDefined('wl-page').then(() => {
 function setupWishlistSharing(page) {
   const heading = page.closest('.sf-content-page')?.querySelector('h1');
   const shared = Boolean(new URL(location.href).searchParams.get('wl_share'));
-  const message = 'Separei alguns vinhos da Videira Vinhoteca. Dá uma olhada na minha lista de favoritos!';
+  const message = 'Olá, separei alguns vinhos da *Videira Vinhoteca*. Dá uma olhada na minha lista de favoritos!';
+  const shareText = url => message + '\n\n*Confira:* ' + url;
   const root = page.shadowRoot;
   const shareTitle = 'Lista de favoritos compartilhada';
   if (shared && heading) {
@@ -295,9 +296,9 @@ function setupWishlistSharing(page) {
       if (link.dataset.videiraShare === link.href) return;
       if (url.hostname === 'wa.me') {
         const address = wishlistUrl(url.searchParams.get('text')?.match(/https?:[^\s]+$/)?.[0]);
-        if (address) url.searchParams.set('text', message + '\n' + address);
+        if (address) url.searchParams.set('text', shareText(address));
       } else if (url.protocol === 'mailto:' && wishlistUrl(url.searchParams.get('body'))) {
-        url.searchParams.set('body', message + '\n' + url.searchParams.get('body'));
+        url.searchParams.set('body', shareText(url.searchParams.get('body')));
       } else if (wishlistUrl(url.searchParams.get('url'))) {
         if (url.searchParams.has('text')) url.searchParams.set('text', message);
         if (url.searchParams.has('description')) url.searchParams.set('description', message);
@@ -313,10 +314,10 @@ function setupWishlistSharing(page) {
   // The app passes its generated list URL directly to the browser share APIs.
   if (typeof navigator.share === 'function') {
     const share = navigator.share.bind(navigator);
-    navigator.share = data => wishlistUrl(data?.url) ? share({ ...data, text: message }) : share(data);
+    navigator.share = data => wishlistUrl(data?.url) ? share({ title: data.title, text: shareText(data.url) }) : share(data);
   }
   if (typeof navigator.clipboard?.writeText === 'function') {
     const writeText = navigator.clipboard.writeText.bind(navigator.clipboard);
-    navigator.clipboard.writeText = value => wishlistUrl(value) ? writeText(message + '\n' + value) : writeText(value);
+    navigator.clipboard.writeText = value => wishlistUrl(value) ? writeText(shareText(value)) : writeText(value);
   }
 }
