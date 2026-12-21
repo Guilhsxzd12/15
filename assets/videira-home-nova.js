@@ -262,5 +262,61 @@ customElements.whenDefined('wl-page').then(() => {
     const style = document.createElement('style');
     style.textContent = '.wl-item > .wl-media { aspect-ratio: 3 / 4; background: white; } .wl-item > .wl-media img { object-fit: contain; }';
     page.shadowRoot.append(style);
+    setupWishlistSharing(page);
   });
 });
+
+function setupWishlistSharing(page) {
+  const heading = page.closest('.sf-content-page')?.querySelector('h1');
+  const shared = Boolean(new URL(location.href).searchParams.get('wl_share'));
+  const message = 'Separei alguns vinhos da Videira Vinhoteca. Dá uma olhada na minha lista de favoritos!';
+  const root = page.shadowRoot;
+  const shareTitle = 'Lista de favoritos compartilhada';
+  if (shared && heading) {
+    heading.textContent = shareTitle;
+    document.title = shareTitle + ' — Videira Vinhoteca';
+  }
+
+  const wishlistUrl = value => {
+    try {
+      const url = new URL(value);
+      return url.origin === location.origin && url.pathname === location.pathname &&
+        url.searchParams.get('wl_share') ? url.href : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const update = () => {
+    const listTitle = root.querySelector('[part="title"]');
+    if (shared && listTitle?.textContent === 'My wishlist') listTitle.textContent = 'Vinhos da lista';
+    root.querySelectorAll('[part="share"] a[href]').forEach(link => {
+      const url = new URL(link.href);
+      if (link.dataset.videiraShare === link.href) return;
+      if (url.hostname === 'wa.me') {
+        const address = wishlistUrl(url.searchParams.get('text')?.match(/https?:[^\s]+$/)?.[0]);
+        if (address) url.searchParams.set('text', message + '\n' + address);
+      } else if (url.protocol === 'mailto:' && wishlistUrl(url.searchParams.get('body'))) {
+        url.searchParams.set('body', message + '\n' + url.searchParams.get('body'));
+      } else if (wishlistUrl(url.searchParams.get('url'))) {
+        if (url.searchParams.has('text')) url.searchParams.set('text', message);
+        if (url.searchParams.has('description')) url.searchParams.set('description', message);
+      }
+      link.href = url.href;
+      link.dataset.videiraShare = link.href;
+    });
+  };
+  new MutationObserver(update).observe(root, { subtree: true, childList: true, characterData: true });
+  update();
+  if (shared) return;
+
+  // The app passes its generated list URL directly to the browser share APIs.
+  if (typeof navigator.share === 'function') {
+    const share = navigator.share.bind(navigator);
+    navigator.share = data => wishlistUrl(data?.url) ? share({ ...data, text: message }) : share(data);
+  }
+  if (typeof navigator.clipboard?.writeText === 'function') {
+    const writeText = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = value => wishlistUrl(value) ? writeText(message + '\n' + value) : writeText(value);
+  }
+}

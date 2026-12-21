@@ -1919,3 +1919,11 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
 .vd-about-delivery dl > div { padding: 14px; background: #fffaf2; border-radius: 10px; }
 .vd-about-delivery dt { font-weight: 700; color: #47072c; }
 .vd-about-delivery dd { margin: 5px 0 0; line-height: 1.55; }
+
+#videira-store.videira-about-page {
+  --vd-about-service-background: linear-gradient(#20290532, #20290532), var(--videira-gradiente-verde);
+  background: var(--vd-about-service-background);
+}
+#videira-store.videira-about-page #conteudo { background: #fff; }
+#videira-store.videira-about-page .vd-about-service { background: var(--vd-about-service-background); }
+#videira-store.videira-about-page .site-footer { margin-top: 0; }
