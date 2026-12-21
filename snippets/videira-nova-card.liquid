@@ -40,21 +40,7 @@ Product card on the editorial home.
         </div>
       {% endif %}
       <div class="vm-card-purchase">
-        <strong>{{ amount | money }}</strong>
-        {% assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 %}
-        {% assign installments = amount | divided_by: minimum | at_most: 3 %}
-        {% assign currency = cart.currency.iso_code | default: shop.currency | default: 'BRL' %}
-        {% if currency == 'BRL' %}
-          {% if installments >= 2 %}
-            {% assign installment = amount | times: 1.0 | divided_by: installments | round %}
-            <p>{{ installments }}x de {{ installment | money }} sem juros</p>
-          {% endif %}
-          {% if settings.card_pix_percent > 0 %}
-            {% assign pix_factor = 100 | minus: settings.card_pix_percent %}
-            {% assign pix = amount | times: pix_factor | divided_by: 100.0 | round %}
-            <p>{{ pix | money }} no Pix</p>
-          {% endif %}
-        {% endif %}
+        {% render 'videira-card-price', amount: amount, compare_amount: variant.compare_at_price, price_varies: product.price_varies %}
       </div>
     </div>
   </a>

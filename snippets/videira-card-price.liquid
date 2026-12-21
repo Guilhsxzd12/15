@@ -1,0 +1,32 @@
+{% doc %}
+Shows the former price, card terms and Pix amount in product cards.
+@param {number} amount - Current price in currency minor units.
+@param {number} [compare_amount] - Former price for the same variant.
+@param {boolean} [price_varies] - Whether to label the offer as a starting price.
+{% enddoc %}
+{%- assign currency = cart.currency.iso_code | default: shop.currency | default: 'BRL' -%}
+{%- assign compare_amount = compare_amount | default: 0 -%}
+{%- assign installments = 1 -%}
+{%- assign pix_percent = settings.card_pix_percent | default: 5 -%}
+{%- if currency == 'BRL' -%}
+  {%- assign minimum = settings.installment_minimum | default: 70 | at_least: 70 | times: 100 -%}
+  {%- assign installments = amount | divided_by: minimum | at_least: 1 | at_most: 3 -%}
+{%- endif -%}
+<div class="vd-card-price">
+  {%- if compare_amount > amount -%}
+    <p class="vd-card-price-before">De <del>{{ compare_amount | money }}</del></p>
+  {%- endif -%}
+  {%- if price_varies -%}<span class="vd-card-price-before">A partir de</span>{%- endif -%}
+  {%- if installments > 1 -%}
+    {%- assign installment = amount | times: 1.0 | divided_by: installments | round -%}
+    <p class="vd-card-price-card">{{ installments }}x de <strong>{{ installment | money }}</strong> sem juros</p>
+    <p class="vd-card-price-total">{{ amount | money }} no cartão</p>
+  {%- else -%}
+    <p class="vd-card-price-card"><strong>{{ amount | money }}</strong>{% if currency == 'BRL' %} no cartão{% endif %}</p>
+  {%- endif -%}
+  {%- if currency == 'BRL' and pix_percent > 0 and amount > 0 -%}
+    {%- assign pix_factor = 100 | minus: pix_percent -%}
+    {%- assign pix_amount = amount | times: pix_factor | divided_by: 100.0 | round -%}
+    <p class="vd-card-price-pix">À vista no Pix <strong>{{ pix_amount | money }}</strong></p>
+  {%- endif -%}
+</div>
