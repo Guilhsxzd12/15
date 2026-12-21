@@ -143,7 +143,8 @@ document.addEventListener('shopify:section:load', event => setupCarousels(event.
 
 const header = document.querySelector('.site-header');
 function updateHeader() {
-  header.classList.toggle('is-scrolled', document.body.classList.contains('videira-interior') || window.scrollY > 30);
+  const fixedTheme = document.body.matches('.videira-interior:not(.videira-about-page)');
+  header.classList.toggle('is-scrolled', fixedTheme || window.scrollY > 30);
 }
 window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();

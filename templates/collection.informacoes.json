@@ -2,50 +2,7 @@
   "sections": {
     "historia": {
       "type": "videira-sobre"
-    },
-    "information": {
-      "type": "videira-information",
-      "settings": {},
-      "blocks": {
-        "0": {
-          "type": "faq",
-          "settings": {
-            "question": "A Videira tem loja física ou retirada?",
-            "answer": "Não. A venda e o atendimento são exclusivamente online, com envio para todo o Brasil."
-          }
-        },
-        "1": {
-          "type": "faq",
-          "settings": {
-            "question": "Como consultar o frete?",
-            "answer": "Informe seu CEP no produto ou no carrinho. As opções de entrega e as condições finais são confirmadas no checkout."
-          }
-        },
-        "2": {
-          "type": "faq",
-          "settings": {
-            "question": "Posso escolher vinhos diferentes para a minha caixa?",
-            "answer": "Sim. Adicione os rótulos que preferir e acompanhe a quantidade no carrinho. O desconto só é confirmado quando aplicado pela Shopify ao pedido elegível."
-          }
-        },
-        "3": {
-          "type": "faq",
-          "settings": {
-            "question": "Como acompanho o pedido?",
-            "answer": "Consulte sua conta e os e-mails do pedido. Se precisar de ajuda, fale com o atendimento informando o número da compra."
-          }
-        }
-      },
-      "block_order": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
     }
   },
-  "order": [
-    "historia",
-    "information"
-  ]
+  "order": ["historia"]
 }

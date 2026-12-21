@@ -39,7 +39,7 @@
 <script type="application/json" id="videira-config">{"root":{{ routes.root_url | json }},"cart":{{ routes.cart_url | json }},"add":{{ 'product.add' | t | json }},"soldOut":{{ 'product.sold_out' | t | json }},"added":{{ 'product.added' | t | json }},"error":{{ 'product.error' | t | json }},"cartError":{{ 'product.cart_error' | t | json }}}</script>
 {% render 'organization-schema' %}
 {{ content_for_header }}
-</head><body {% if request.page_type == 'index' %}class="videira-home-nova"{% else %}id="videira-store" class="storefront vm-store videira-interior template-{{ request.page_type }}"{% endif %}>
+</head><body {% if request.page_type == 'index' %}class="videira-home-nova"{% else %}id="videira-store" class="storefront vm-store videira-interior template-{{ request.page_type }}{% if template.suffix == 'informacoes' %} videira-about-page{% endif %}"{% endif %}>
 <svg width="0" height="0" aria-hidden="true" class="vm-color-filter" style="position:absolute"><defs><filter id="videira-bordo" color-interpolation-filters="sRGB"><feFlood flood-color="#651242"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs></svg>
 <a class="sf-skip" href="#conteudo">{{ 'general.skip' | t }}</a>
 {% render 'videira-home-nav' %}

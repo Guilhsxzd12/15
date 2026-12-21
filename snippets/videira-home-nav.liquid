@@ -1,5 +1,5 @@
 {% doc %}Navigation for the editorial storefront home.{% enddoc %}
-<header class="site-header{% unless request.page_type == 'index' %} is-scrolled{% endunless %}"><div class="header-shell"><nav aria-label="Navegação principal" class="vd-nav">
+<header class="site-header{% unless request.page_type == 'index' or template.suffix == 'informacoes' %} is-scrolled{% endunless %}"><div class="header-shell"><nav aria-label="Navegação principal" class="vd-nav">
   <a class="vd-logo" href="{{ routes.root_url }}" aria-label="Videira Vinhoteca — início"><img width="180" height="63" alt="Videira Vinhoteca" decoding="async" data-nimg="fill" class="object-contain" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="{{ 'logo-cabecalho.svg' | asset_url }}"></a>
   <button class="vd-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="vd-menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <div id="vd-menu" class="vd-menu">
