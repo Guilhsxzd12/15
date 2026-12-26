@@ -6,6 +6,7 @@
     <p class="footer-slogan">Bons vinhos, melhores encontros.</p>
     <div class="vd-social">
       {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Videira"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>{% endif %}
+      {% if settings.facebook_url != blank %}<a href="{{ settings.facebook_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Videira">{% render 'social-icon', name: 'facebook' %}</a>{% endif %}
       {% if settings.whatsapp != blank %}<a href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da Videira">{% render 'social-icon', name: 'whatsapp' %}</a>{% endif %}
     </div>
 

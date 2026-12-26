@@ -46,6 +46,9 @@
       {% if settings.instagram_url != blank %}
         <a href="{{ settings.instagram_url | escape }}" target="_blank" rel="noopener">{% render 'social-icon', name: 'instagram' %} @videiravinhoteca</a>
       {% endif %}
+      {% if settings.facebook_url != blank %}
+        <a href="{{ settings.facebook_url | escape }}" target="_blank" rel="noopener noreferrer">{% render 'social-icon', name: 'facebook' %} Facebook</a>
+      {% endif %}
       {% if settings.whatsapp != blank %}
         <a href="https://wa.me/{{ settings.whatsapp | remove: ' ' | remove: '+' }}" target="_blank" rel="noopener">{% render 'social-icon', name: 'whatsapp' %} Fale pelo WhatsApp</a>
       {% endif %}
