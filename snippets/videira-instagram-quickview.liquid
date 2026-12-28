@@ -112,6 +112,22 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs { display: none !
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav:disabled { opacity: .4; }
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav--prev { left: 0; }
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav--next { right: 0; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__body {
+  scrollbar-width: none;
+}
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__body::-webkit-scrollbar { display: none; }
+@media (min-width: 760px) {
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__dialog {
+    width: min(940px, calc(100vw - 48px));
+    height: min(580px, calc(100dvh - 40px));
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__media { width: 43%; }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__info {
+    width: 57%;
+    min-height: 0;
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__body { padding: 20px 23px 14px; }
+}
 @media (max-width: 759px) {
   body.videira-home-nova .repocean-igf-qv {
     padding-top: max(12px, env(safe-area-inset-top, 0px));
@@ -151,6 +167,11 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs { display: none !
   const pix = {{ settings.card_pix_percent | default: 5 | json }};
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const factsCache = new Map();
+  const entityDecoder = document.createElement('textarea');
+  const decodeFactText = value => value.replace(/&(?:#\d+|#x[\da-f]+|[a-z][\da-z]+);/gi, entity => {
+    entityDecoder.innerHTML = entity;
+    return entityDecoder.value;
+  });
   const factLabels = new Map([
     ['Paladar', 'Paladar'], ['Harmonização', 'Harmonização'],
     ['Grau alcoólico', 'Teor alcoólico'], ['País', 'País'],
@@ -176,7 +197,7 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs { display: none !
         return [...factLabels].flatMap(([source, label]) => {
           const row = rows.find(entry => entry.querySelector('h3')?.textContent.trim() === source);
           const value = row?.querySelector('p')?.textContent.trim();
-          return value ? [{ label, value, icon: row.querySelector('svg') }] : [];
+          return value ? [{ label, value: decodeFactText(value), icon: row.querySelector('svg') }] : [];
         });
       }).catch(() => { factsCache.delete(key); return []; }));
     }
