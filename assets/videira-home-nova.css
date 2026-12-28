@@ -1937,9 +1937,12 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
 }
 
 .videira-home-nova .repocean-igfc {
-  border-block: 1px solid #e7d9cb;
-  background-color: #faf5eb;
-  color: #47072c;
+  --repocean-igfc-bg: transparent !important;
+  --repocean-igfc-text: #fff8e8 !important;
+  --repocean-igfc-btn-radius: 10px !important;
+  --repocean-igfc-max-width: 1080px !important;
+  background: linear-gradient(#20290532, #20290532), var(--videira-gradiente-verde);
+  color: #fff8e8;
 }
 .videira-home-nova .repocean-igfc .repocean-igfc__heading {
   font: 400 clamp(31px, 4.8vw, 53px)/1.12 var(--font-display);
@@ -1949,19 +1952,32 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
   font-family: var(--font-sans);
 }
 .videira-home-nova .repocean-igfc .repocean-igfc__button {
+  --repocean-igfc-btn-bg: #f1e9d2 !important;
+  --repocean-igfc-btn-text: #47072c !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 44px;
   font-weight: 600;
 }
-.videira-home-nova .repocean-igfc .repocean-igfc__button:focus-visible {
-  outline: 2px solid #47072c;
-  outline-offset: 3px;
+.videira-home-nova .repocean-igfc .repocean-igfc__button::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4.2'/%3E%3Ccircle cx='17.7' cy='6.5' r='1' fill='black' stroke='none'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-
-.videira-home-nova .repocean-igfc {
-  --repocean-igfc-bg: #faf5eb !important;
-  --repocean-igfc-text: #47072c !important;
+.videira-home-nova .repocean-igfc .repocean-igfc__button:is(:hover, :focus-visible) {
   --repocean-igfc-btn-bg: #47072c !important;
   --repocean-igfc-btn-text: #fff8e8 !important;
-  --repocean-igfc-btn-radius: 10px !important;
-  --repocean-igfc-max-width: 1080px !important;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__button:focus-visible {
+  outline: 2px solid #fff8e8;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .videira-home-nova .repocean-igfc .repocean-igfc__button {
+    transition: background-color .24s ease, color .24s ease;
+  }
 }
