@@ -334,7 +334,7 @@ if (instagramFeed) {
   const title = instagramFeed.querySelector('.repocean-igfc__heading');
   const subtitle = instagramFeed.querySelector('.repocean-igfc__subheading');
   const button = instagramFeed.querySelector('.repocean-igfc__button');
-  if (title?.textContent.includes('Follow us')) title.textContent = 'Siga a Videira no Instagram';
-  if (subtitle?.textContent.includes('Join our community')) subtitle.textContent = '@videiravinhoteca';
-  if (button?.textContent.trim() === 'Visitar Instagram') button.textContent = 'Seguir no Instagram';
+  if (title) title.textContent = 'Siga a Videira no Instagram';
+  if (subtitle) subtitle.textContent = '@videiravinhoteca';
+  if (button) button.textContent = 'Seguir no Instagram';
 }
