@@ -12,21 +12,16 @@ body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__info, .repocean-ig
   background: #fffaf3;
   border-color: #e7d9cb;
 }
-body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__title, .repocean-igf-qv__price, .repocean-igf-qv__rec-price, .repocean-igf-qv__more) {
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__title, .repocean-igf-qv__price, .repocean-igf-qv__more) {
   color: #47072c;
   font-family: var(--font-sans);
 }
 body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__title, .repocean-igf-qv__price) { font-weight: 700; }
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs-heading {
-  color: #47072c;
-  font: 400 21px/1.2 var(--font-display);
-}
-body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__round, .repocean-igf-cart, .repocean-igf-qv__qty, .repocean-igf-qv__select select, .repocean-igf-qv__rec:is(:hover, :focus-visible)) {
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__round, .repocean-igf-cart, .repocean-igf-qv__qty, .repocean-igf-qv__select select) {
   background: #f1e9d2;
   color: #47072c;
 }
 body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__round, .repocean-igf-cart):hover { background: #e8d9bb; }
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-img { background: #fff; }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more { text-underline-offset: .2em; }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more svg { display: none; }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__add:not(:disabled) {
@@ -58,57 +53,10 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more:hover {
   background: #47072c;
   color: #fff8e8;
 }
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs-grid {
-  display: grid;
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(120px, 46%);
-  gap: 8px;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: x mandatory;
-  padding: 3px 2px 9px;
-  scrollbar-width: none;
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  scroll-snap-align: start;
-  gap: 4px;
-  padding: 8px;
-  min-width: 0;
-  background: #fffdf8;
-  border: 1px solid #e5d5dc;
-  border-radius: 10px;
-  color: #47072c;
-  cursor: pointer !important;
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec:is(:hover, :focus-visible) {
-  border-color: #ad738e;
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-img {
-  aspect-ratio: auto;
-  height: 70px;
-  border-radius: 6px;
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-title {
-  display: block;
-  font: 600 13px/1.28 var(--font-sans);
-  overflow-wrap: anywhere;
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-price {
-  font: 700 14px/1.25 var(--font-sans);
-}
 body.videira-home-nova .repocean-igf-qv .vd-quickview-payment {
   display: block;
   color: #625259;
   font: 400 11px/1.3 var(--font-sans);
-}
-body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
   width: 100%;
@@ -116,41 +64,37 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
   padding: clamp(12px, 3vw, 38px);
   object-fit: contain;
 }
-.vd-quickview-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0 4px;
-  font: 400 11px/1.4 var(--font-sans);
-}
-.vd-quickview-facts div {
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #f1e9d2;
-}
-.vd-quickview-facts dt { font-weight: 700; }
-.vd-quickview-facts dd { margin: 0; }
-
-.vd-quickview-rail {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 28px;
-  align-items: center;
-  column-gap: 5px;
-}
-.repocean-igf-qv__recs-grid::-webkit-scrollbar { display: none; }
-.vd-quickview-arrow {
-  width: 28px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #e5d5dc;
-  background: #f1e9d2;
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs { display: none !important; }
+.vd-quickview-facts { margin: 16px 0 8px; }
+.vd-quickview-facts h2 {
+  margin: 0 0 8px;
   color: #47072c;
-  font-size: 20px;
-  cursor: pointer !important;
+  font: 400 24px/1.2 var(--font-display);
 }
-.vd-quickview-arrow:disabled { opacity: .4; cursor: default !important; }
-.vd-quickview-rail .vd-shelf-dots { grid-column: 1 / -1; }
+.vd-quickview-facts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+  margin: 0;
+}
+.vd-quickview-facts .pd-technical-row {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  gap: 7px;
+  padding: 7px 2px;
+  border-top: 1px solid #e7d9cb;
+  font: 400 12px/1.45 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+.vd-quickview-facts .pd-technical-row--wide { grid-column: 1 / -1; }
+.vd-quickview-facts .pd-technical-row svg {
+  width: 16px;
+  height: 16px;
+  color: #657019;
+}
+.vd-quickview-facts dt { font-weight: 700; color: #47072c; }
+.vd-quickview-facts dd { margin: 2px 0 0; color: #5c4551; }
+
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav { --vd-instagram-gutter: clamp(34px, 5vw, 52px); }
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav .repocean-igfc__viewport {
   width: auto;
@@ -207,7 +151,11 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
   const pix = {{ settings.card_pix_percent | default: 5 | json }};
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const factsCache = new Map();
-  const factLabels = new Map([['País', 'País'], ['Tipo de vinho', 'Tipo'], ['Grau alcoólico', 'Teor alcoólico']]);
+  const factLabels = new Map([
+    ['Paladar', 'Paladar'], ['Harmonização', 'Harmonização'],
+    ['Grau alcoólico', 'Teor alcoólico'], ['País', 'País'],
+    ['Produtor', 'Bodega'], ['Tipo de vinho', 'Tipo']
+  ]);
   const updateFacts = popup => {
     const title = popup.querySelector('.repocean-igf-qv__title[href]');
     const price = popup.querySelector('.repocean-igf-qv__price');
@@ -224,99 +172,44 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
         return response.text();
       }).then(html => {
         const product = new DOMParser().parseFromString(html, 'text/html');
-        return [...product.querySelectorAll('.pd-technical-row')].flatMap(row => {
-          const label = factLabels.get(row.querySelector('h3')?.textContent.trim());
-          const value = row.querySelector('p')?.textContent.trim();
-          return label && value ? [[label, value]] : [];
+        const rows = [...product.querySelectorAll('#ficha-tecnica .pd-technical-row')];
+        return [...factLabels].flatMap(([source, label]) => {
+          const row = rows.find(entry => entry.querySelector('h3')?.textContent.trim() === source);
+          const value = row?.querySelector('p')?.textContent.trim();
+          return value ? [{ label, value, icon: row.querySelector('svg') }] : [];
         });
       }).catch(() => { factsCache.delete(key); return []; }));
     }
     factsCache.get(key).then(facts => {
       if (price.dataset.vdFactsFor !== key || !facts.length) return;
+      const section = document.createElement('section');
+      section.className = 'vd-quickview-facts';
+      const heading = document.createElement('h2');
+      heading.textContent = 'Ficha técnica';
       const list = document.createElement('dl');
-      list.className = 'vd-quickview-facts';
-      facts.forEach(([label, value]) => {
+      facts.forEach(({ label, value, icon }) => {
         const fact = document.createElement('div');
+        fact.className = 'pd-technical-row';
+        if (['Paladar', 'Harmonização'].includes(label) || value.length > 28) fact.classList.add('pd-technical-row--wide');
         const term = document.createElement('dt');
         const description = document.createElement('dd');
+        const detail = document.createElement('div');
         term.textContent = label;
         const alcohol = label === 'Teor alcoólico' && value.match(/^\s*\[?\s*(\d+(?:[.,]\d+)?)\s*%?\s*\]?\s*$/);
         description.textContent = alcohol ? alcohol[1].replace('.', ',') + '%' : value;
-        fact.append(term, description);
+        const symbol = icon ? document.importNode(icon, true) : document.createElement('span');
+        symbol.setAttribute('aria-hidden', 'true');
+        detail.append(term, description);
+        fact.append(symbol, detail);
         list.append(fact);
       });
-      price.after(list);
+      section.append(heading, list);
+      price.after(section);
     });
   };
-  const rails = new WeakMap();
-  function setupRail(row) {
-    const rail = document.createElement('div');
-    rail.className = 'vd-quickview-rail';
-    const arrow = (symbol, label) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'vd-quickview-arrow';
-      button.textContent = symbol;
-      button.setAttribute('aria-label', label);
-      return button;
-    };
-    const previous = arrow('‹', 'Vinho anterior');
-    const next = arrow('›', 'Próximo vinho');
-    const dots = document.createElement('div');
-    dots.className = 'vd-shelf-dots';
-    row.before(rail);
-    rail.append(previous, row, next, dots);
-    let positions = [];
-    const slideTo = index => {
-      const left = positions[index];
-      if (left !== undefined) row.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    };
-    const activeIndex = () => positions.reduce((closest, position, index) =>
-      Math.abs(position - row.scrollLeft) < Math.abs(positions[closest] - row.scrollLeft) ? index : closest, 0);
-    const sync = () => {
-      const index = activeIndex();
-      previous.disabled = index === 0;
-      next.disabled = index >= positions.length - 1;
-      [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-    };
-    const measure = () => {
-      const end = row.scrollWidth - row.clientWidth;
-      const start = row.firstElementChild?.getBoundingClientRect().left ?? 0;
-      positions = [0];
-      for (const card of row.children) {
-        const left = Math.min(end, card.getBoundingClientRect().left - start);
-        if (left - positions.at(-1) > 2) positions.push(left);
-      }
-      if (end - positions.at(-1) > 2) positions.push(end);
-      previous.hidden = next.hidden = dots.hidden = positions.length < 2;
-      if (dots.children.length !== positions.length) {
-        dots.replaceChildren(...positions.map((_, index) => {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.setAttribute('aria-label', `Posição ${index + 1}`);
-          dot.addEventListener('click', () => slideTo(index));
-          return dot;
-        }));
-      }
-      sync();
-    };
-    previous.addEventListener('click', () => slideTo(activeIndex() - 1));
-    next.addEventListener('click', () => slideTo(activeIndex() + 1));
-    row.addEventListener('scroll', sync, { passive: true });
-    new ResizeObserver(measure).observe(row);
-    rails.set(row, measure);
-  }
   const update = popup => {
     updateFacts(popup);
-    const row = popup.querySelector('.repocean-igf-qv__recs-grid');
-    if (row && !row.hasAttribute('tabindex')) {
-      row.tabIndex = 0;
-      row.setAttribute('role', 'region');
-      row.setAttribute('aria-label', 'Vinhos recomendados. Deslize para ver mais.');
-    }
-    if (row && !rails.has(row)) setupRail(row);
-    if (row) rails.get(row)?.();
-    popup.querySelectorAll('.repocean-igf-qv__rec-price, .repocean-igf-qv__price').forEach(price => {
+    popup.querySelectorAll('.repocean-igf-qv__price').forEach(price => {
       const source = price.cloneNode(true);
       source.querySelectorAll('s, del, .vd-quickview-payment').forEach(element => element.remove());
       const match = source.textContent.match(/R\$\s*([\d.]+),(\d{2})/);
