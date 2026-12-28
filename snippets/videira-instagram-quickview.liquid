@@ -257,7 +257,20 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__body::-webkit-scrollba
     new MutationObserver(() => update(popup)).observe(popup, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });
     update(popup);
   };
+  const useInstagramPostLinks = track => {
+    track.addEventListener('click', event => {
+      const post = event.target.closest('a.repocean-igfc__item[href]');
+      if (!post || event.target.closest('.repocean-igfc__shop')) return;
+
+      const url = new URL(post.href);
+      if (url.protocol === 'https:' && /^(www\.)?instagram\.com$/.test(url.hostname)) {
+        // Preserve the real link and the app's drag cancellation on this track.
+        event.stopPropagation();
+      }
+    }, true);
+  };
   const start = () => {
+    document.querySelectorAll('.repocean-igfc__track').forEach(useInstagramPostLinks);
     document.querySelectorAll('.repocean-igfc__carousel').forEach(carousel => {
       const arrows = carousel.querySelectorAll('.repocean-igfc__nav');
       if (!arrows.length) return;
