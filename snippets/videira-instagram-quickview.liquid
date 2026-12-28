@@ -168,6 +168,38 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav:disabled { opacity: .4; }
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav--prev { left: 0; }
 .videira-home-nova .repocean-igfc .vd-instagram-side-nav > .repocean-igfc__nav--next { right: 0; }
+@media (max-width: 759px) {
+  body.videira-home-nova .repocean-igf-qv {
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__dialog {
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px)));
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__media {
+    height: min(29dvh, 220px);
+    flex: 0 0 auto;
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__info {
+    position: static;
+    min-height: 0;
+    overflow: visible;
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__close, .repocean-igf-qv__back, .repocean-igf-cart) {
+    position: absolute;
+    top: 10px;
+    z-index: 5;
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__footer { flex-shrink: 0; }
+}
 {% endstyle %}
 <script>
 (() => {
@@ -281,8 +313,8 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
       row.tabIndex = 0;
       row.setAttribute('role', 'region');
       row.setAttribute('aria-label', 'Vinhos recomendados. Deslize para ver mais.');
-      setupRail(row);
     }
+    if (row && !rails.has(row)) setupRail(row);
     if (row) rails.get(row)?.();
     popup.querySelectorAll('.repocean-igf-qv__rec-price, .repocean-igf-qv__price').forEach(price => {
       const source = price.cloneNode(true);
