@@ -1,62 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "destaques": {
-      "type": "videira-nova-hero"
+      "type": "videira-nova-hero",
+      "settings": {
+        "title": "Escolha o próximo vinho da sua mesa",
+        "subtitle": "Do Malbec ao espumante, encontre um rótulo para o seu momento.",
+        "button": "Comprar vinhos",
+        "link": "",
+        "second_title": "Abra um espumante",
+        "second_subtitle": "Dos aperitivos ao brinde, descubra os espumantes da Videira.",
+        "second_button": "Ver espumantes",
+        "second_link": "",
+        "third_title": "O que vai à mesa hoje?",
+        "third_subtitle": "Escolha o prato e veja os vinhos que combinam com ele.",
+        "third_button": "Ver harmonizações",
+        "third_link": ""
+      }
     },
     "harmonizacoes": {
-      "type": "videira-nova-harmonias"
+      "type": "videira-nova-harmonias",
+      "settings": {}
     },
     "selecao": {
       "type": "videira-nova-vitrine",
       "settings": {
         "title": "Seleção Videira",
         "subtitle": "Nosso convite para descobrir novos rótulos.",
-        "anchor": "selecao"
+        "filter": "",
+        "collection": "",
+        "anchor": "selecao",
+        "limit": 12
       }
     },
     "malbecs": {
       "type": "videira-nova-vitrine",
       "settings": {
         "title": "Malbecs",
+        "subtitle": "",
         "filter": "Malbec",
-        "anchor": "malbecs"
+        "collection": "",
+        "anchor": "malbecs",
+        "limit": 12
       }
     },
     "cabernet": {
       "type": "videira-nova-vitrine",
       "settings": {
         "title": "Cabernet Sauvignon",
+        "subtitle": "",
         "filter": "Cabernet Sauvignon",
-        "anchor": "cabernet-sauvignon"
+        "collection": "",
+        "anchor": "cabernet-sauvignon",
+        "limit": 12
       }
     },
     "frase": {
-      "type": "videira-nova-frase"
+      "type": "videira-nova-frase",
+      "settings": {
+        "quote": "Uma boa taça faz a gente ficar mais um pouco à mesa."
+      }
     },
     "espumantes": {
       "type": "videira-nova-vitrine",
       "settings": {
         "title": "Espumantes",
+        "subtitle": "",
         "filter": "Espumante",
-        "anchor": "espumantes"
+        "collection": "",
+        "anchor": "espumantes",
+        "limit": 12
       }
     },
     "frisantes": {
       "type": "videira-nova-vitrine",
       "settings": {
         "title": "Frisantes",
+        "subtitle": "",
         "filter": "Frisante",
-        "anchor": "frisantes"
+        "collection": "",
+        "anchor": "frisantes",
+        "limit": 12
       }
-    },
-    "uvas": {
-      "type": "videira-home-grapes"
-    },
-    "instagram": {
-      "type": "videira-instagram"
-    },
-    "newsletter": {
-      "type": "videira-nova-newsletter"
     },
     "bodegas": {
       "type": "videira-home-producers",
@@ -105,28 +138,32 @@
           "type": "producer",
           "settings": {
             "title": "Becas",
-            "logo": "shopify://shop_images/becas-logo.jpg"
+            "logo": "shopify://shop_images/becas-logo.jpg",
+            "link": ""
           }
         },
         "ponto_nero": {
           "type": "producer",
           "settings": {
             "title": "Ponto Nero",
-            "logo": "shopify://shop_images/pontonero.png"
+            "logo": "shopify://shop_images/pontonero.png",
+            "link": ""
           }
         },
         "susana_balbo": {
           "type": "producer",
           "settings": {
             "title": "Susana Balbo",
-            "logo": "shopify://shop_images/susana-balbo.jpg"
+            "logo": "shopify://shop_images/susana-balbo.jpg",
+            "link": ""
           }
         },
         "casa_valduga": {
           "type": "producer",
           "settings": {
             "title": "Casa Valduga",
-            "logo": "shopify://shop_images/images.jpg"
+            "logo": "shopify://shop_images/images.jpg",
+            "link": ""
           }
         }
       },
@@ -154,6 +191,76 @@
         "mobile_padding_top": 32,
         "mobile_padding_bottom": 32
       }
+    },
+    "uvas": {
+      "type": "videira-home-grapes",
+      "settings": {
+        "title": "Uvas",
+        "grapes": "Cabernet Sauvignon\nMalbec\nChardonnay\nPinot Noir\nMerlot\nCarménère\nSyrah\nSauvignon Blanc\nMoscatel"
+      }
+    },
+    "instagram": {
+      "type": "videira-instagram",
+      "settings": {
+        "title": "Siga a Videira no Instagram"
+      }
+    },
+    "newsletter": {
+      "type": "videira-nova-newsletter",
+      "settings": {
+        "title": "Inscreva-se e receba novidades!",
+        "text": "Novos rótulos, seleções e novidades da Videira, direto no seu e-mail.",
+        "button_label": "INSCREVER",
+        "success_title": "Inscrição recebida com sucesso!",
+        "success_text": "Seu cadastro foi recebido pela Videira. Obrigado por fazer parte das nossas próximas descobertas.",
+        "section_background": "",
+        "section_text": "",
+        "custom_spacing": false,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 32
+      }
+    },
+    "1798495677dca35ceb": {
+      "type": "apps",
+      "blocks": {
+        "repocean_instagram_feed_repocean_instagram_feed_carousel_n3gcjR": {
+          "type": "shopify://apps/repocean-instagram-feed/blocks/repocean-instagram-feed-carousel/019fa855-a73d-75d3-82bf-473914bfb05b",
+          "settings": {
+            "heading": "[logo] Follow us [handle]",
+            "heading_size": "medium",
+            "subheading": "Join our community to discover our latest creations",
+            "card_display": "flat",
+            "aspect_ratio": "4 / 5",
+            "auto_slide_style": "slide",
+            "auto_slide_interval": 5,
+            "post_count": 10,
+            "columns": 4,
+            "mobile_columns": 1,
+            "max_width": 1400,
+            "gap": 16,
+            "corner_radius": 12,
+            "show_arrows": true,
+            "show_like_count": false,
+            "show_comment_count": false,
+            "theme": "light",
+            "bg_color": "",
+            "text_color": "",
+            "show_button": true,
+            "button_label": "Visit Instagram",
+            "button_radius": 8,
+            "button_bg": "",
+            "button_text": "",
+            "padding_top": 40,
+            "padding_bottom": 40
+          }
+        }
+      },
+      "block_order": [
+        "repocean_instagram_feed_repocean_instagram_feed_carousel_n3gcjR"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -168,6 +275,7 @@
     "bodegas",
     "uvas",
     "instagram",
-    "newsletter"
+    "newsletter",
+    "1798495677dca35ceb"
   ]
 }
