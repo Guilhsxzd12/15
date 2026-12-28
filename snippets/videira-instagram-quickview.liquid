@@ -1,0 +1,43 @@
+{% style %}
+/* RepOcean mounts its quick view outside the feed. */
+body.videira-home-nova .repocean-igf-qv { font-family: var(--font-sans); }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__backdrop { background: #260619bf; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__dialog {
+  background: #fffaf3;
+  color: #47072c;
+  border: 1px solid #e7d9cb;
+  border-radius: 18px;
+}
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__info, .repocean-igf-qv__footer) {
+  background: #fffaf3;
+  border-color: #e7d9cb;
+}
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__title, .repocean-igf-qv__price, .repocean-igf-qv__rec-price, .repocean-igf-qv__more) {
+  color: #47072c;
+  font-family: var(--font-sans);
+}
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__title, .repocean-igf-qv__price) { font-weight: 700; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs-heading {
+  color: #47072c;
+  font: 400 21px/1.2 var(--font-display);
+}
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__round, .repocean-igf-cart, .repocean-igf-qv__qty, .repocean-igf-qv__select select, .repocean-igf-qv__rec:is(:hover, :focus-visible)) {
+  background: #f1e9d2;
+  color: #47072c;
+}
+body.videira-home-nova .repocean-igf-qv :is(.repocean-igf-qv__round, .repocean-igf-cart):hover { background: #e8d9bb; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-img { background: #fff; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more { text-underline-offset: .2em; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more svg { display: none; }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__add:not(:disabled) {
+  background: #47072c;
+  color: #fff8e8;
+  font-family: var(--font-sans);
+  cursor: pointer !important;
+}
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__add:not(:disabled):hover { background: #7a1b44; opacity: 1; }
+body.videira-home-nova .repocean-igf-qv :is(a, button, select):focus-visible {
+  outline: 2px solid #657019;
+  outline-offset: 2px;
+}
+{% endstyle %}
