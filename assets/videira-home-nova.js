@@ -328,7 +328,7 @@ if (instagramFeed) {
   const feedSection = instagramFeed.closest('.shopify-section');
   const newsletter = document.querySelector('.vd-newsletter')?.closest('.shopify-section');
   if (feedSection && newsletter &&
-      newsletter.compareDocumentPosition(feedSection) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      (newsletter.compareDocumentPosition(feedSection) & Node.DOCUMENT_POSITION_FOLLOWING)) {
     newsletter.before(feedSection);
   }
   const title = instagramFeed.querySelector('.repocean-igfc__heading');

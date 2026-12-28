@@ -1938,6 +1938,8 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
 
 .videira-home-nova .repocean-igfc {
   border-block: 1px solid #e7d9cb;
+  background-color: #faf5eb;
+  color: #47072c;
 }
 .videira-home-nova .repocean-igfc .repocean-igfc__heading {
   font: 400 clamp(31px, 4.8vw, 53px)/1.12 var(--font-display);

@@ -222,7 +222,7 @@
         "repocean_instagram_feed_repocean_instagram_feed_carousel_n3gcjR": {
           "type": "shopify://apps/repocean-instagram-feed/blocks/repocean-instagram-feed-carousel/019fa855-a73d-75d3-82bf-473914bfb05b",
           "settings": {
-            "heading": "Siga a Videira no Instagram",
+            "heading": "Siga a Videira no Instagram [handle]",
             "heading_size": "medium",
             "subheading": "@videiravinhoteca",
             "card_display": "flat",
