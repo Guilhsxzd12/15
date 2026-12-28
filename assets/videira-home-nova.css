@@ -1981,3 +1981,39 @@ body:is(.videira-home-nova, .videira-interior) .site-header .vd-nav :is(.vd-buy,
     transition: background-color .24s ease, color .24s ease;
   }
 }
+
+/* Product tags rendered by RepOcean over individual posts. */
+.videira-home-nova .repocean-igfc .repocean-igfc__shop {
+  background: #47072cf5;
+  border: 1px solid #e7c789b3;
+  border-radius: 10px;
+  color: #fff8e8;
+  font-family: var(--font-sans);
+  box-shadow: 0 3px 12px #26061455;
+  text-align: left;
+  cursor: pointer !important;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop:is(:hover, :focus-visible) {
+  background: #611539;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop:focus-visible {
+  outline: 2px solid #fff8e8;
+  outline-offset: 2px;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop-img {
+  background: #fff8e8;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop-title {
+  color: #fff8e8;
+  font-weight: 600;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop-price {
+  color: #f1e9d2;
+  opacity: 1;
+}
+.videira-home-nova .repocean-igfc .repocean-igfc__shop .repocean-igfc__shop-cart {
+  background: #f1e9d2;
+  color: #47072c;
+}
