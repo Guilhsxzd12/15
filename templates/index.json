@@ -52,6 +52,9 @@
     "uvas": {
       "type": "videira-home-grapes"
     },
+    "instagram": {
+      "type": "videira-instagram"
+    },
     "newsletter": {
       "type": "videira-nova-newsletter"
     },
@@ -164,6 +167,7 @@
     "frisantes",
     "bodegas",
     "uvas",
+    "instagram",
     "newsletter"
   ]
 }
