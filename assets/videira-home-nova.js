@@ -321,3 +321,20 @@ function setupWishlistSharing(page) {
     navigator.clipboard.writeText = value => wishlistUrl(value) ? writeText(shareText(value)) : writeText(value);
   }
 }
+
+// Keep the app above the newsletter if Shopify still serves the editor's layout.
+const instagramFeed = document.querySelector('.videira-home-nova .repocean-igfc');
+if (instagramFeed) {
+  const feedSection = instagramFeed.closest('.shopify-section');
+  const newsletter = document.querySelector('.vd-newsletter')?.closest('.shopify-section');
+  if (feedSection && newsletter &&
+      newsletter.compareDocumentPosition(feedSection) & Node.DOCUMENT_POSITION_FOLLOWING) {
+    newsletter.before(feedSection);
+  }
+  const title = instagramFeed.querySelector('.repocean-igfc__heading');
+  const subtitle = instagramFeed.querySelector('.repocean-igfc__subheading');
+  const button = instagramFeed.querySelector('.repocean-igfc__button');
+  if (title?.textContent.includes('Follow us')) title.textContent = 'Siga a Videira no Instagram';
+  if (subtitle?.textContent.includes('Join our community')) subtitle.textContent = '@videiravinhoteca';
+  if (button?.textContent.trim() === 'Visitar Instagram') button.textContent = 'Seguir no Instagram';
+}
