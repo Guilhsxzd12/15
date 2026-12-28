@@ -60,13 +60,22 @@ body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__more:hover {
 }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__recs-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(120px, 46%);
   gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  padding: 3px 2px 9px;
+  scrollbar-color: #b48b9e #f1e9d2;
+  scrollbar-width: thin;
 }
 body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
+  scroll-snap-align: start;
   gap: 4px;
   padding: 8px;
   min-width: 0;
@@ -97,13 +106,86 @@ body.videira-home-nova .repocean-igf-qv .vd-quickview-payment {
   color: #625259;
   font: 400 11px/1.3 var(--font-sans);
 }
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__rec-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+body.videira-home-nova .repocean-igf-qv .repocean-igf-qv__slide img {
+  width: 100%;
+  height: 100%;
+  padding: clamp(12px, 3vw, 38px);
+  object-fit: contain;
+}
+.vd-quickview-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+  font: 400 11px/1.4 var(--font-sans);
+}
+.vd-quickview-facts div {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1e9d2;
+}
+.vd-quickview-facts dt { font-weight: 700; }
+.vd-quickview-facts dd { margin: 0; }
 {% endstyle %}
 <script>
 (() => {
   const minimum = {{ settings.installment_minimum | default: 70 | at_least: 70 | times: 100 | json }};
   const pix = {{ settings.card_pix_percent | default: 5 | json }};
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const factsCache = new Map();
+  const factLabels = new Map([['País', 'País'], ['Tipo de vinho', 'Tipo'], ['Grau alcoólico', 'Teor alcoólico']]);
+  const updateFacts = popup => {
+    const title = popup.querySelector('.repocean-igf-qv__title[href]');
+    const price = popup.querySelector('.repocean-igf-qv__price');
+    if (!title || !price) return;
+    const url = new URL(title.href);
+    if (url.origin !== location.origin || !url.pathname.includes('/products/')) return;
+    const key = url.pathname;
+    if (price.dataset.vdFactsFor === key) return;
+    price.dataset.vdFactsFor = key;
+    price.parentElement.querySelector('.vd-quickview-facts')?.remove();
+    if (!factsCache.has(key)) {
+      factsCache.set(key, fetch(key).then(response => {
+        if (!response.ok) throw new Error('Ficha técnica indisponível');
+        return response.text();
+      }).then(html => {
+        const product = new DOMParser().parseFromString(html, 'text/html');
+        return [...product.querySelectorAll('.pd-technical-row')].flatMap(row => {
+          const label = factLabels.get(row.querySelector('h3')?.textContent.trim());
+          const value = row.querySelector('p')?.textContent.trim();
+          return label && value ? [[label, value]] : [];
+        });
+      }).catch(() => { factsCache.delete(key); return []; }));
+    }
+    factsCache.get(key).then(facts => {
+      if (price.dataset.vdFactsFor !== key || !facts.length) return;
+      const list = document.createElement('dl');
+      list.className = 'vd-quickview-facts';
+      facts.forEach(([label, value]) => {
+        const fact = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        fact.append(term, description);
+        list.append(fact);
+      });
+      price.after(list);
+    });
+  };
   const update = popup => {
+    updateFacts(popup);
+    const row = popup.querySelector('.repocean-igf-qv__recs-grid');
+    if (row && !row.hasAttribute('tabindex')) {
+      row.tabIndex = 0;
+      row.setAttribute('role', 'region');
+      row.setAttribute('aria-label', 'Vinhos recomendados. Deslize para ver mais.');
+    }
     popup.querySelectorAll('.repocean-igf-qv__rec-price, .repocean-igf-qv__price').forEach(price => {
       const source = price.cloneNode(true);
       source.querySelectorAll('s, del, .vd-quickview-payment').forEach(element => element.remove());
@@ -128,7 +210,7 @@ body.videira-home-nova .repocean-igf-qv .vd-quickview-payment {
     const popup = document.querySelector('.repocean-igf-qv');
     if (!popup) return;
     mounting.disconnect();
-    new MutationObserver(() => update(popup)).observe(popup, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => update(popup)).observe(popup, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });
     update(popup);
   };
   const start = () => {
