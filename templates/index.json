@@ -199,12 +199,6 @@
         "grapes": "Cabernet Sauvignon\nMalbec\nChardonnay\nPinot Noir\nMerlot\nCarménère\nSyrah\nSauvignon Blanc\nMoscatel"
       }
     },
-    "instagram": {
-      "type": "videira-instagram",
-      "settings": {
-        "title": "Siga a Videira no Instagram"
-      }
-    },
     "newsletter": {
       "type": "videira-nova-newsletter",
       "settings": {
@@ -228,9 +222,9 @@
         "repocean_instagram_feed_repocean_instagram_feed_carousel_n3gcjR": {
           "type": "shopify://apps/repocean-instagram-feed/blocks/repocean-instagram-feed-carousel/019fa855-a73d-75d3-82bf-473914bfb05b",
           "settings": {
-            "heading": "[logo] Follow us [handle]",
+            "heading": "Siga a Videira no Instagram",
             "heading_size": "medium",
-            "subheading": "Join our community to discover our latest creations",
+            "subheading": "@videiravinhoteca",
             "card_display": "flat",
             "aspect_ratio": "4 / 5",
             "auto_slide_style": "slide",
@@ -238,20 +232,20 @@
             "post_count": 10,
             "columns": 4,
             "mobile_columns": 1,
-            "max_width": 1400,
+            "max_width": 1080,
             "gap": 16,
             "corner_radius": 12,
             "show_arrows": true,
             "show_like_count": false,
             "show_comment_count": false,
             "theme": "light",
-            "bg_color": "",
-            "text_color": "",
+            "bg_color": "#faf5eb",
+            "text_color": "#47072c",
             "show_button": true,
-            "button_label": "Visit Instagram",
-            "button_radius": 8,
-            "button_bg": "",
-            "button_text": "",
+            "button_label": "Seguir no Instagram",
+            "button_radius": 10,
+            "button_bg": "#47072c",
+            "button_text": "#fff8e8",
             "padding_top": 40,
             "padding_bottom": 40
           }
@@ -274,8 +268,7 @@
     "frisantes",
     "bodegas",
     "uvas",
-    "instagram",
-    "newsletter",
-    "1798495677dca35ceb"
+    "1798495677dca35ceb",
+    "newsletter"
   ]
 }
